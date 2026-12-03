@@ -1,0 +1,6088 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "name": "connectivity: attachment points <= 10 mm from their targets; adjacent parts touch (<= 10 mm)",
+   "ok": true,
+   "detail": "36 points; far: []; part gaps: []"
+  },
+  {
+   "name": "orientation: per connected part of every mesh, closed shells enclose positive volume and open surfaces face out (inverted area <= 1 %)",
+   "ok": true,
+   "detail": "92 meshes; over 1 %: []"
+  },
+  {
+   "name": "blades: 3 blade objects, ONE mesh each, one material (prop), no children",
+   "ok": true,
+   "detail": "prop_blade_0: mats ['prop'] children 0, prop_blade_1: mats ['prop'] children 0, prop_blade_2: mats ['prop'] children 0"
+  },
+  {
+   "name": "guns: Type 97 bullet origins >= 0.15 m ahead of the blades (synchroniser) and off the spinner; Type 99 origins outside the wing and > 0.3 m outside the disc",
+   "ok": true,
+   "detail": "blade front y 2.125; T97 dy [] r []; T99 r [1.946, 1.946] vs disc 1.505, inside wing [False, False]"
+  },
+  {
+   "name": "CoM 27-30 % MAC (the Unity check rule: parts at their collider-bounds centres + fuel 70 % in its tank part)",
+   "ok": true,
+   "detail": "2468 kg y +0.053 = 28.6 % MAC (MAC 2.016 m, LE y 0.631)"
+  },
+  {
+   "name": "gear sweep: legs + wheels at 0..85 deg (10 deg steps) never cut the wing / body skins, wheels apart, stowed wheel inside its well",
+   "ok": true,
+   "detail": "skin overlaps: []; buried hinge-region contacts (max tri pairs): {('L', 'wheel'): 0, ('L', 'leg'): 218, ('R', 'wheel'): 0, ('R', 'leg'): 217}; liner contacts (well wall, informative): ['L leg 0: 66', 'R leg 0: 67', 'L leg 10: 68', 'R leg 10: 67', 'L leg 20: 71', 'R leg 20: 71']; min wheel-to-centreline sum 0.192 m"
+  },
+  {
+   "name": "hook: stowed A-frame visible under the belly (> 60 % of its vertices outside the tail skin), hinge axle end on the slot wall (within 30 mm of the tail skin)",
+   "ok": true,
+   "detail": "100 % outside, pivot 0 mm from the skin"
+  },
+  {
+   "name": "prop attachment: spinner back within 5 mm of the nose case (no gap), hub on the thrust axis",
+   "ok": true,
+   "detail": "spinner back y 1.871, nearest engine surface 4.0 mm, hub off-axis 0.00 mm"
+  },
+  {
+   "name": "z-fight: no coplanar overlapping paint faces between different objects (< 0.6 mm, parallel)",
+   "ok": true,
+   "detail": "0 pairs []; samples []"
+  },
+  {
+   "name": "no refs: no A6M2 generator opens anything under nuclearoption-ref\\refs (numbers live in a6m2_spec.py)",
+   "ok": true,
+   "detail": "23 sources; offending []"
+  },
+  {
+   "name": "tub (r8 review: gaps in the front panel into the engine): rays from the eye over the forward hemisphere (2 deg grid) end on cockpit geometry inside the tub or on glass; none reaches the engine, an exterior part, an outer skin or the bay ahead of the bulkhead",
+   "ok": true,
+   "detail": "6461 rays, 0 fail"
+  },
+  {
+   "name": "wing-root seam (r8 review: open gap between wing and fuselage; r8c: LE strip + 20 mm steps over the LE root): ray sweep from 72 external directions at the root band, both sides: no inside face and no see-through at any angle",
+   "ok": true,
+   "detail": "383040 rays, 0 fail"
+  },
+  {
+   "name": "fillet smooth (r8c, game r8b LE-root spike / crease): the visible fairing surface (quarter round + foot) moves <= 2.5 x the row spacing between consecutive rows",
+   "ok": true,
+   "detail": "worst slope 1.27 at ('R', 0.743, 15)"
+  },
+  {
+   "name": "root junction (r8d, r8c sheets: shards at the wing / fillet / fuselage junction): no VISIBLE intersecting triangles of two parts at a near-coplanar (< 8 deg) angle, and no visible flipped paint normal, both sides, |x| 0.25-0.85, y -2.4..1.1",
+   "ok": true,
+   "detail": "0 shallow crossings, 0 flipped"
+  },
+  {
+   "name": "root unified (r8e: ONE mesh at the wing-fuselage junction): within 0.4 m of the root every visible skin hit is fus_center, no other skin within 5 mm of it, manifold (no edge with > 2 faces, no open edge off the designed openings); r8g: no shading normal > 60 deg off its face and no shading seam > 20 deg on smooth (< 20 deg) surface",
+   "ok": true,
+   "detail": "39859 visible hits, foreign {}, layered 0 [], visible >2-face edges 0 [], visible open edges 0 []; buried fragment edges (not seen from outside) 17, open edges on the cowl / rear joint rings 0; off-face shading normals 0 [], shading seams 0 []"
+  },
+  {
+   "name": "livery UV sanity (r8h: sealed slits spanned the atlas and painted over other islands): no paint face above 10x the median texel density",
+   "ok": true,
+   "detail": "median 173 texels/m, 68343 faces, over 10x: 0 []"
+  },
+  {
+   "name": "LE-root ray sweep, gear up (r8j: in game r8i a teal sliver + dark notch under the LE root): vertical sweeps hit no back face, lateral sweeps find no see-through slot or back face, 6 cameras see no back face, no enclosed sky and no aotake on a gear cover / door",
+   "ok": true,
+   "detail": "vertical 500x350x2 rays: back 0 []; lateral: enclosed miss 0 [], back 0; cameras (back, enclosed, cover aotake px): {'below_front': (0, 0, 0), 'front_low': (0, 0, 0), 'side_front': (0, 0, 0), 'below_front_R': (0, 0, 0), 'front_low_R': (0, 0, 0), 'side_front_R': (0, 0, 0)} {}"
+  },
+  {
+   "name": "gear bay sweep, gear up (r8k: in game r8j a light-blue crescent at the inboard edge of each closed well): parallel rays from below (up, +-30 deg in / out / fwd / aft) see no well band wider than 12 mm past the closed covers and no sky",
+   "ok": true,
+   "detail": "per grid (well cells, widest band mm, enclosed sky): {'R_up': (871, 8, 0), 'R_in': (229, 8, 0), 'R_out': (394, 8, 0), 'R_fwd': (69, 4, 0), 'R_aft': (159, 4, 0), 'L_up': (871, 8, 0), 'L_in': (229, 8, 0), 'L_out': (394, 8, 0), 'L_fwd': (69, 4, 0), 'L_aft': (159, 4, 0)}; widest 8 mm"
+  },
+  {
+   "name": "well detail (r8l: ribs + rim lip in each main well) present (>= 200 bars) and clear of the main legs / wheels at every retraction step",
+   "ok": true,
+   "detail": "detail faces 1474; contacts []"
+  },
+  {
+   "name": "cockpit parts inside the fuselage skin (r8: r7 console box and floor edges poked through the side)",
+   "ok": true,
+   "detail": "2844 vertices, 0 outside"
+  },
+  {
+   "name": "r8o C1 break_flat (user test r8n: a SOLID metal disc closed every break): at every break end the non-paint faces lying in the plane (all vertices within 12 mm, normal within 30 deg of the axis) more than 10 mm inside the skin sum to <= 0.03 m2",
+   "ok": true,
+   "detail": "21 ends, worst wing R br0 outboard end 0.001 m2 {'well': 0.0, 'metal_dark': 0.001}; "
+  },
+  {
+   "name": "r8o C2 break_see_into (stock: one looks into a hollow shell): rays along the axis through a 15 mm grid inside every break ring: >= 60 % travel >= 0.08 m past the plane before the first front face, <= 15 % hit within 0.05 m (every end, the stab / fin roots too)",
+   "ok": true,
+   "detail": "bad []; fus 0.955 aft end n4626 far 0.675 near 0.03, fus 0.955 front end n4295 far 0.983 near 0.006, fus -2.715 aft end n3224 far 1.0 near 0.0, fus -2.715 front end n3175 far 0.998 near 0.002, fus -4.143 aft end n1947 far 0.997 near 0.003, fus -4.143 front end n1875 far 0.994 near 0.005, wing R br0 outboard end n2632 far 0.991 near 0.008, wing R br0 root end n2601 far 0.983 near 0.013, wing R br1 outboard end n1439 far 0.992 near 0.008, wing R br1 root end n1393 far 0.999 near 0.001, wing R br2 outboard end n442 far 1.0 near 0.0, wing R br2 root end n412 far 0.993 near 0.005, stab R root n302 far 0.983 near 0.017, wing L br0 outboard end n2635 far 0.997 near 0.003, wing L br0 root end n2602 far 0.979 near 0.015, wing L br1 outboard end n1441 far 0.999 near 0.001, wing L br1 root end n1390 far 0.978 near 0.013, wing L br2 outboard end n444 far 0.966 near 0.032, wing L br2 root end n410 far 1.0 near 0.0, stab L root n302 far 0.997 near 0.0, fin root n327 far 0.982 near 0.015"
+  },
+  {
+   "name": "r8o C11 break_deep_wall (review of r8o round 2: the firewall disc sat 0.17 m in, 2 cm past the 0.15 m windows of C3 / C10): at every break end no single plane across the axis - any non-paint material, metal_dark and interior included - is the first hit of > 60 % of the axial rays within 0.5 m of the break, except the documented DEEP_WALL_ALLOW walls",
+   "ok": true,
+   "detail": "over, not allowed: []; allowed: ['wing R br1 outboard end 0.94 at 0.40 m interior [bay-end wall of the lined wing cavity in the liner paint (round 2; stock: first full rib 0.4 m or more in)]', 'wing R br1 root end 0.87 at 0.40 m interior [bay-end wall of the lined wing cavity in the liner paint (round 2; stock: first full rib 0.4 m or more in)]', 'wing R br2 outboard end 0.96 at 0.40 m interior [bay-end wall of the lined wing cavity in the liner paint (round 2; stock: first full rib 0.4 m or more in)]', 'wing R br2 root end 0.92 at 0.47 m interior [bay-end wall of the lined wing cavity in the liner paint (round 2; stock: first full rib 0.4 m or more in)]', 'stab R root 0.98 at 0.30 m interior [bay-end wall of the lined stab root cavity (TAIL_CAVITY 0.30 m), liner paint]', 'wing L br1 outboard end 0.94 at 0.40 m interior [bay-end wall of the lined wing cavity in the liner paint (round 2; stock: first full rib 0.4 m or more in)]', 'wing L br1 root end 0.87 at 0.40 m interior [bay-end wall of the lined wing cavity in the liner paint (round 2; stock: first full rib 0.4 m or more in)]', 'wing L br2 outboard end 0.95 at 0.40 m interior [bay-end wall of the lined wing cavity in the liner paint (round 2; stock: first full rib 0.4 m or more in)]', 'wing L br2 root end 0.93 at 0.47 m interior [bay-end wall of the lined wing cavity in the liner paint (round 2; stock: first full rib 0.4 m or more in)]', 'stab L root 0.99 at 0.30 m interior [bay-end wall of the lined stab root cavity (TAIL_CAVITY 0.30 m), liner paint]', 'fin root 0.89 at 0.30 m interior [bay-end wall of the lined fin root cavity (TAIL_CAVITY 0.30 m), liner paint]']; max plane per end: fus 0.955 aft end 0.035@0.1st, fus 0.955 front end 0.032@0.1st, fus -2.715 aft end 0.052@0.1st, fus -2.715 front end 0.088@0.45st, fus -4.143 aft end 0.053@0.1st, fus -4.143 front end 0.123@0.1st, wing R br0 outboard end 0.595@0.421in, wing R br0 root end 0.037@0.106me, wing R br1 outboard end 0.937@0.4in, wing R br1 root end 0.869@0.4in, wing R br2 outboard end 0.962@0.4in, wing R br2 root end 0.917@0.475in, stab R root 0.977@0.298in, wing L br0 outboard end 0.593@0.421in, wing L br0 root end 0.037@0.106me, wing L br1 outboard end 0.942@0.4in, wing L br1 root end 0.873@0.4in, wing L br2 outboard end 0.946@0.4in, wing L br2 root end 0.927@0.475in, stab L root 0.993@0.298in, fin root 0.887@0.298in"
+  },
+  {
+   "name": "r8o C10 break_one_plane (review of r8o round 1: 84-94 % of the axial rays into every wing / stab / fin end stopped on ONE rib plane): at every break end <= 30 % of the axial rays have their first hit on one plane across the axis within 0.15 m of the break",
+   "ok": true,
+   "detail": "bad []; fus 0.955 aft end 0.061, fus 0.955 front end 0.032, fus -2.715 aft end 0.052, fus -2.715 front end 0.083, fus -4.143 aft end 0.053, fus -4.143 front end 0.123, wing R br0 outboard end 0.003, wing R br0 root end 0.015, wing R br1 outboard end 0.002, wing R br1 root end 0.011, wing R br2 outboard end 0.0, wing R br2 root end 0.007, stab R root 0.017, wing L br0 outboard end 0.002, wing L br0 root end 0.015, wing L br1 outboard end 0.003, wing L br1 root end 0.01, wing L br2 outboard end 0.0, wing L br2 root end 0.005, stab L root 0.003, fin root 0.003"
+  },
+  {
+   "name": "r8o C3 struct_no_plate (stock aircraft_structure only on thin members): every coplanar connected structure region AND the union of every plane of structure faces (connected or not, 5 mm raster) has w_eff = 2 A / perimeter <= 0.25 m, and seen head-on from every break end structure within 0.5 m (round 3; round 2: 0.15 m) covers <= 30 % of the section (projected: first axial hits; r8o round 1 84-94 %)",
+   "ok": true,
+   "detail": "over: []; coverage over 30 %: []; max per part connected {'avionics_rear': 0.214, 'fin': 0.022, 'fus_center': 0.03, 'fus_engine': 0.029, 'fus_rear': 0.03, 'fus_tail': 0.029, 'stab_L': 0.019, 'stab_R': 0.018, 'wing_inner_L': 0.055, 'wing_inner_R': 0.055, 'wing_mid_L': 0.195, 'wing_mid_R': 0.195, 'wing_tip_L': 0.019, 'wing_tip_R': 0.018}; union {'avionics_rear': 0.195, 'fus_center': 0.024, 'fus_engine': 0.023, 'fus_rear': 0.024, 'fus_tail': 0.023, 'wing_mid_L': 0.182, 'wing_mid_R': 0.181}; coverage {'fus 0.955 aft end': 0.035, 'fus 0.955 front end': 0.034, 'fus -2.715 aft end': 0.052, 'fus -2.715 front end': 0.188, 'fus -4.143 aft end': 0.055, 'fus -4.143 front end': 0.284, 'wing R br0 outboard end': 0.0, 'wing R br0 root end': 0.026, 'wing R br1 outboard end': 0.022, 'wing R br1 root end': 0.028, 'wing R br2 outboard end': 0.038, 'wing R br2 root end': 0.007, 'stab R root': 0.017, 'wing L br0 outboard end': 0.0, 'wing L br0 root end': 0.031, 'wing L br1 outboard end': 0.015, 'wing L br1 root end': 0.029, 'wing L br2 outboard end': 0.054, 'wing L br2 root end': 0.0, 'stab L root': 0.0, 'fin root': 0.015}"
+  },
+  {
+   "name": "r8o C4 struct_no_volume (r8n: the tank boxes, firewall and oil tank were structure solids): no closed structure component encloses > 0.005 m3",
+   "ok": true,
+   "detail": "0 []"
+  },
+  {
+   "name": "r8o C5 tanks_material (user test r8n: a \"box\" in the structure texture through the damage holes): every face inside the fuselage, oil and wing tank bounds is tank metal or a dark strap, >= 1 tank cell in fus_center, fus_engine and each wing_inner, fuselage tank >= 15 mm clear of the skin / guns / cockpit",
+   "ok": true,
+   "detail": "wrong faces {}; tank cells {'wing_tank_R': 1, 'wing_tank_L': 1, 'fus_tank': 1, 'oil_tank': 1}; fus tank clearance {'fus_tank': 0.0599} m"
+  },
+  {
+   "name": "r8o C6 internals_in_own_part (r8n: the wing tank stood 94 mm through the root break): no internal vertex past its part's break planes; structure (stubs, spars, longerons) ends >= 15 mm short, tanks / frames >= 0.10 m inside",
+   "ok": true,
+   "detail": "0 []; nearest structure 15.1 mm, tank 127.4 mm inside; not counted: the Type 97 barrels of fus_engine reach 0 mm past the cowl joint to the receivers"
+  },
+  {
+   "name": "r8o C7 hole_view_fwd (user test r8n: the \"box\" through the holes): rays into the upper forward fuselage (y -0.30..1.10, z > 0, 20 mm grid, skin + inner skin removed = HP 0 holes): structure <= 25 % of the first hits, none on a structure plate (w_eff > 0.25)",
+   "ok": true,
+   "detail": "3781 hits, structure 5.9 %, on plates 0; by material {'interior': 1864, 'tank': 1384, 'metal_dark': 253, 'structure': 223, 'ck_grey': 20, 'ck_panel': 16, 'ck_console': 14, 'gear': 7}"
+  },
+  {
+   "name": "r8o C8 seam_dark (r8g / 1.9.13 seam backing): at every joint the lining within 25 mm of the plane (inner-skin band, wing liner band, skin edge) is 100 % metal_dark",
+   "ok": true,
+   "detail": "6209 lining faces; not dark {}"
+  },
+  {
+   "name": "r8o C9 break_view_with_children (open breaks: the cockpit backs / hollow fuselage seen through the open ends): see-through with culling ON <= 0.05 % for fus_center with every cockpit_* / gauge_* part from the front break, and fus_rear alone from both ends",
+   "ok": true,
+   "detail": "fus_center + cockpit from the front break: 0 / 33712 px = 0.000 %; fus_rear from both ends: 16 / 111934 px = 0.014 %"
+  },
+  {
+   "name": "see-through with backface culling ON: whole model 14 views and every part alone 6 views (detached part): enclosed hole pixels <= 0.05 % of the silhouette (0.1 % on wing_C / wing_inner: the open well seen through the root notch)",
+   "ok": true,
+   "detail": "whole 0 / 352090 px = 0.000 %; parts over 0.05 %: []"
+  },
+  {
+   "name": "LF-40 front row (R2, design 3.4): 3 blades, each the x-mirror of its aft blade 0.23 m ahead (mirror-handed for turnDirection -1, procedural A6M2 loft), one mesh, material prop only, no children",
+   "ok": true,
+   "detail": "worst vertex 1.00e-05 m"
+  },
+  {
+   "name": "LF-40 aft row: 3 blades, one mesh each, material prop only, no children (memory prop-blade-one-renderer: 6 blades in all)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "LF-40 front hub on the thrust axis, ROW_GAP ahead of the aft hub, parent prop_fwd -> fus_engine (a sibling of prop_aft, never its child)",
+   "ok": true,
+   "detail": "fwd (0.0, 2.3013, 0.0)"
+  },
+  {
+   "name": "LF-40 no radio mast (design 3.5): no aerial object, no aerial / aerial_wire attachment row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "LF-40 hook kept (decision 0, user 2026-11-28): the A6M2 tailhook object and the contract tailhook row",
+   "ok": true,
+   "detail": "{'name': 'tailhook', 'pivot': [-0.0, -0.0773, -3.6735], 'length': 1.9, 'stowed_up_deg': 0.1, 'deployed_deg': -70.0, 'cast': [-0.0, -0.1523, -4.2735], 'slot_y0': -3.6285}"
+  },
+  {
+   "name": "LF-40 empties (design 3.3): engine_L / _R, exhaust_point_L / _R, sensor_irst / _cam / _laser at their spec places under fus_engine",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "LF-40 contract: jsonKey LF40, round R4, two prop rows (aft +1 / fwd -1), the remaining placeholders named (no 30 mm / front-row placeholder left), the nose block, the R3 block",
+   "ok": true,
+   "detail": "{\"generator\": \"blender/lf40/build_lf40.py (imports blender/a6m2/build_a6m2.py r8o, never edits it)\", \"aircraft\": \"LF-40 Zero\", \"jsonKey\": \"LF40\", \"round\": \"R4\", \"base\": \"A6M2 r8o\", \"frame\": \"Unity: x "
+  },
+  {
+   "name": "LF-40 R2 blade-lip: the aft row swept a full turn (72 positions) clears the cowl / fus_engine by >= 2.5 mm (signed; rows moved 60.0 mm forward; the shipped A6M2 row passes 53 mm through its lip)",
+   "ok": true,
+   "detail": "aft 6.36 mm at ('prop_blade_1', 230, 0.513, 1.9758); front row 234.0 mm"
+  },
+  {
+   "name": "LF-40 R2 row-to-row: swept blade envelopes of the two rows >= 0.05 m apart at every radius (design 3.4: 81 mm at R0)",
+   "ok": true,
+   "detail": "min 80.6 mm at r 0.50-0.52 m"
+  },
+  {
+   "name": "LF-40 R2 split spinner: axial gap between the aft piece and the front cone 0 < gap <= 5 mm, radii matched within 10 mm (GA-25X 1 \"props detached\")",
+   "ok": true,
+   "detail": {
+    "gap_mm": 3.0,
+    "r_aft": 0.2242,
+    "r_fwd": 0.2238
+   }
+  },
+  {
+   "name": "LF-40 R2 radial rays: inside the lip opening (y 1.80-1.97) every ray meets the nose case / spinner at r >= 0.19 (no gap to the axis); across the spinner split every ray meets the drum or a piece at r >= 0.19; along the hub no waist",
+   "ok": true,
+   "detail": {
+    "cowl_min_r": 0.1978,
+    "joint_min_r": 0.1995,
+    "waist": [],
+    "n": 2208
+   }
+  },
+  {
+   "name": "LF-40 R2 prop hubs on the thrust line (x 0, z 0 = the A6M2 axis): spinner rings and each row's blade-tip circle centred within 0.5 mm, both rows the same tip radius (1 mm)",
+   "ok": true,
+   "detail": {
+    "hub_aft": [
+     0.0,
+     0.0
+    ],
+    "hub_fwd": [
+     0.0,
+     0.0
+    ],
+    "ring_aft_mm": 0.0,
+    "ring_fwd_mm": 0.0,
+    "tips_aft_mm": 0.0,
+    "tips_fwd_mm": 0.0,
+    "tip_r": [
+     1.5055,
+     1.5055,
+     1.5055,
+     1.5055,
+     1.5055,
+     1.5055
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R2 hub colliders: one convex hub collider mesh per prop part (prop_aft_colmesh under prop, prop_fwd_colmesh under prop_fwd), separated from each other and from fus_engine (whose convex collider ends at its foremost vertex) by planes across the axis; spinner-sized (r <= 0.26), never a blade or disc",
+   "ok": true,
+   "detail": {
+    "aft_y": [
+     1.985,
+     2.1885
+    ],
+    "fwd_y": [
+     2.1915,
+     2.69
+    ],
+    "fus_engine_max_y": 1.972,
+    "aft_to_fwd_mm": 3.0,
+    "engine_to_aft_mm": 13.02,
+    "trigger_aft_to_fwd_collider_mm": 90.2,
+    "trigger_fwd_to_aft_collider_mm": 82.8,
+    "radius_max": 0.2504
+   }
+  },
+  {
+   "name": "LF-40 R2 strike triggers (0.06 m, at each hub plane) >= 0.08 m clear of the OTHER row's hub collider (design 3.2: a trigger never reports the other row)",
+   "ok": true,
+   "detail": {
+    "aft_y": [
+     1.985,
+     2.1885
+    ],
+    "fwd_y": [
+     2.1915,
+     2.69
+    ],
+    "fus_engine_max_y": 1.972,
+    "aft_to_fwd_mm": 3.0,
+    "engine_to_aft_mm": 13.02,
+    "trigger_aft_to_fwd_collider_mm": 90.2,
+    "trigger_fwd_to_aft_collider_mm": 82.8,
+    "radius_max": 0.2504
+   }
+  },
+  {
+   "name": "LF-40 R2 period nose parts gone: no Type 97 empties (muzzle_gun_* / flash_gun_*), no gunmetal (barrels) in fus_engine",
+   "ok": true,
+   "detail": {
+    "gunmetal": []
+   }
+  },
+  {
+   "name": "LF-40 R2 turbines: two cores in fire cans (r 0.23 at x +-0.24) with >= 15 mm to the cowl inner skin all round (R0: 20 mm) and >= 15 mm between the cans",
+   "ok": true,
+   "detail": {
+    "can_to_skin_min_mm": 75.8,
+    "between_mm": 20.0
+   }
+  },
+  {
+   "name": "LF-40 R2 exhaust slots: each mouth centred on its engine IR source empty (<= 5 mm), INSIDE the skin (slot centre >= 25 mm in) in an aft-facing recess front wall",
+   "ok": true,
+   "detail": {
+    "exhaust_point_R": [
+     0.0,
+     34.9
+    ],
+    "exhaust_point_L": [
+     0.0,
+     34.9
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R2 exhaust inside the cowl skin (R2 attempt 2): no vertex of pipe, flange, slot lip, cool-air gap, recess or its back layer more than 0.5 mm outside the built skin surface",
+   "ok": true,
+   "detail": {
+    "exhaust_point_R": [
+     0.0,
+     -17.42
+    ],
+    "exhaust_point_L": [
+     0.0,
+     -17.42
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R2 jet pipes clear (R2 attempt 2): 0 intersecting triangle pairs of each pipe + flange with the fire cans (shell + dome) and cores, the mount truss, the oil tank, the other pipe and the cowl skin; pipe built into fus_engine; bend radius >= 1.3 x the section half size",
+   "ok": true,
+   "detail": {
+    "exhaust_point_R": [
+     {
+      "cans": 0,
+      "truss": 0,
+      "oil": 0,
+      "other_pipe": 0,
+      "skin": 0
+     },
+     1.359,
+     0
+    ],
+    "exhaust_point_L": [
+     {
+      "cans": 0,
+      "truss": 0,
+      "oil": 0,
+      "other_pipe": 0,
+      "skin": 0
+     },
+     1.357,
+     0
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R2 lower cowl, built mesh: no metal_dark / exhaust vertex of fus_engine (y 0.96-1.40, below 45 deg) more than 0.5 mm outside the skin (the attempt-1 jet-pipe hump stood 55 mm out)",
+   "ok": true,
+   "detail": {
+    "count": 0,
+    "worst": []
+   }
+  },
+  {
+   "name": "LF-40 R2 exhaust recess closed: rays from outside into each recess and from inside the cowl onto its back layer meet a front face first (no see-through)",
+   "ok": true,
+   "detail": {
+    "rays": 1200,
+    "back_face_first": 0,
+    "worst": []
+   }
+  },
+  {
+   "name": "LF-40 R2 fire cans closed aft by a dome (the jet pipe leaves through the can wall, never across the open can); oil tank clear of both cans",
+   "ok": true,
+   "detail": {
+    "aft_dome": true,
+    "oil_tank_to_can_mm": 18.5
+   }
+  },
+  {
+   "name": "LF-40 R2 sensor fairings flush (R2 attempt 2): the top stands -1.5 .. 2.1 mm from the cowl's flush surface (panel-line depth) and every open edge of it lies ON the skin as built (<= 0.05 mm): no sheet edge, no step",
+   "ok": true,
+   "detail": {
+    "sensor_fairing_L": {
+     "top_max_mm": 2.1,
+     "top_min_mm": -0.0,
+     "edge_off_skin_max_mm": 0.0,
+     "glass_faces": 24,
+     "frame_faces": 72,
+     "glass_rgb": [
+      0.16,
+      0.13,
+      0.06
+     ]
+    },
+    "sensor_fairing_R": {
+     "top_max_mm": 2.1,
+     "top_min_mm": -0.0,
+     "edge_off_skin_max_mm": 0.0,
+     "glass_faces": 120,
+     "frame_faces": 120,
+     "glass_rgb": [
+      0.16,
+      0.13,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "name": "LF-40 R2 sensor windows (R2 attempt 2): each window = tinted panes (sensor_glass, base colour not black: max channel >= 0.1) in dark ring frames on a painted face",
+   "ok": true,
+   "detail": {
+    "sensor_fairing_L": [
+     24,
+     72,
+     [
+      0.16,
+      0.13,
+      0.06
+     ]
+    ],
+    "sensor_fairing_R": [
+     120,
+     120,
+     [
+      0.16,
+      0.13,
+      0.06
+     ]
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R2 sensor fairings L (IRST) / R (camera + laser) in the cowl troughs under fus_engine, windows in sensor_glass, every paint loop on a real livery UV (borrowed from the trough floor)",
+   "ok": true,
+   "detail": {
+    "sensor_fairing_L": {
+     "parent": "fus_engine",
+     "paint_faces": 121,
+     "zero_uv": 0,
+     "glass": true,
+     "y": [
+      0.905,
+      1.282
+     ]
+    },
+    "sensor_fairing_R": {
+     "parent": "fus_engine",
+     "paint_faces": 119,
+     "zero_uv": 0,
+     "glass": true,
+     "y": [
+      0.905,
+      1.282
+     ]
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 30 mm guns (design 3.5 / 6.2): barrel 0.35 m proud of the LE with a muzzle device and a blast fairing on wing_inner, bullet origin 0.03 m ahead of the device and flash at its exit, bore line clear of the whole aircraft for 60 m, origins > disc + 0.3 m",
+   "ok": true,
+   "detail": {
+    "L": {
+     "parent": "wing_inner_L",
+     "proud_m": 0.35,
+     "muzzle_ahead_m": 0.03,
+     "flash_to_tip_mm": 0.0,
+     "bore_hit": null,
+     "r_m": 1.946,
+     "muzzle_inside_mesh": false,
+     "mats": [
+      "gunmetal",
+      "metal_dark",
+      "paint"
+     ]
+    },
+    "R": {
+     "parent": "wing_inner_R",
+     "proud_m": 0.35,
+     "muzzle_ahead_m": 0.03,
+     "flash_to_tip_mm": 0.0,
+     "bore_hit": null,
+     "r_m": 1.946,
+     "muzzle_inside_mesh": false,
+     "mats": [
+      "gunmetal",
+      "metal_dark",
+      "paint"
+     ]
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 gun bay (design 3.5 / 11): receiver + belt box + chute inside the wing_inner skin, 0 triangle pairs with the wing_inner mesh (the bay rib and the front-spar web segments the receiver crosses are out), belt box >= 0.024 m^3 (120 x 30 mm rounds, ~0.2 L each with links)",
+   "ok": true,
+   "detail": {
+    "L": {
+     "vertices_outside_skin": 0,
+     "overlap_with_wing_inner_tris": 0,
+     "belt_volume_m3": 0.0299,
+     "cleared": [
+      74,
+      5
+     ]
+    },
+    "R": {
+     "vertices_outside_skin": 0,
+     "overlap_with_wing_inner_tris": 0,
+     "belt_volume_m3": 0.0299,
+     "cleared": [
+      74,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 gear sweep, 24 steps (0 .. retract, design 15 R3): legs + wheels + their strips never cut the skins (outside the 0.25 m hinge region, A6M2 rule), never touch the gun bays, barrels or pylons, the two gears never touch",
+   "ok": true,
+   "detail": {
+    "steps": 25,
+    "skin_hits": [],
+    "obstacle_hits": [],
+    "hinge_region_pairs": 147
+   }
+  },
+  {
+   "name": "LF-40 R3 strengthened gear (design 3.5, R3 finding): slider / fork / axle radii +15..20 % ({'oleo': 1.0, 'slider': 1.17, 'fork': 1.17, 'link': 1.0}); the oleo, bands and torque link keep the A6M2 radii (they pass the leg slot with 0.5 mm to spare); same pivot / axis / retract angle / wheel / cover",
+   "ok": true,
+   "detail": {
+    "scales": {
+     "oleo": 1.0,
+     "slider": 1.17,
+     "fork": 1.17,
+     "link": 1.0
+    },
+    "slider_r": 0.0608,
+    "a6m2_slider_r": 0.052,
+    "note": "oleo, bands and torque link keep the A6M2 radii: they pass the leg slot with 0.5 mm to spare (R3 measure on the A6M2 r8o)"
+   }
+  },
+  {
+   "name": "LF-40 R3 well detail re-run with the strengthened legs (design 15 R3): >= 95 % of the well ribs kept (a rib the leg would touch is dropped, never cut)",
+   "ok": true,
+   "detail": {
+    "kept": {
+     "ring": 76,
+     "ring_shallow": 4,
+     "radial": 102,
+     "radial_shallow": 4,
+     "lip": 66
+    },
+    "dropped": {
+     "radial": 4,
+     "lip": 2
+    },
+    "faces": 1512,
+    "dark_ceiling_faces": 98
+   }
+  },
+  {
+   "name": "LF-40 R3 pylons (design 3.5 / 6.1): pylon_centre (root), pylon_inner_L/R (wing_inner), pylon_outer_L/R (wing_mid) on their parts; flat bottom ON the hardpoint (<= 1 mm), hardpoint under the pylon foot and on the same part; separate objects, not in any collider (MESH_OF); paint (borrowed livery UV)",
+   "ok": true,
+   "detail": {
+    "pylon_centre": {
+     "parent": "fus_center",
+     "want": "fus_center",
+     "bottom_on_hp_mm": 0.0,
+     "hp_under_foot": true,
+     "hp_parent": "fus_center",
+     "in_collider_list": false,
+     "mats": [
+      "paint"
+     ],
+     "length": 0.9
+    },
+    "pylon_inner_L": {
+     "parent": "wing_inner_L",
+     "want": "wing_inner_L",
+     "bottom_on_hp_mm": 0.0,
+     "hp_under_foot": true,
+     "hp_parent": "wing_inner_L",
+     "in_collider_list": false,
+     "mats": [
+      "paint"
+     ],
+     "length": 1.1
+    },
+    "pylon_inner_R": {
+     "parent": "wing_inner_R",
+     "want": "wing_inner_R",
+     "bottom_on_hp_mm": 0.0,
+     "hp_under_foot": true,
+     "hp_parent": "wing_inner_R",
+     "in_collider_list": false,
+     "mats": [
+      "paint"
+     ],
+     "length": 1.1
+    },
+    "pylon_outer_L": {
+     "parent": "wing_mid_L",
+     "want": "wing_mid_L",
+     "bottom_on_hp_mm": 0.0,
+     "hp_under_foot": true,
+     "hp_parent": "wing_mid_L",
+     "in_collider_list": false,
+     "mats": [
+      "paint"
+     ],
+     "length": 0.9
+    },
+    "pylon_outer_R": {
+     "parent": "wing_mid_R",
+     "want": "wing_mid_R",
+     "bottom_on_hp_mm": 0.0,
+     "hp_under_foot": true,
+     "hp_parent": "wing_mid_R",
+     "in_collider_list": false,
+     "mats": [
+      "paint"
+     ],
+     "length": 0.9
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 pylons clear: no pylon touches a flap at +-60 deg, a flaperon at +-30 deg, an open door, the gear down or along its sweep, a barrel or another pylon",
+   "ok": true,
+   "detail": {
+    "pylon_centre": [],
+    "pylon_inner_L": [],
+    "pylon_inner_R": [],
+    "pylon_outer_L": [],
+    "pylon_outer_R": []
+   }
+  },
+  {
+   "name": "LF-40 R3 store boxes on the BUILT pylons (design 6.1, R0 rules): every option of every list at its hardpoint(s): no contact and >= 30 mm to flaps +-60, flaperons +-30, open doors, the gear down and its sweep, the wing, the fuselage, the barrels and the other pylons; 3-point ground >= 0.14 m centre (sag 0.09 + 0.05) / 0.30 m wing; prop disc radial >= 0.10 m; >= 0.25 m to the 30 mm barrels; >= 1.0 m inboard of the fold hinge",
+   "ok": true,
+   "detail": {
+    "Centreline:nuclearBomb1_external:hp_centre": [
+     0.141,
+     1.853,
+     5.166
+    ],
+    "Centreline:bomb_500_single:hp_centre": [
+     0.231,
+     1.799,
+     5.142
+    ],
+    "Centreline:bomb_250_glide_single:hp_centre": [
+     0.319,
+     1.896,
+     5.21
+    ],
+    "Inner Pylons:AAM1_single:hp_inner_L": [
+     0.664,
+     0.401,
+     2.793
+    ],
+    "Inner Pylons:AAM1_single:hp_inner_R": [
+     0.664,
+     0.401,
+     2.793
+    ],
+    "Inner Pylons:AAM3_double:hp_inner_L": [
+     0.686,
+     0.363,
+     2.495
+    ],
+    "Inner Pylons:AAM3_double:hp_inner_R": [
+     0.686,
+     0.364,
+     2.493
+    ],
+    "Inner Pylons:AGM1_triple:hp_inner_L": [
+     0.647,
+     0.316,
+     2.578
+    ],
+    "Inner Pylons:AGM1_triple:hp_inner_R": [
+     0.647,
+     0.317,
+     2.578
+    ],
+    "Inner Pylons:Rocket2_4Pod:hp_inner_L": [
+     0.577,
+     0.444,
+     2.773
+    ],
+    "Inner Pylons:Rocket2_4Pod:hp_inner_R": [
+     0.577,
+     0.446,
+     2.773
+    ],
+    "Inner Pylons:bomb_glide1_double_line:hp_inner_L": [
+     0.532,
+     0.458,
+     2.845
+    ],
+    "Inner Pylons:bomb_glide1_double_line:hp_inner_R": [
+     0.532,
+     0.458,
+     2.845
+    ],
+    "Outer Pylons:AAM3_single:hp_outer_L": [
+     0.835,
+     1.318,
+     1.838
+    ],
+    "Outer Pylons:AAM3_single:hp_outer_R": [
+     0.835,
+     1.318,
+     1.837
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R3 gear-down strips (design 3.5, bug-fix review 11-07 #8: \"only one pair\" rejected): 11 strips (legs, leg doors, fuselage sides under the cockpit, wing roots, spine, fin L/R), each its own object in light_off only, a child of the part it sits on (leg / door strips under wing_inner via the strut: they leave with the wing), on its surface (every vertex <= 6 mm from it), >= 0.30 m long",
+   "ok": true,
+   "detail": {
+    "slimelight_leg_L": {
+     "parent": "gear_main_L_strut",
+     "chain": [
+      "gear_main_L_strut",
+      "wing_inner_L",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 5.11,
+     "length": 0.326
+    },
+    "slimelight_leg_R": {
+     "parent": "gear_main_R_strut",
+     "chain": [
+      "gear_main_R_strut",
+      "wing_inner_R",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 5.11,
+     "length": 0.326
+    },
+    "slimelight_door_L": {
+     "parent": "gear_main_L_strut",
+     "chain": [
+      "gear_main_L_strut",
+      "wing_inner_L",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 2.91,
+     "length": 0.668
+    },
+    "slimelight_door_R": {
+     "parent": "gear_main_R_strut",
+     "chain": [
+      "gear_main_R_strut",
+      "wing_inner_R",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 2.91,
+     "length": 0.668
+    },
+    "slimelight_fus_L": {
+     "parent": "fus_center",
+     "chain": [
+      "fus_center",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 4.03,
+     "length": 0.801
+    },
+    "slimelight_fus_R": {
+     "parent": "fus_center",
+     "chain": [
+      "fus_center",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 4.09,
+     "length": 0.801
+    },
+    "slimelight_root_L": {
+     "parent": "wing_inner_L",
+     "chain": [
+      "wing_inner_L",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 4.0,
+     "length": 0.722
+    },
+    "slimelight_root_R": {
+     "parent": "wing_inner_R",
+     "chain": [
+      "wing_inner_R",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 4.0,
+     "length": 0.722
+    },
+    "slimelight_spine": {
+     "parent": "fus_rear",
+     "chain": [
+      "fus_rear",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 4.03,
+     "length": 0.802
+    },
+    "slimelight_fin_L": {
+     "parent": "fin",
+     "chain": [
+      "fin",
+      "fus_tail",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 4.04,
+     "length": 0.885
+    },
+    "slimelight_fin_R": {
+     "parent": "fin",
+     "chain": [
+      "fin",
+      "fus_tail",
+      "A6M2_root"
+     ],
+     "mats": [
+      "light_off"
+     ],
+     "max_off_mm": 4.1,
+     "length": 0.876
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 tips (design 3.5): flush LED lens = its own object on wing_fold (navred L / navgreen R, <= 2.0 mm off the tip skin, for the stock NavLights), no period lamp left in the fold mesh, forward + aft RWR dielectric windows in it; folded with the tip 10..90 deg the lens and windows never touch wing_tip / wing_mid",
+   "ok": true,
+   "detail": {
+    "L": {
+     "lens_parent": "wing_fold_L",
+     "lens_mats": [
+      "navred"
+     ],
+     "lens_off_mm": 1.5,
+     "fold_mats": [
+      "paint",
+      "dielectric"
+     ],
+     "rwr_faces": 2842,
+     "fold_clash_deg": []
+    },
+    "R": {
+     "lens_parent": "wing_fold_R",
+     "lens_mats": [
+      "navgreen"
+     ],
+     "lens_off_mm": 1.5,
+     "fold_mats": [
+      "paint",
+      "dielectric"
+     ],
+     "rwr_faces": 2842,
+     "fold_clash_deg": []
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 tips flush (attempt 2, visual review \"broken lens geometry\"): sampled on every triangle (15 points each), the LED lens and the RWR windows are OUTSIDE the tip skin (min signed gap > 0) and no triangle of either intersects it (0 BVH overlap pairs); lens <= 2.0 mm, RWR <= 1.5 mm proud (no sliver standing up; nominal tops 1.2 / 0.8 mm, local chord pushes add the rest)",
+   "ok": true,
+   "detail": {
+    "L": {
+     "lens_min_gap_mm": 0.201,
+     "lens_max_gap_mm": 1.505,
+     "lens_skin_tri_pairs": 0,
+     "rwr_min_gap_mm": 0.151,
+     "rwr_max_gap_mm": 1.325,
+     "rwr_skin_tri_pairs": 0,
+     "lens_tris": 1424,
+     "rwr_tris": 2842
+    },
+    "R": {
+     "lens_min_gap_mm": 0.201,
+     "lens_max_gap_mm": 1.504,
+     "lens_skin_tri_pairs": 0,
+     "rwr_min_gap_mm": 0.151,
+     "rwr_max_gap_mm": 1.325,
+     "rwr_skin_tri_pairs": 0,
+     "lens_tris": 1424,
+     "rwr_tris": 2842
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 pylon form (attempt 3, visual review of f26e51a \"blisters / soap bars, not the stock family\"; stock FS-20 / A-19 sampled at run time): flat vertical sides (wall lean <= 1.5 mm over the middle), a flat keel over >= 85 % of the length, a raked nose (top rising monotonically from the front; nose end 0.30-0.55 of the depth and >= 40 mm below the skin), a squared full-height tail cut (>= 0.75 of the depth), both ends cut to 0.40-0.60 of the width in plan; the section taller than wide (width / visible depth 0.70-0.95, stock 0.76-0.80); centre >= inner >= outer width",
+   "ok": true,
+   "detail": {
+    "pylon_centre": {
+     "width_m": 0.104,
+     "length_m": 0.9,
+     "visible_depth_m": 0.122,
+     "w_over_depth": 0.853,
+     "keel_frac": 0.907,
+     "nose_end_h_frac": 0.4,
+     "nose_below_skin_m": 0.08,
+     "nose_end_w": 0.5,
+     "tail_end_w": 0.5,
+     "tail_end_h_frac": 0.958,
+     "rake_monotonic": true,
+     "rake_profile": [
+      [
+       0.0061,
+       0.1283
+      ],
+      [
+       0.0502,
+       0.1277
+      ],
+      [
+       0.0517,
+       0.127
+      ],
+      [
+       0.0537,
+       0.1264
+      ],
+      [
+       0.056,
+       0.1258
+      ],
+      [
+       0.0589,
+       0.1253
+      ],
+      [
+       0.0622,
+       0.1248
+      ],
+      [
+       0.0657,
+       0.1244
+      ],
+      [
+       0.0698,
+       0.124
+      ],
+      [
+       0.0741,
+       0.1237
+      ],
+      [
+       0.0789,
+       0.1233
+      ],
+      [
+       0.084,
+       0.123
+      ],
+      [
+       0.0895,
+       0.1228
+      ],
+      [
+       0.0952,
+       0.1226
+      ],
+      [
+       0.1014,
+       0.1224
+      ],
+      [
+       0.1078,
+       0.1222
+      ],
+      [
+       0.1147,
+       0.1221
+      ],
+      [
+       0.1217,
+       0.122
+      ],
+      [
+       0.1292,
+       0.1219
+      ],
+      [
+       0.1369,
+       0.1219
+      ],
+      [
+       0.1403,
+       0.1218
+      ],
+      [
+       0.1403,
+       0.1218
+      ],
+      [
+       0.1404,
+       0.1219
+      ],
+      [
+       0.1404,
+       0.1219
+      ]
+     ],
+     "wall_lean_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sides_flat": true
+    },
+    "pylon_inner_L": {
+     "width_m": 0.1,
+     "length_m": 1.1,
+     "visible_depth_m": 0.118,
+     "w_over_depth": 0.85,
+     "keel_frac": 0.907,
+     "nose_end_h_frac": 0.4,
+     "nose_below_skin_m": 0.146,
+     "nose_end_w": 0.5,
+     "tail_end_w": 0.5,
+     "tail_end_h_frac": 0.98,
+     "rake_monotonic": true,
+     "rake_profile": [
+      [
+       0.0059,
+       0.186
+      ],
+      [
+       0.0486,
+       0.179
+      ],
+      [
+       0.0502,
+       0.1727
+      ],
+      [
+       0.0523,
+       0.1674
+      ],
+      [
+       0.0548,
+       0.1624
+      ],
+      [
+       0.0578,
+       0.1582
+      ],
+      [
+       0.0613,
+       0.1541
+      ],
+      [
+       0.065,
+       0.1506
+      ],
+      [
+       0.0694,
+       0.1473
+      ],
+      [
+       0.0739,
+       0.1443
+      ],
+      [
+       0.079,
+       0.1415
+      ],
+      [
+       0.0843,
+       0.1391
+      ],
+      [
+       0.0902,
+       0.1367
+      ],
+      [
+       0.0962,
+       0.1347
+      ],
+      [
+       0.1028,
+       0.1327
+      ],
+      [
+       0.1095,
+       0.131
+      ],
+      [
+       0.1169,
+       0.1293
+      ],
+      [
+       0.1242,
+       0.1279
+      ],
+      [
+       0.1295,
+       0.1264
+      ],
+      [
+       0.1373,
+       0.1253
+      ],
+      [
+       0.139,
+       0.1241
+      ],
+      [
+       0.1381,
+       0.1232
+      ],
+      [
+       0.1373,
+       0.1223
+      ],
+      [
+       0.1366,
+       0.1214
+      ]
+     ],
+     "wall_lean_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sides_flat": true
+    },
+    "pylon_inner_R": {
+     "width_m": 0.1,
+     "length_m": 1.1,
+     "visible_depth_m": 0.118,
+     "w_over_depth": 0.85,
+     "keel_frac": 0.907,
+     "nose_end_h_frac": 0.4,
+     "nose_below_skin_m": 0.146,
+     "nose_end_w": 0.5,
+     "tail_end_w": 0.5,
+     "tail_end_h_frac": 0.98,
+     "rake_monotonic": true,
+     "rake_profile": [
+      [
+       0.0059,
+       0.186
+      ],
+      [
+       0.0486,
+       0.179
+      ],
+      [
+       0.0502,
+       0.1727
+      ],
+      [
+       0.0523,
+       0.1674
+      ],
+      [
+       0.0548,
+       0.1624
+      ],
+      [
+       0.0578,
+       0.1582
+      ],
+      [
+       0.0613,
+       0.1541
+      ],
+      [
+       0.065,
+       0.1506
+      ],
+      [
+       0.0694,
+       0.1473
+      ],
+      [
+       0.0739,
+       0.1443
+      ],
+      [
+       0.079,
+       0.1415
+      ],
+      [
+       0.0843,
+       0.1391
+      ],
+      [
+       0.0902,
+       0.1367
+      ],
+      [
+       0.0962,
+       0.1347
+      ],
+      [
+       0.1028,
+       0.1327
+      ],
+      [
+       0.1095,
+       0.131
+      ],
+      [
+       0.1169,
+       0.1293
+      ],
+      [
+       0.1242,
+       0.1279
+      ],
+      [
+       0.1322,
+       0.1264
+      ],
+      [
+       0.1373,
+       0.1253
+      ],
+      [
+       0.1391,
+       0.1241
+      ],
+      [
+       0.1383,
+       0.1232
+      ],
+      [
+       0.1373,
+       0.1223
+      ],
+      [
+       0.1365,
+       0.1214
+      ]
+     ],
+     "wall_lean_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sides_flat": true
+    },
+    "pylon_outer_L": {
+     "width_m": 0.092,
+     "length_m": 0.9,
+     "visible_depth_m": 0.117,
+     "w_over_depth": 0.783,
+     "keel_frac": 0.907,
+     "nose_end_h_frac": 0.4,
+     "nose_below_skin_m": 0.076,
+     "nose_end_w": 0.5,
+     "tail_end_w": 0.5,
+     "tail_end_h_frac": 1.001,
+     "rake_monotonic": true,
+     "rake_profile": [
+      [
+       0.0059,
+       0.1224
+      ],
+      [
+       0.0484,
+       0.1215
+      ],
+      [
+       0.0498,
+       0.1207
+      ],
+      [
+       0.0517,
+       0.1198
+      ],
+      [
+       0.0539,
+       0.1189
+      ],
+      [
+       0.0566,
+       0.1185
+      ],
+      [
+       0.0597,
+       0.1181
+      ],
+      [
+       0.063,
+       0.1177
+      ],
+      [
+       0.0669,
+       0.1173
+      ],
+      [
+       0.071,
+       0.1168
+      ],
+      [
+       0.0755,
+       0.1164
+      ],
+      [
+       0.0803,
+       0.116
+      ],
+      [
+       0.0855,
+       0.1159
+      ],
+      [
+       0.0909,
+       0.1158
+      ],
+      [
+       0.0968,
+       0.1156
+      ],
+      [
+       0.1027,
+       0.1155
+      ],
+      [
+       0.1093,
+       0.1154
+      ],
+      [
+       0.1159,
+       0.1153
+      ],
+      [
+       0.1201,
+       0.1152
+      ],
+      [
+       0.127,
+       0.1152
+      ],
+      [
+       0.1293,
+       0.1153
+      ],
+      [
+       0.1295,
+       0.1154
+      ],
+      [
+       0.1305,
+       0.1155
+      ],
+      [
+       0.1306,
+       0.1156
+      ]
+     ],
+     "wall_lean_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sides_flat": true
+    },
+    "pylon_outer_R": {
+     "width_m": 0.092,
+     "length_m": 0.9,
+     "visible_depth_m": 0.117,
+     "w_over_depth": 0.783,
+     "keel_frac": 0.907,
+     "nose_end_h_frac": 0.4,
+     "nose_below_skin_m": 0.076,
+     "nose_end_w": 0.5,
+     "tail_end_w": 0.5,
+     "tail_end_h_frac": 1.001,
+     "rake_monotonic": true,
+     "rake_profile": [
+      [
+       0.0059,
+       0.1224
+      ],
+      [
+       0.0484,
+       0.1215
+      ],
+      [
+       0.0498,
+       0.1207
+      ],
+      [
+       0.0517,
+       0.1198
+      ],
+      [
+       0.0539,
+       0.1189
+      ],
+      [
+       0.0566,
+       0.1185
+      ],
+      [
+       0.0597,
+       0.1181
+      ],
+      [
+       0.063,
+       0.1177
+      ],
+      [
+       0.0669,
+       0.1173
+      ],
+      [
+       0.071,
+       0.1168
+      ],
+      [
+       0.0755,
+       0.1164
+      ],
+      [
+       0.0803,
+       0.116
+      ],
+      [
+       0.0855,
+       0.1159
+      ],
+      [
+       0.0909,
+       0.1158
+      ],
+      [
+       0.0968,
+       0.1156
+      ],
+      [
+       0.1027,
+       0.1155
+      ],
+      [
+       0.1093,
+       0.1154
+      ],
+      [
+       0.1159,
+       0.1153
+      ],
+      [
+       0.123,
+       0.1152
+      ],
+      [
+       0.127,
+       0.1152
+      ],
+      [
+       0.1296,
+       0.1153
+      ],
+      [
+       0.1304,
+       0.1154
+      ],
+      [
+       0.1305,
+       0.1155
+      ],
+      [
+       0.1306,
+       0.1156
+      ]
+     ],
+     "wall_lean_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sides_flat": true
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 pylon root sealed + symmetric (attempt 3, visual review: \"bright top rim\", \"creased, asymmetric inner nose\"; R4 step 0: cast against the skin): behind the rake the pylon top stands >= 5 mm INSIDE the skin at the centre line and +-60 % of the half width (cast up from inside the pylon, every sample found), the side walls cross the skin line with no step or gap (rays 3 mm under / over the skin meet the wall within 1 mm, every sample hits), and every exposed vertex mirrored about the hardpoint plane lies on the pylon (<= 1 mm) and its mirrored shading normal matches the twin normal (<= 10 deg)",
+   "ok": true,
+   "detail": {
+    "pylon_centre": {
+     "wall_step_max_mm": 0.0,
+     "samples": 40,
+     "misses": 0,
+     "exposed_vertices": 466,
+     "mirror_max_mm": 0.0,
+     "normal_mirror_max_deg": 0.0,
+     "bury_samples": 60,
+     "bury_missing": 0,
+     "bury_min_mm": 16.06
+    },
+    "pylon_inner_L": {
+     "wall_step_max_mm": 0.0,
+     "samples": 40,
+     "misses": 0,
+     "exposed_vertices": 463,
+     "mirror_max_mm": 0.0,
+     "normal_mirror_max_deg": 4.61,
+     "bury_samples": 60,
+     "bury_missing": 0,
+     "bury_min_mm": 14.47
+    },
+    "pylon_inner_R": {
+     "wall_step_max_mm": 0.0,
+     "samples": 40,
+     "misses": 0,
+     "exposed_vertices": 463,
+     "mirror_max_mm": 0.0,
+     "normal_mirror_max_deg": 4.61,
+     "bury_samples": 60,
+     "bury_missing": 0,
+     "bury_min_mm": 14.5
+    },
+    "pylon_outer_L": {
+     "wall_step_max_mm": 0.0,
+     "samples": 40,
+     "misses": 0,
+     "exposed_vertices": 462,
+     "mirror_max_mm": 0.0,
+     "normal_mirror_max_deg": 5.99,
+     "bury_samples": 60,
+     "bury_missing": 0,
+     "bury_min_mm": 14.42
+    },
+    "pylon_outer_R": {
+     "wall_step_max_mm": 0.0,
+     "samples": 40,
+     "misses": 0,
+     "exposed_vertices": 462,
+     "mirror_max_mm": 0.0,
+     "normal_mirror_max_deg": 5.99,
+     "bury_samples": 60,
+     "bury_missing": 0,
+     "bury_min_mm": 14.42
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 strips (attempt 3, technical review of f26e51a: both inputs measured here): the fuselage strips run parallel to the cockpit sill line fitted in this check on the built fus_center (<= 1 deg); the leg-cover strip <= 30 mm wide measured on its mesh (principal axes); L / R sill slopes agree within 0.001",
+   "ok": true,
+   "detail": {
+    "L": {
+     "strip_slope": 0.0186,
+     "sill_slope": 0.0185,
+     "angle_deg": 0.007,
+     "door_strip_w_mm": 24.1,
+     "door_strip_len": 0.668
+    },
+    "R": {
+     "strip_slope": 0.0185,
+     "sill_slope": 0.0184,
+     "angle_deg": 0.008,
+     "door_strip_w_mm": 24.1,
+     "door_strip_len": 0.668
+    }
+   }
+  },
+  {
+   "name": "LF-40 R3 tip shells triangulated (technical review of f26e51a): the LED lens and the RWR windows carry triangles only, so \"tips flush\" holds for the triangulation Unity imports",
+   "ok": true,
+   "detail": {
+    "L": {
+     "lens_ngons": 0,
+     "rwr_ngons": 0
+    },
+    "R": {
+     "lens_ngons": 0,
+     "rwr_ngons": 0
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 canopy pieces: the five canopy objects carry the generator groups (new geometry, lf40_canopy.py; not the A6M2 canopy)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "LF-40 R4 (a) mid-rail height step across the hood-aft / rear-front bow pair <= 2.0 mm, left and right, exterior and cockpit view (each rail line fitted over its last / first 30 mm, compared at the pair centre line)",
+   "ok": true,
+   "detail": {
+    "ext_L": {
+     "step_mm": 0.01,
+     "plan_jog_mm": 22.5,
+     "hood_end_y": -1.3778,
+     "rear_start_y": -1.4238
+    },
+    "ext_R": {
+     "step_mm": 0.01,
+     "plan_jog_mm": 22.5,
+     "hood_end_y": -1.3778,
+     "rear_start_y": -1.4238
+    },
+    "ck_L": {
+     "step_mm": 0.22,
+     "plan_jog_mm": 22.57,
+     "hood_end_y": -1.3778,
+     "rear_start_y": -1.4238
+    },
+    "ck_R": {
+     "step_mm": 0.22,
+     "plan_jog_mm": 22.57,
+     "hood_end_y": -1.3778,
+     "rear_start_y": -1.4238
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 (b) no rail vertex outside a bow's outer surface (radial casts through every rail vertex inside each bow's span, both layers), no free rail end (every rail end inside a bow of its own part), no rail tab past a bow's far face; slide-invariant (rails and bows of one part move together)",
+   "ok": true,
+   "detail": {
+    "canopy_windscreen": {
+     "rail_vertices_outside_bow": 0,
+     "rail_tabs": 0,
+     "free_rail_ends": [],
+     "bows": 4,
+     "rails": 2,
+     "detail": {}
+    },
+    "canopy_hood": {
+     "rail_vertices_outside_bow": 0,
+     "rail_tabs": 0,
+     "free_rail_ends": [],
+     "bows": 4,
+     "rails": 5,
+     "detail": {}
+    },
+    "canopy_rear": {
+     "rail_vertices_outside_bow": 0,
+     "rail_tabs": 0,
+     "free_rail_ends": [],
+     "bows": 3,
+     "rails": 4,
+     "detail": {}
+    },
+    "ckcanopy_fixed": {
+     "rail_vertices_outside_bow": 0,
+     "rail_tabs": 0,
+     "free_rail_ends": [],
+     "bows": 7,
+     "rails": 6,
+     "detail": {}
+    },
+    "ckcanopy_hood": {
+     "rail_vertices_outside_bow": 0,
+     "rail_tabs": 0,
+     "free_rail_ends": [],
+     "bows": 4,
+     "rails": 4,
+     "detail": {}
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 (c) hood mid rail faired between the split bow and the hood aft bow: its 2nd difference per 2 mm no worse than the A6M2's own hood side bar measured the same way (generator path), and no droop (the rail stands at a constant height over its glass, spread <= 0.5 mm), both layers",
+   "ok": true,
+   "detail": {
+    "a6m2_second_diff_mm": 0.0845,
+    "rails": {
+     "ext_L": {
+      "second_diff_mm": 0.0412,
+      "over_glass_mm": [
+       2.86,
+       3.03
+      ],
+      "n": 16
+     },
+     "ext_R": {
+      "second_diff_mm": 0.0412,
+      "over_glass_mm": [
+       2.83,
+       3.03
+      ],
+      "n": 16
+     },
+     "ck_L": {
+      "second_diff_mm": 0.0386,
+      "over_glass_mm": [
+       2.71,
+       2.88
+      ],
+      "n": 16
+     },
+     "ck_R": {
+      "second_diff_mm": 0.0386,
+      "over_glass_mm": [
+       2.65,
+       2.88
+      ],
+      "n": 16
+     }
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 (d) hood sill flush on the fuselage skin (exterior): no exposed underside (0 down-facing sill faces above the skin), no S-kink (sill centre line <= 10.0 deg per 20 mm chord, incl. near y -1.14), no notch at the bow-pair foot (top edge dip <= 2.0 mm over the last 60 mm), sill-to-skin gap <= 2.0 mm on every ring (the sill buried in the skin)",
+   "ok": true,
+   "detail": {
+    "L": {
+     "exposed_underside_faces": 0,
+     "kink_deg": 3.38,
+     "kink_at": [
+      -0.348,
+      -0.964,
+      0.462
+     ],
+     "kink_near_114_deg": 2.59,
+     "gap_max_mm": 0.0,
+     "rings": 46,
+     "end_dip_mm": 0.43
+    },
+    "R": {
+     "exposed_underside_faces": 0,
+     "kink_deg": 3.38,
+     "kink_at": [
+      0.348,
+      -0.964,
+      0.462
+     ],
+     "kink_near_114_deg": 2.59,
+     "gap_max_mm": 0.0,
+     "rings": 46,
+     "end_dip_mm": 0.43
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 (e) end bow rises in line: each layer's rear end bow lies in the same family of planes as the other bows (lean from the station plane <= the largest of the others + 1 deg)",
+   "ok": true,
+   "detail": {
+    "canopy_windscreen:bow_ws_arch": 0.16,
+    "canopy_hood:bow_hood_aft": 0.0,
+    "canopy_hood:bow_hood_frame": 0.0,
+    "canopy_hood:bow_hood_front": 0.0,
+    "canopy_hood:bow_hood_split": 0.0,
+    "canopy_rear:bow_rear_end": 0.0,
+    "canopy_rear:bow_rear_frame": 0.0,
+    "canopy_rear:bow_rear_front": 0.0,
+    "ckcanopy_fixed:bow_rear_end": 0.0,
+    "ckcanopy_fixed:bow_rear_frame": 0.0,
+    "ckcanopy_fixed:bow_rear_front": 0.0,
+    "ckcanopy_fixed:bow_ws_arch": 0.21,
+    "ckcanopy_hood:bow_hood_aft": 0.0,
+    "ckcanopy_hood:bow_hood_frame": 0.0,
+    "ckcanopy_hood:bow_hood_front": 0.0,
+    "ckcanopy_hood:bow_hood_split": 0.0
+   }
+  },
+  {
+   "name": "LF-40 R4 (g) no kink > 10.0 deg in any bow centre line (5 mm chords; the R0 lift-law bend of the cockpit-view split bow), both layers",
+   "ok": true,
+   "detail": {
+    "canopy_windscreen:bow_ws_arch": 8.01,
+    "canopy_hood:bow_hood_aft": 5.01,
+    "canopy_hood:bow_hood_frame": 3.89,
+    "canopy_hood:bow_hood_front": 4.24,
+    "canopy_hood:bow_hood_split": 4.56,
+    "canopy_rear:bow_rear_end": 4.29,
+    "canopy_rear:bow_rear_frame": 4.61,
+    "canopy_rear:bow_rear_front": 5.28,
+    "ckcanopy_fixed:bow_rear_end": 2.82,
+    "ckcanopy_fixed:bow_rear_frame": 4.16,
+    "ckcanopy_fixed:bow_rear_front": 4.68,
+    "ckcanopy_fixed:bow_ws_arch": 5.84,
+    "ckcanopy_hood:bow_hood_aft": 3.58,
+    "ckcanopy_hood:bow_hood_frame": 4.03,
+    "ckcanopy_hood:bow_hood_front": 5.05,
+    "ckcanopy_hood:bow_hood_split": 4.39
+   }
+  },
+  {
+   "name": "LF-40 R4 (g) glass stays >= 1.5 mm inside the outer surface of every bow of its own piece (radial rays at both faces and the centre of each bow, every 2 deg round the arch; incl. the cockpit-view windscreen arch, R0 leftover ckcanopy_fixed_8), both layers",
+   "ok": true,
+   "detail": {
+    "canopy_windscreen:bow_ws_arch": 2.13,
+    "canopy_hood:bow_hood_front": 3.8,
+    "canopy_hood:bow_hood_frame": 3.71,
+    "canopy_hood:bow_hood_split": 3.7,
+    "canopy_hood:bow_hood_aft": 3.59,
+    "canopy_rear:bow_rear_front": 3.67,
+    "canopy_rear:bow_rear_frame": 3.73,
+    "canopy_rear:bow_rear_end": 3.71,
+    "ckcanopy_fixed:bow_ws_arch": 2.24,
+    "ckcanopy_fixed:bow_rear_front": 2.84,
+    "ckcanopy_fixed:bow_rear_frame": 2.87,
+    "ckcanopy_fixed:bow_rear_end": 2.95,
+    "ckcanopy_hood:bow_hood_front": 2.74,
+    "ckcanopy_hood:bow_hood_frame": 2.87,
+    "ckcanopy_hood:bow_hood_split": 2.76,
+    "ckcanopy_hood:bow_hood_aft": 2.9
+   }
+  },
+  {
+   "name": "LF-40 R4 (g) flat windscreen panes: the front armour pane, both quarter panes and the inner armour pane each within 0.5 mm of one plane, both layers (the top transparency is a ruled surface: stated in the report)",
+   "ok": true,
+   "detail": {
+    "canopy_windscreen:pane_front": 0.0,
+    "canopy_windscreen:pane_quarter_R": 0.0,
+    "canopy_windscreen:pane_quarter_L": 0.0,
+    "canopy_windscreen:pane_armour": 0.0,
+    "canopy_windscreen:pane_top(ruled, plane dev)": 103.4,
+    "ckcanopy_fixed:pane_front": 0.0,
+    "ckcanopy_fixed:pane_quarter_R": 0.0,
+    "ckcanopy_fixed:pane_quarter_L": 0.0,
+    "ckcanopy_fixed:pane_armour": 0.0,
+    "ckcanopy_fixed:pane_top(ruled, plane dev)": 90.0
+   }
+  },
+  {
+   "name": "LF-40 R4 windscreen frame joined: at the front-pane corners B and where the quarter-pane top members meet the arch (D), both sides and layers, every line across the joint is met by the frame (0 misses) and its outer surface steps <= 2.0 mm (no notch, gap, proud bar or end face)",
+   "ok": true,
+   "detail": {
+    "ext_B_R": [
+     0,
+     0.79
+    ],
+    "ext_D_R": [
+     0,
+     1.28
+    ],
+    "ext_B_L": [
+     0,
+     0.79
+    ],
+    "ext_D_L": [
+     0,
+     1.19
+    ],
+    "ck_B_R": [
+     0,
+     0.62
+    ],
+    "ck_D_R": [
+     0,
+     0.98
+    ],
+    "ck_B_L": [
+     0,
+     0.62
+    ],
+    "ck_D_L": [
+     0,
+     0.75
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R4 (f) open hood 0 -> 0.225 m in 24 steps on the LF40Build hinge arc, each layer against its own fixed pieces: 0 overlapping triangles at every slide, clearance >= 5.0 mm once the hood has moved 2 cm (all hood pieces both ways), incl. the hood front bow against the windscreen bows (the A6M2 meets its windscreen bow in the first 2 cm)",
+   "ok": true,
+   "detail": {
+    "ext": {
+     "overlapping_pairs": 0,
+     "min_clear_mm": 1.99,
+     "min_clear_after_20mm": 5.6,
+     "front_bow_vs_windscreen_min_mm": 6.42,
+     "overlap_at": [],
+     "min_after_20mm_at": [
+      0.029,
+      [
+       -0.198,
+       -0.278,
+       0.975
+      ]
+     ]
+    },
+    "ck": {
+     "overlapping_pairs": 0,
+     "min_clear_mm": 1.74,
+     "min_clear_after_20mm": 6.46,
+     "front_bow_vs_windscreen_min_mm": 6.68,
+     "overlap_at": [],
+     "min_after_20mm_at": [
+      0.029,
+      [
+       -0.195,
+       -0.281,
+       1.011
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 one hood aft bow + one rear front bow at the R0 stations (-1.358..-1.398 / -1.404..-1.444, +-2 mm), a clear gap 3-10 mm (no doubled bows)",
+   "ok": true,
+   "detail": {
+    "hood_aft_bow_y": [
+     -1.3978,
+     -1.3578
+    ],
+    "rear_front_bow_y": [
+     -1.4438,
+     -1.4038
+    ],
+    "gap_mm": 6.0
+   }
+  },
+  {
+   "name": "LF-40 R4 open-hood gap at the R0 slide 0.225 m: the hood aft arch top stands <= the A6M2 open end + 15 mm above the rear glazing",
+   "ok": true,
+   "detail": {
+    "slide": 0.225,
+    "gap_m": 0.1177,
+    "a6m2_m": 0.1121,
+    "limit_m": 0.1271
+   }
+  },
+  {
+   "name": "LF-40 R4 L4 top line on the built mesh: rising <= 13.0 deg and <= 10.0 deg over the A6M2 line where it rises (0.10 m chords, y -0.30..-1.95); front view: hood top <= the A6M2 step + 15.0 mm above the windscreen top",
+   "ok": true,
+   "detail": {
+    "rise_deg": 1.74,
+    "added_deg": 0.0,
+    "fall_deg": -36.94,
+    "front_step_mm": 32.4,
+    "a6m2_front_step_mm": 18.1,
+    "level_top_z": 1.157
+   }
+  },
+  {
+   "name": "LF-40 R4 seat fit on the built canopy: the stock seat headbox and the helmet >= 15.0 mm from every glass / frame of both layers",
+   "ok": true,
+   "detail": {
+    "head_mm": 137.0,
+    "headbox_mm": 38.6,
+    "r0_proxy": {
+     "head": 118.5,
+     "seat": 20.5
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 ejection path: every head and headbox ray up the stock rail (13.3 deg, 1.5 m) meets the jettisoned hood (either layer) first, never a fixed frame; the lower-seat rays are reported (R0: 77 met the windscreen, 545 the cockpit rim; the seat collider is off on the rail, EjectionSeat.cs:85)",
+   "ok": true,
+   "detail": {
+    "head": {
+     "points": 398,
+     "first_hits": {
+      "canopy_hood": 398
+     }
+    },
+    "headbox": {
+     "points": 1356,
+     "first_hits": {
+      "canopy_hood": 1356
+     }
+    },
+    "seat_low": {
+     "points": 2450,
+     "first_hits": {
+      "canopy_hood": 1672,
+      "canopy_windscreen": 228,
+      "fus_center": 545,
+      "ckcanopy_hood": 3,
+      "ckcanopy_fixed": 2
+     }
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 POV side view from the eye (left and right, 60-120 deg, -30..+30 deg): nothing opaque above the A6M2 sill line (z 0.6235) except the cockpit-view bows, rails, sills and the MDC cord",
+   "ok": true,
+   "detail": {
+    "rays": 336,
+    "opaque_above_sill": 0,
+    "samples": []
+   }
+  },
+  {
+   "name": "LF-40 R4 opaque frame area in the band up to 0.20 m above the A6M2 sill line (y -0.25..-1.40, right side, cockpit view) not larger than the A6M2's (its canopy built the same way by its own generator)",
+   "ok": true,
+   "detail": {
+    "lf40": 0.079,
+    "a6m2": 0.2063
+   }
+  },
+  {
+   "name": "LF-40 R4 every canopy frame (bows, rails, the windscreen loop and posts, the MDC cord) is a closed shell: 0 open boundary edges (the fairings, cockpit-view sill panels and armour tunnel are two-sided sheets, as the A6M2 ck_sill)",
+   "ok": true,
+   "detail": {
+    "canopy_windscreen": 0,
+    "canopy_hood": 0,
+    "canopy_rear": 0,
+    "ckcanopy_fixed": 0,
+    "ckcanopy_hood": 0
+   }
+  },
+  {
+   "name": "LF-40 R4 cockpit: every period part gone (no gauge_*, Type 98 / ring sight, breeches, bucket seat, stick base, head pad, green walls; no period materials gauges / reticle / wood / leather / blue / white / gun on cockpit_*), no pedals",
+   "ok": true,
+   "detail": {
+    "objects": [],
+    "materials": [],
+    "pedals": []
+   }
+  },
+  {
+   "name": "LF-40 R4 cockpit pieces present; cockpit_stick / cockpit_throttle are EMPTIES (Unity fits the stock FS-12 fighter1_joystick / fighter1_throttle on them)",
+   "ok": true,
+   "detail": {
+    "missing": [],
+    "not_empty": []
+   }
+  },
+  {
+   "name": "LF-40 R4 cockpit symmetric on x 0 (tub, floor, panel with its display openings, bezels, coaming, combiner: every vertex mirrored meets a vertex within 1 mm; not mirrored by design: the display content quads (different stock pages) and the consoles / their switch panels (stick well right, throttle slot left, right top 30 mm lower))",
+   "ok": true,
+   "detail": {
+    "cockpit_tub": 0.0,
+    "cockpit_floor": 0.0,
+    "cockpit_panel": 0.0,
+    "cockpit_bezel": 0.0,
+    "cockpit_coaming": 0.0,
+    "cockpit_combiner": 0.0,
+    "cockpit_combiner_glass": 0.0
+   }
+  },
+  {
+   "name": "LF-40 R4 eye at the R0 pick (0, -0.85, 0.74) on the centreline (cockpit_eye; Unity puts the stock helmetCamPoint there)",
+   "ok": true,
+   "detail": [
+    0.0,
+    -0.85,
+    0.74
+   ]
+  },
+  {
+   "name": "LF-40 R4 stick sweep: the stock FS-12 fighter1_joystick on cockpit_stick at the Cockpit.Joystick rotation (pitch / roll x range 9 deg, 17 x 17 poses incl. corners and diagonals) touches nothing (tub, floor, panel, displays, coaming, combiner, fus_center, the stock seat, the console with its well and boot), grip >= 15 mm off the panel",
+   "ok": true,
+   "detail": {
+    "hits_other": 0,
+    "hits_console_outside_boot": 0,
+    "hits_seat": 0,
+    "min_panel_mm": 34.6,
+    "poses": 289
+   }
+  },
+  {
+   "name": "LF-40 R4 throttle at 0 .. 100 % (the stock fighter1_throttle + our lever arm through the console slot, rotation 0 .. 6.5 deg about the pivot 1.0 m below the grip, 14 steps): no contact with anything (cockpit, fus_center, the stock seat), >= 3 mm over the console top, >= 15 mm off the panel; the console stands on the floor plate (no floating lever)",
+   "ok": true,
+   "detail": {
+    "hits": 0,
+    "hits_seat": 0,
+    "arm_hits": 0,
+    "min_console_mm": 20.2,
+    "min_panel_mm": 22.3,
+    "grip_travel_m": 0.114,
+    "console_floor_gap_mm": -3.0
+   }
+  },
+  {
+   "name": "LF-40 R4 displays: each display >= 95 % visible from the eye and from an eye 4 cm lower / 3 cm forward (rays to a 9 x 7 grid on each quad)",
+   "ok": true,
+   "detail": {
+    "map": {
+     "eye": 1.0,
+     "eye_low_fwd": 1.0
+    },
+    "fuel": {
+     "eye": 1.0,
+     "eye_low_fwd": 1.0
+    },
+    "engines": {
+     "eye": 1.0,
+     "eye_low_fwd": 1.0
+    },
+    "attitude": {
+     "eye": 1.0,
+     "eye_low_fwd": 1.0
+    }
+   }
+  },
+  {
+   "name": "LF-40 R4 z-fight: 0 coplanar or near-coplanar (< 0.5 mm, < 1 deg) overlapping faces between the displays, back plates, bezels, panel, coaming, consoles, floor plate and tub (GA-25X 1 / B-17G 2 method)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "LF-40 R4 canopy closed from the eye: 0 of ~4,400 rays (every 3 deg, -20..+87 deg elevation) leave the aircraft as the cockpit view draws it (cockpit-view canopy, cockpit, the stock seat, airframe) without meeting glass, a frame or structure",
+   "ok": true,
+   "detail": {
+    "rays": 4440,
+    "escapes": 0,
+    "at_az_el": []
+   }
+  },
+  {
+   "name": "LF-40 R4 stock-art plates (stock FS-12 panel art on our own plates, material ck_art = the stock fighter1_cockpit_interior in Unity): >= 6 plates, every ck_art UV inside its stock rectangle, the art own aspect within 15 %, none over the throttle slot or the stick boot",
+   "ok": true,
+   "detail": {
+    "plates": 9,
+    "uv_outside": 0,
+    "worst_aspect_err": 0.012,
+    "over_slot": [],
+    "over_boot": []
+   }
+  },
+  {
+   "name": "LF-40 R4 stock-art lettering upright: on every ck_art face the face's up (+z on the panel, forward on a console top) maps through its UVs to the way that region's lettering faces in the stock atlas (measured, lf40_gates.ART_UP_PX; dot >= 0.9) and its right to the lettering's right (no mirror), every face in a region, >= 6 faces",
+   "ok": true,
+   "detail": {
+    "faces": 9,
+    "unassigned": 0,
+    "wrong": []
+   }
+  },
+  {
+   "name": "LF-40 R4 nothing of the cockpit stands out beside the glazing: 0 cockpit vertices from which a ray up, out-and-up or forward-and-up leaves the aircraft past the fuselage, wings and exterior canopy (the attempt-1 wedges at the windscreen foot)",
+   "ok": true,
+   "detail": {
+    "vertices": 4584,
+    "exposed": 0,
+    "at": []
+   }
+  },
+  {
+   "name": "LF-40 R4 stock pilot figure (posed COIN figure at the eye): 0 VISIBLE clipping (no figure vertex inside the panel / coaming / consoles / tub / combiner whose entry surface can be seen through the canopy from the chase cameras), 0 vertices outside the airframe (B-17G 2 lesson); hidden clipping (legs under the floor plate and through the kick panel) is reported: the cockpit view hides the figure (CameraCockpitState.cs:66)",
+   "ok": true,
+   "detail": {
+    "vertices": 3814,
+    "inside_cockpit_solids": 7,
+    "visible_clipping": 0,
+    "visible_samples": [],
+    "below_floor_plate": 570,
+    "outside_airframe_sampled": 0,
+    "note": "the figure is hidden in the cockpit view (Pilot.TogglePilotVisibility(false), CameraCockpitState.cs:66); legs below the floor are under the opaque floor plate from outside"
+   }
+  },
+  {
+   "name": "LF-40 R5 objects present (blender/lf40/lf40_damage.py): avionics bay, armour plate, starter-generators, four bolted end frames, two sensor-fairing back layers",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "LF-40 R5 internals behind the holes (design 11; B-17G review 2: \"no fuel tanks, engine internals or skeleton\"): turbines + starter-generators (fus_engine), tank cell + armour plate behind the seat (root), >= 3 avionics units (fus_rear), wing tank + 30 mm belt-box bay (each wing_inner), >= 20 bolts on each bolted end frame (root front / aft, fus_engine aft, fus_rear front)",
+   "ok": true,
+   "detail": {
+    "fus_engine": {
+     "mat": "engine",
+     "mat_faces": 1338,
+     "obj_name": "engine_accessories",
+     "obj": true
+    },
+    "fus_center": {
+     "mat": "tank",
+     "mat_faces": 512,
+     "obj_name": "armour_seat",
+     "obj": true
+    },
+    "fus_rear": {
+     "mat": null,
+     "mat_faces": 0,
+     "obj_name": "avionics_rear",
+     "obj": true,
+     "units": 3
+    },
+    "wing_inner_L": {
+     "mat": "tank",
+     "mat_faces": 336,
+     "obj_name": "gun30_bay_L",
+     "obj": true
+    },
+    "wing_inner_R": {
+     "mat": "tank",
+     "mat_faces": 336,
+     "obj_name": "gun30_bay_R",
+     "obj": true
+    },
+    "bolts": {
+     "bolts_fus_center_fwd": 32,
+     "bolts_fus_center_aft": 32,
+     "bolts_fus_engine_aft": 23,
+     "bolts_fus_rear_fwd": 32
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 joined (airframe-build-lessons \"every part physically joined, no floating objects\"): every island of every R5 object reaches its part within 3 mm, directly or through a joined island",
+   "ok": true,
+   "detail": {
+    "avionics_rear": {
+     "part": "fus_rear",
+     "islands": 34,
+     "floating": [],
+     "worst_mm": 0.35,
+     "direct": 3
+    },
+    "armour_seat": {
+     "part": "fus_center",
+     "islands": 22,
+     "floating": [],
+     "worst_mm": 0.4,
+     "direct": 13
+    },
+    "engine_accessories": {
+     "part": "fus_engine",
+     "islands": 7,
+     "floating": [],
+     "worst_mm": 0.4,
+     "direct": 2
+    },
+    "bolts_fus_center_fwd": {
+     "part": "fus_center",
+     "islands": 32,
+     "floating": [],
+     "worst_mm": 0.02,
+     "direct": 32
+    },
+    "bolts_fus_center_aft": {
+     "part": "fus_center",
+     "islands": 32,
+     "floating": [],
+     "worst_mm": 0.4,
+     "direct": 32
+    },
+    "bolts_fus_engine_aft": {
+     "part": "fus_engine",
+     "islands": 23,
+     "floating": [],
+     "worst_mm": 0.4,
+     "direct": 23
+    },
+    "bolts_fus_rear_fwd": {
+     "part": "fus_rear",
+     "islands": 32,
+     "floating": [],
+     "worst_mm": 0.4,
+     "direct": 32
+    },
+    "fairing_back_L": {
+     "part": "fus_engine",
+     "islands": 33,
+     "floating": [],
+     "worst_mm": 0.0,
+     "direct": 33
+    },
+    "fairing_back_R": {
+     "part": "fus_engine",
+     "islands": 23,
+     "floating": [],
+     "worst_mm": 0.04,
+     "direct": 23
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 sensor-fairing back layers (R5 finding: rays along a cowl trough from the open aft break met the BACK of the R2 fairing = see-through with culling ON): a reversed dark copy of every painted fairing face, every vertex behind its fairing sheet (0.5 mm tolerance) within 1.5 mm; the panes stay windows",
+   "ok": true,
+   "detail": {
+    "fairing_back_L": {
+     "vertices": 189,
+     "outside": 0,
+     "faces": 121,
+     "worst_mm": 0.6
+    },
+    "fairing_back_R": {
+     "vertices": 155,
+     "outside": 0,
+     "faces": 106,
+     "worst_mm": 0.6
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 no interpenetration: 0 intersecting triangle pairs between each R5 object and the rest of its part (skin, frames, tanks, cockpit, canopy, other internals) and the other R5 objects (every piece rests 0.4 mm off its mounting face)",
+   "ok": true,
+   "detail": {
+    "avionics_rear": 0,
+    "armour_seat": 0,
+    "engine_accessories": 0,
+    "bolts_fus_center_fwd": 0,
+    "bolts_fus_center_aft": 0,
+    "bolts_fus_engine_aft": 0,
+    "bolts_fus_rear_fwd": 0
+   }
+  },
+  {
+   "name": "LF-40 R5 inside the airframe: every R5 vertex has >= 4 of 6 axis rays meeting a part mesh, and stands >= 0.08 m inside its part's break planes (checks_r8 r8o_breaks; the bolts sit on the 0.10 m set-back frames)",
+   "ok": true,
+   "detail": {
+    "avionics_rear": {
+     "part": "fus_rear",
+     "outside": 0,
+     "plane_min_m": 0.4804
+    },
+    "armour_seat": {
+     "part": "fus_center",
+     "outside": 0,
+     "plane_min_m": 0.5918
+    },
+    "engine_accessories": {
+     "part": "fus_engine",
+     "outside": 0,
+     "plane_min_m": 0.3761
+    },
+    "bolts_fus_center_fwd": {
+     "part": "fus_center",
+     "outside": 0,
+     "plane_min_m": 0.0956
+    },
+    "bolts_fus_center_aft": {
+     "part": "fus_center",
+     "outside": 0,
+     "plane_min_m": 0.0956
+    },
+    "bolts_fus_engine_aft": {
+     "part": "fus_engine",
+     "outside": 0,
+     "plane_min_m": 0.0956
+    },
+    "bolts_fus_rear_fwd": {
+     "part": "fus_rear",
+     "outside": 0,
+     "plane_min_m": 0.0956
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 avionics units seated (R5 visual review: units \"on stilts\" over an air gap): every unit's underside within 3 mm of its support (tray) over >= 90% of its footprint (9 x 9 rays down from the underside, not the nearest point)",
+   "ok": true,
+   "detail": {
+    "unit_0_x-0.195": {
+     "points": 81,
+     "within_mm": 81,
+     "share": 1.0,
+     "median_gap_mm": 0.4,
+     "max_gap_mm": 0.4
+    },
+    "unit_1_x-0.010": {
+     "points": 81,
+     "within_mm": 81,
+     "share": 1.0,
+     "median_gap_mm": 0.4,
+     "max_gap_mm": 0.4
+    },
+    "unit_2_x+0.185": {
+     "points": 81,
+     "within_mm": 81,
+     "share": 1.0,
+     "median_gap_mm": 0.4,
+     "max_gap_mm": 0.4
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 avionics units hard-edged (stock FS-12 internals are hard-edged boxes; attempt 1 \"pillows\"): each unit fills >= 93% of its bounding box (a small edge chamfer only)",
+   "ok": true,
+   "detail": {
+    "unit_0_x-0.195": {
+     "volume_m3": 0.001501,
+     "bbox_m3": 0.001512,
+     "fill": 0.993
+    },
+    "unit_1_x-0.010": {
+     "volume_m3": 0.004065,
+     "bbox_m3": 0.00408,
+     "fill": 0.996
+    },
+    "unit_2_x+0.185": {
+     "volume_m3": 0.002317,
+     "bbox_m3": 0.00233,
+     "fill": 0.995
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 avionics units seen from both breaks (attempt 1 hid one unit): from 0.3 m outside the forward AND the aft break of fus_rear, >= 50% of each unit's facing side is in plain view (7 x 7 rays, the part and every internal block)",
+   "ok": true,
+   "detail": {
+    "unit_0_x-0.195": {
+     "fwd": 0.551,
+     "aft": 1.0
+    },
+    "unit_1_x-0.010": {
+     "fwd": 0.673,
+     "aft": 0.592
+    },
+    "unit_2_x+0.185": {
+     "fwd": 0.653,
+     "aft": 1.0
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 starter-generators not a mirrored pair: the two differ by >= 20 mm in at least two of x / length / height",
+   "ok": true,
+   "detail": {
+    "dx_min": 0.05,
+    "dx_max": 0.049,
+    "dy_aft": 0.025,
+    "dz": 0.0392
+   }
+  },
+  {
+   "name": "LF-40 R5 armour plate behind the seat: back + head plates >= 20 mm from the stock ejection seat and the posed stock figure (R0 geometry at the eye; the seat rises 13.3 deg FORWARD of vertical, away from the plates); head plate top z 0.85-0.95 (R5 visual review: at the headrest, not the seat bucket)",
+   "ok": true,
+   "detail": {
+    "seat_mm": 32.1,
+    "figure_mm": 309.7,
+    "head_top_z": 0.9,
+    "seat_top_z": 1.0091
+   }
+  },
+  {
+   "name": "LF-40 R5 armour covers the head and shoulders (R5 visual review): rays straight aft from the posed stock figure (|x| <= 0.2 m) meet an armour plate: head band z (0.66, 0.9) and shoulder band z (0.44, 0.56) each >= 90%; the neck band (deck lip / bulkhead top between the plates) reported",
+   "ok": true,
+   "detail": {
+    "shoulders": {
+     "points": 261,
+     "covered": 261,
+     "share": 1.0
+    },
+    "head": {
+     "points": 155,
+     "covered": 155,
+     "share": 1.0
+    },
+    "neck": {
+     "points": 195,
+     "covered": 121,
+     "share": 0.621
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 armour clear of the glazing: every plate / bracket / brace vertex >= 15 mm from the windscreen, the rear glazing (both layers) and the hood (both layers) at every one of 24 slide steps 0 -> 0.225 m on the LF40Build hinge arc",
+   "ok": true,
+   "detail": {
+    "fixed_mm": 22.0,
+    "hood_mm": 39.6
+   }
+  },
+  {
+   "name": "LF-40 R5 armour seen (R5 visual review: the attempt-1 plate could not be seen): head plate front-face points seen from the eye turned back over each shoulder (eye +-0.15 m, past the stock seat) >= 10% each, and from outside through the canopy glass (2 m out, 3/4 front, frames block) >= 25% each side",
+   "ok": true,
+   "detail": {
+    "left_shoulder": {
+     "points": 255,
+     "visible": 48,
+     "share": 0.188
+    },
+    "right_shoulder": {
+     "points": 255,
+     "visible": 48,
+     "share": 0.188
+    },
+    "outside_left": {
+     "points": 255,
+     "visible": 127,
+     "share": 0.498
+    },
+    "outside_right": {
+     "points": 255,
+     "visible": 127,
+     "share": 0.498
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 gear goes with its wing (bug-fix review 11-07 #3, probe D5): each main leg, wheel and leg / door strip is a child of its wing_inner (they leave with it, nothing floats under the root); the inner well doors are children of the root and hinge on it (<= 10 mm)",
+   "ok": true,
+   "detail": {
+    "wing_inner_L": [
+     "gear_main_L_strut",
+     "gear_main_L_wheel",
+     "slimelight_leg_L",
+     "slimelight_door_L"
+    ],
+    "wing_inner_R": [
+     "gear_main_R_strut",
+     "gear_main_R_wheel",
+     "slimelight_leg_R",
+     "slimelight_door_R"
+    ],
+    "doors": {
+     "L": {
+      "parent": "fus_center",
+      "to_root_mm": 0.27
+     },
+     "R": {
+      "parent": "fus_center",
+      "to_root_mm": 0.27
+     }
+    }
+   }
+  },
+  {
+   "name": "LF-40 R5 detached parts closed (two-sided, no see-through; A6M2 2 \"break discs\" lesson: OPEN break faces, but no hole with culling ON): each prop row alone, fus_engine with both rows gone, each R5 object alone, 14 directions x 64 x 64 rays: back-face-first <= 0.05 % of the hits",
+   "ok": true,
+   "detail": {
+    "prop_aft (detached row)": [
+     2466,
+     0,
+     []
+    ],
+    "prop_fwd (detached row)": [
+     2334,
+     0,
+     []
+    ],
+    "fus_engine without both rows": [
+     14912,
+     2,
+     [
+      [
+       0.207,
+       1.262,
+       0.546
+      ],
+      [
+       0.461,
+       0.973,
+       0.31
+      ]
+     ]
+    ],
+    "avionics_rear alone": [
+     10538,
+     0,
+     []
+    ],
+    "armour_seat alone": [
+     10808,
+     0,
+     []
+    ],
+    "engine_accessories alone": [
+     7504,
+     0,
+     []
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R5 no plain structure boxes (r8n lesson, design 11): every \"structure\" piece of the R5 objects is a thin member (not all three extents > 50 mm)",
+   "ok": true,
+   "detail": {
+    "avionics_rear": [
+     [
+      0.02,
+      0.025,
+      0.725
+     ],
+     [
+      0.02,
+      0.025,
+      0.677
+     ],
+     [
+      0.004,
+      0.319,
+      0.647
+     ],
+     [
+      0.002,
+      0.02,
+      0.04
+     ]
+    ]
+   }
+  },
+  {
+   "name": "R8 hook stowed flush: no vertex of the hook below the belly line of the fuselage (2 mm), from the hinge to the point; FAILURE PATH: the r7b hook stands proud",
+   "ok": true,
+   "detail": "lowest +1.1 mm at y -5.56"
+  },
+  {
+   "name": "R8 hook sweep: the arm from stowed to fully down (15 steps) never touches the slot, the skin or the structure of fus_rear / fus_tail",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "R8 hook clear of the tail wheel and its leg (gear down, hook stowed: > 30 mm; the arm only moves away from it)",
+   "ok": true,
+   "detail": "110 mm"
+  },
+  {
+   "name": "R8 slot closed: looking up into it from below (4545 rays, 5 directions) every ray meets a wall / roof face turned to the eye",
+   "ok": true,
+   "detail": [
+    0,
+    []
+   ]
+  },
+  {
+   "name": "R8 slot backs: from inside the fuselage (open breaks, 351 rays) no slot face is seen from behind",
+   "ok": true,
+   "detail": [
+    0,
+    []
+   ]
+  },
+  {
+   "name": "R8 MDC cords, canopy_hood: three cords, both ends of each INSIDE the hood front / aft bow (they meet the frame); FAILURE PATH: r7b ends in mid air",
+   "ok": true,
+   "detail": [
+    [
+     "bow_hood_front",
+     4.95
+    ],
+    [
+     "bow_hood_aft",
+     5.04
+    ],
+    [
+     "bow_hood_front",
+     5.29
+    ],
+    [
+     "bow_hood_aft",
+     5.43
+    ],
+    [
+     "bow_hood_front",
+     5.29
+    ],
+    [
+     "bow_hood_aft",
+     5.4
+    ]
+   ]
+  },
+  {
+   "name": "R8 MDC cords, canopy_hood: clear of the glass they lie under (>= 0.5 mm)",
+   "ok": true,
+   "detail": "0.55 mm, glass triangles 5760"
+  },
+  {
+   "name": "R8 MDC cords, ckcanopy_hood: three cords, both ends of each INSIDE the hood front / aft bow (they meet the frame); FAILURE PATH: r7b ends in mid air",
+   "ok": true,
+   "detail": [
+    [
+     "bow_hood_front",
+     4.15
+    ],
+    [
+     "bow_hood_aft",
+     4.15
+    ],
+    [
+     "bow_hood_front",
+     4.34
+    ],
+    [
+     "bow_hood_aft",
+     4.43
+    ],
+    [
+     "bow_hood_front",
+     4.34
+    ],
+    [
+     "bow_hood_aft",
+     4.4
+    ]
+   ]
+  },
+  {
+   "name": "R8 MDC cords, ckcanopy_hood: clear of the glass they lie under (>= 0.5 mm)",
+   "ok": true,
+   "detail": "0.59 mm, glass triangles 7168"
+  },
+  {
+   "name": "R8 canopy_rear / rear_end_cap: seen from either side the first face met is turned to the eye (both faces drawn); FAILURE PATH: r7b has one face",
+   "ok": true,
+   "detail": "0 of 512"
+  },
+  {
+   "name": "R8 canopy_windscreen / ws_fairing: seen from either side the first face met is turned to the eye (both faces drawn); FAILURE PATH: r7b has one face",
+   "ok": true,
+   "detail": "0 of 160"
+  },
+  {
+   "name": "R8 canopy_windscreen / armour_tunnel: seen from either side the first face met is turned to the eye (both faces drawn); FAILURE PATH: r7b has one face",
+   "ok": true,
+   "detail": "0 of 32"
+  }
+ ],
+ "orientation": {
+  "aileron_L": 0.0,
+  "aileron_R": 0.0,
+  "armour_seat": 0.0,
+  "avionics_rear": 0.0,
+  "bolts_fus_center_aft": 0.0,
+  "bolts_fus_center_fwd": 0.0,
+  "bolts_fus_engine_aft": 0.0,
+  "bolts_fus_rear_fwd": 0.0,
+  "ckcanopy_fixed": 0.0067,
+  "ckcanopy_hood": 0.0,
+  "cockpit_bezel": 0.0,
+  "cockpit_coaming": 0.0,
+  "cockpit_combiner": 0.0,
+  "cockpit_combiner_glass": 0.0,
+  "cockpit_consoles": 0.0,
+  "cockpit_details": 0.0,
+  "cockpit_floor": 0.0,
+  "cockpit_panel": 0.0,
+  "cockpit_screen_c": 0.0,
+  "cockpit_throttle_arm": 0.0,
+  "cockpit_tub": 0.0,
+  "elevator_L": 0.0,
+  "elevator_R": 0.0,
+  "engine_accessories": 0.0,
+  "fairing_back_L": 0.0,
+  "fairing_back_R": 0.0,
+  "fin": 0.0,
+  "flap_L": 0.0053,
+  "flap_R": 0.0055,
+  "fus_center": 0.0004,
+  "fus_engine": 0.0007,
+  "fus_rear": 0.0,
+  "fus_tail": 0.0,
+  "gear_door_L": 0.0,
+  "gear_door_R": 0.0,
+  "gear_main_L_strut": 0.0,
+  "gear_main_L_wheel": 0.0,
+  "gear_main_R_strut": 0.0,
+  "gear_main_R_wheel": 0.0,
+  "gear_tail_strut": 0.0,
+  "gear_tail_wheel": 0.0,
+  "gun30_bay_L": 0.0,
+  "gun30_bay_R": 0.0,
+  "gun30_L": 0.0,
+  "gun30_R": 0.0,
+  "navlight_L": 0.0,
+  "navlight_R": 0.0,
+  "pitot": 0.0,
+  "prop_aft_colmesh": 0.0,
+  "prop_blade_0": 0.0,
+  "prop_blade_1": 0.0,
+  "prop_blade_2": 0.0,
+  "prop_fwd_colmesh": 0.0,
+  "prop_hub": 0.0,
+  "prop_hub_fwd": 0.0,
+  "propfwd_blade_0": 0.0,
+  "propfwd_blade_1": 0.0,
+  "propfwd_blade_2": 0.0,
+  "pylon_centre": 0.0,
+  "pylon_inner_L": 0.0,
+  "pylon_inner_R": 0.0,
+  "pylon_outer_L": 0.0,
+  "pylon_outer_R": 0.0,
+  "rudder": 0.0,
+  "sensor_fairing_L": 0.0,
+  "sensor_fairing_R": 0.0079,
+  "slimelight_door_L": 0.0,
+  "slimelight_door_R": 0.0,
+  "slimelight_fin_L": 0.0,
+  "slimelight_fin_R": 0.0,
+  "slimelight_fus_L": 0.0,
+  "slimelight_fus_R": 0.0,
+  "slimelight_leg_L": 0.0,
+  "slimelight_leg_R": 0.0,
+  "slimelight_root_L": 0.0,
+  "slimelight_root_R": 0.0,
+  "slimelight_spine": 0.0,
+  "stab_L": 0.0,
+  "stab_R": 0.0,
+  "store_no6_bomb": 0.0,
+  "store_no6_rack": 0.0,
+  "store_tokko_bomb": 0.0,
+  "store_tokko_rack": 0.0,
+  "tailhook": 0.0,
+  "wing_fold_L": 0.0,
+  "wing_fold_R": 0.0,
+  "wing_inner_L": 0.0043,
+  "wing_inner_R": 0.0006,
+  "wing_mid_L": 0.0,
+  "wing_mid_R": 0.0,
+  "wing_tip_L": 0.0048,
+  "wing_tip_R": 0.0048
+ },
+ "r2": {
+  "blade_lip_mm": {
+   "aft": 6.36,
+   "aft_at": [
+    "prop_blade_1",
+    230,
+    0.513,
+    1.9758
+   ],
+   "fwd": 234.0
+  },
+  "row_gap_min_m": 0.0806,
+  "spinner_joint": {
+   "gap_mm": 3.0,
+   "r_aft": 0.2242,
+   "r_fwd": 0.2238
+  },
+  "rays": {
+   "cowl_min_r": 0.1978,
+   "joint_min_r": 0.1995,
+   "waist": [],
+   "n": 2208
+  },
+  "axis": {
+   "hub_aft": [
+    0.0,
+    0.0
+   ],
+   "hub_fwd": [
+    0.0,
+    0.0
+   ],
+   "ring_aft_mm": 0.0,
+   "ring_fwd_mm": 0.0,
+   "tips_aft_mm": 0.0,
+   "tips_fwd_mm": 0.0,
+   "tip_r": [
+    1.5055,
+    1.5055,
+    1.5055,
+    1.5055,
+    1.5055,
+    1.5055
+   ]
+  },
+  "colliders": {
+   "aft_y": [
+    1.985,
+    2.1885
+   ],
+   "fwd_y": [
+    2.1915,
+    2.69
+   ],
+   "fus_engine_max_y": 1.972,
+   "aft_to_fwd_mm": 3.0,
+   "engine_to_aft_mm": 13.02,
+   "trigger_aft_to_fwd_collider_mm": 90.2,
+   "trigger_fwd_to_aft_collider_mm": 82.8,
+   "radius_max": 0.2504
+  },
+  "cores": {
+   "can_to_skin_min_mm": 75.8,
+   "between_mm": 20.0
+  },
+  "exhaust": {
+   "exhaust_point_R": {
+    "off_mm": 0.0,
+    "mouth_depth_mm": 34.9,
+    "wall_y": 1.1253,
+    "worst_outside_skin_mm": 0.0,
+    "pipe_flange_outside_mm": -17.42,
+    "pipe_not_in_fus_engine": 0,
+    "overlaps": {
+     "cans": 0,
+     "truss": 0,
+     "oil": 0,
+     "other_pipe": 0,
+     "skin": 0
+    },
+    "bend_ratio": 1.359,
+    "cols": [
+     36,
+     37,
+     38,
+     39,
+     40
+    ],
+    "stations": [
+     0.9805,
+     1.0057,
+     1.0338,
+     1.1253
+    ]
+   },
+   "exhaust_point_L": {
+    "off_mm": 0.0,
+    "mouth_depth_mm": 34.9,
+    "wall_y": 1.1253,
+    "worst_outside_skin_mm": 0.0,
+    "pipe_flange_outside_mm": -17.42,
+    "pipe_not_in_fus_engine": 0,
+    "overlaps": {
+     "cans": 0,
+     "truss": 0,
+     "oil": 0,
+     "other_pipe": 0,
+     "skin": 0
+    },
+    "bend_ratio": 1.357,
+    "cols": [
+     48,
+     49,
+     50,
+     51,
+     52
+    ],
+    "stations": [
+     0.9805,
+     1.0057,
+     1.0338,
+     1.1253
+    ]
+   }
+  },
+  "exhaust_zone_outside": {
+   "count": 0,
+   "worst": []
+  },
+  "exhaust_rays": {
+   "rays": 1200,
+   "back_face_first": 0,
+   "worst": []
+  },
+  "cans": {
+   "aft_dome": true,
+   "oil_tank_to_can_mm": 18.5
+  },
+  "fairings_flush": {
+   "sensor_fairing_L": {
+    "top_max_mm": 2.1,
+    "top_min_mm": -0.0,
+    "edge_off_skin_max_mm": 0.0,
+    "glass_faces": 24,
+    "frame_faces": 72,
+    "glass_rgb": [
+     0.16,
+     0.13,
+     0.06
+    ]
+   },
+   "sensor_fairing_R": {
+    "top_max_mm": 2.1,
+    "top_min_mm": -0.0,
+    "edge_off_skin_max_mm": 0.0,
+    "glass_faces": 120,
+    "frame_faces": 120,
+    "glass_rgb": [
+     0.16,
+     0.13,
+     0.06
+    ]
+   }
+  },
+  "fairings": {
+   "sensor_fairing_L": {
+    "parent": "fus_engine",
+    "paint_faces": 121,
+    "zero_uv": 0,
+    "glass": true,
+    "y": [
+     0.905,
+     1.282
+    ]
+   },
+   "sensor_fairing_R": {
+    "parent": "fus_engine",
+    "paint_faces": 119,
+    "zero_uv": 0,
+    "glass": true,
+    "y": [
+     0.905,
+     1.282
+    ]
+   }
+  }
+ },
+ "r3": {
+  "guns": {
+   "L": {
+    "parent": "wing_inner_L",
+    "proud_m": 0.35,
+    "muzzle_ahead_m": 0.03,
+    "flash_to_tip_mm": 0.0,
+    "bore_hit": null,
+    "r_m": 1.946,
+    "muzzle_inside_mesh": false,
+    "mats": [
+     "gunmetal",
+     "metal_dark",
+     "paint"
+    ]
+   },
+   "R": {
+    "parent": "wing_inner_R",
+    "proud_m": 0.35,
+    "muzzle_ahead_m": 0.03,
+    "flash_to_tip_mm": 0.0,
+    "bore_hit": null,
+    "r_m": 1.946,
+    "muzzle_inside_mesh": false,
+    "mats": [
+     "gunmetal",
+     "metal_dark",
+     "paint"
+    ]
+   }
+  },
+  "gun_bay": {
+   "L": {
+    "vertices_outside_skin": 0,
+    "overlap_with_wing_inner_tris": 0,
+    "belt_volume_m3": 0.0299,
+    "cleared": [
+     74,
+     5
+    ]
+   },
+   "R": {
+    "vertices_outside_skin": 0,
+    "overlap_with_wing_inner_tris": 0,
+    "belt_volume_m3": 0.0299,
+    "cleared": [
+     74,
+     5
+    ]
+   }
+  },
+  "gear_sweep": {
+   "steps": 25,
+   "skin_hits": [],
+   "obstacle_hits": [],
+   "hinge_region_pairs": 147
+  },
+  "pylons": {
+   "pylon_centre": {
+    "parent": "fus_center",
+    "want": "fus_center",
+    "bottom_on_hp_mm": 0.0,
+    "hp_under_foot": true,
+    "hp_parent": "fus_center",
+    "in_collider_list": false,
+    "mats": [
+     "paint"
+    ],
+    "length": 0.9
+   },
+   "pylon_inner_L": {
+    "parent": "wing_inner_L",
+    "want": "wing_inner_L",
+    "bottom_on_hp_mm": 0.0,
+    "hp_under_foot": true,
+    "hp_parent": "wing_inner_L",
+    "in_collider_list": false,
+    "mats": [
+     "paint"
+    ],
+    "length": 1.1
+   },
+   "pylon_inner_R": {
+    "parent": "wing_inner_R",
+    "want": "wing_inner_R",
+    "bottom_on_hp_mm": 0.0,
+    "hp_under_foot": true,
+    "hp_parent": "wing_inner_R",
+    "in_collider_list": false,
+    "mats": [
+     "paint"
+    ],
+    "length": 1.1
+   },
+   "pylon_outer_L": {
+    "parent": "wing_mid_L",
+    "want": "wing_mid_L",
+    "bottom_on_hp_mm": 0.0,
+    "hp_under_foot": true,
+    "hp_parent": "wing_mid_L",
+    "in_collider_list": false,
+    "mats": [
+     "paint"
+    ],
+    "length": 0.9
+   },
+   "pylon_outer_R": {
+    "parent": "wing_mid_R",
+    "want": "wing_mid_R",
+    "bottom_on_hp_mm": 0.0,
+    "hp_under_foot": true,
+    "hp_parent": "wing_mid_R",
+    "in_collider_list": false,
+    "mats": [
+     "paint"
+    ],
+    "length": 0.9
+   }
+  },
+  "pylon_contacts": {
+   "pylon_centre": [],
+   "pylon_inner_L": [],
+   "pylon_inner_R": [],
+   "pylon_outer_L": [],
+   "pylon_outer_R": []
+  },
+  "stores": {
+   "Centreline:nuclearBomb1_external:hp_centre": {
+    "contacts": {},
+    "ground_3pt_m": 0.141,
+    "prop_disc_radial_m": null,
+    "barrel_m": 1.853,
+    "fold_margin_m": 5.166
+   },
+   "Centreline:bomb_500_single:hp_centre": {
+    "contacts": {},
+    "ground_3pt_m": 0.231,
+    "prop_disc_radial_m": null,
+    "barrel_m": 1.799,
+    "fold_margin_m": 5.142
+   },
+   "Centreline:bomb_250_glide_single:hp_centre": {
+    "contacts": {},
+    "ground_3pt_m": 0.319,
+    "prop_disc_radial_m": null,
+    "barrel_m": 1.896,
+    "fold_margin_m": 5.21
+   },
+   "Inner Pylons:AAM1_single:hp_inner_L": {
+    "contacts": {},
+    "ground_3pt_m": 0.664,
+    "prop_disc_radial_m": null,
+    "barrel_m": 0.401,
+    "fold_margin_m": 2.793
+   },
+   "Inner Pylons:AAM1_single:hp_inner_R": {
+    "contacts": {},
+    "ground_3pt_m": 0.664,
+    "prop_disc_radial_m": null,
+    "barrel_m": 0.401,
+    "fold_margin_m": 2.793
+   },
+   "Inner Pylons:AAM3_double:hp_inner_L": {
+    "contacts": {},
+    "ground_3pt_m": 0.686,
+    "prop_disc_radial_m": null,
+    "barrel_m": 0.363,
+    "fold_margin_m": 2.495
+   },
+   "Inner Pylons:AAM3_double:hp_inner_R": {
+    "contacts": {},
+    "ground_3pt_m": 0.686,
+    "prop_disc_radial_m": null,
+    "barrel_m": 0.364,
+    "fold_margin_m": 2.493
+   },
+   "Inner Pylons:AGM1_triple:hp_inner_L": {
+    "contacts": {},
+    "ground_3pt_m": 0.647,
+    "prop_disc_radial_m": null,
+    "barrel_m": 0.316,
+    "fold_margin_m": 2.578
+   },
+   "Inner Pylons:AGM1_triple:hp_inner_R": {
+    "contacts": {},
+    "ground_3pt_m": 0.647,
+    "prop_disc_radial_m": null,
+    "barrel_m": 0.317,
+    "fold_margin_m": 2.578
+   },
+   "Inner Pylons:Rocket2_4Pod:hp_inner_L": {
+    "contacts": {},
+    "ground_3pt_m": 0.577,
+    "prop_disc_radial_m": null,
+    "barrel_m": 0.444,
+    "fold_margin_m": 2.773
+   },
+   "Inner Pylons:Rocket2_4Pod:hp_inner_R": {
+    "contacts": {},
+    "ground_3pt_m": 0.577,
+    "prop_disc_radial_m": null,
+    "barrel_m": 0.446,
+    "fold_margin_m": 2.773
+   },
+   "Inner Pylons:bomb_glide1_double_line:hp_inner_L": {
+    "contacts": {},
+    "ground_3pt_m": 0.532,
+    "prop_disc_radial_m": 0.931,
+    "barrel_m": 0.458,
+    "fold_margin_m": 2.845
+   },
+   "Inner Pylons:bomb_glide1_double_line:hp_inner_R": {
+    "contacts": {},
+    "ground_3pt_m": 0.532,
+    "prop_disc_radial_m": 0.931,
+    "barrel_m": 0.458,
+    "fold_margin_m": 2.845
+   },
+   "Outer Pylons:AAM3_single:hp_outer_L": {
+    "contacts": {},
+    "ground_3pt_m": 0.835,
+    "prop_disc_radial_m": null,
+    "barrel_m": 1.318,
+    "fold_margin_m": 1.838
+   },
+   "Outer Pylons:AAM3_single:hp_outer_R": {
+    "contacts": {},
+    "ground_3pt_m": 0.835,
+    "prop_disc_radial_m": null,
+    "barrel_m": 1.318,
+    "fold_margin_m": 1.837
+   }
+  },
+  "strips": {
+   "slimelight_leg_L": {
+    "parent": "gear_main_L_strut",
+    "chain": [
+     "gear_main_L_strut",
+     "wing_inner_L",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 5.11,
+    "length": 0.326
+   },
+   "slimelight_leg_R": {
+    "parent": "gear_main_R_strut",
+    "chain": [
+     "gear_main_R_strut",
+     "wing_inner_R",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 5.11,
+    "length": 0.326
+   },
+   "slimelight_door_L": {
+    "parent": "gear_main_L_strut",
+    "chain": [
+     "gear_main_L_strut",
+     "wing_inner_L",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 2.91,
+    "length": 0.668
+   },
+   "slimelight_door_R": {
+    "parent": "gear_main_R_strut",
+    "chain": [
+     "gear_main_R_strut",
+     "wing_inner_R",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 2.91,
+    "length": 0.668
+   },
+   "slimelight_fus_L": {
+    "parent": "fus_center",
+    "chain": [
+     "fus_center",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 4.03,
+    "length": 0.801
+   },
+   "slimelight_fus_R": {
+    "parent": "fus_center",
+    "chain": [
+     "fus_center",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 4.09,
+    "length": 0.801
+   },
+   "slimelight_root_L": {
+    "parent": "wing_inner_L",
+    "chain": [
+     "wing_inner_L",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 4.0,
+    "length": 0.722
+   },
+   "slimelight_root_R": {
+    "parent": "wing_inner_R",
+    "chain": [
+     "wing_inner_R",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 4.0,
+    "length": 0.722
+   },
+   "slimelight_spine": {
+    "parent": "fus_rear",
+    "chain": [
+     "fus_rear",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 4.03,
+    "length": 0.802
+   },
+   "slimelight_fin_L": {
+    "parent": "fin",
+    "chain": [
+     "fin",
+     "fus_tail",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 4.04,
+    "length": 0.885
+   },
+   "slimelight_fin_R": {
+    "parent": "fin",
+    "chain": [
+     "fin",
+     "fus_tail",
+     "A6M2_root"
+    ],
+    "mats": [
+     "light_off"
+    ],
+    "max_off_mm": 4.1,
+    "length": 0.876
+   }
+  },
+  "tips": {
+   "L": {
+    "lens_parent": "wing_fold_L",
+    "lens_mats": [
+     "navred"
+    ],
+    "lens_off_mm": 1.5,
+    "fold_mats": [
+     "paint",
+     "dielectric"
+    ],
+    "rwr_faces": 2842,
+    "fold_clash_deg": []
+   },
+   "R": {
+    "lens_parent": "wing_fold_R",
+    "lens_mats": [
+     "navgreen"
+    ],
+    "lens_off_mm": 1.5,
+    "fold_mats": [
+     "paint",
+     "dielectric"
+    ],
+    "rwr_faces": 2842,
+    "fold_clash_deg": []
+   }
+  },
+  "tips_flush": {
+   "L": {
+    "lens_min_gap_mm": 0.201,
+    "lens_max_gap_mm": 1.505,
+    "lens_skin_tri_pairs": 0,
+    "rwr_min_gap_mm": 0.151,
+    "rwr_max_gap_mm": 1.325,
+    "rwr_skin_tri_pairs": 0,
+    "lens_tris": 1424,
+    "rwr_tris": 2842
+   },
+   "R": {
+    "lens_min_gap_mm": 0.201,
+    "lens_max_gap_mm": 1.504,
+    "lens_skin_tri_pairs": 0,
+    "rwr_min_gap_mm": 0.151,
+    "rwr_max_gap_mm": 1.325,
+    "rwr_skin_tri_pairs": 0,
+    "lens_tris": 1424,
+    "rwr_tris": 2842
+   }
+  },
+  "pylon_shape": {
+   "pylon_centre": {
+    "width_m": 0.104,
+    "length_m": 0.9,
+    "visible_depth_m": 0.122,
+    "w_over_depth": 0.853,
+    "keel_frac": 0.907,
+    "nose_end_h_frac": 0.4,
+    "nose_below_skin_m": 0.08,
+    "nose_end_w": 0.5,
+    "tail_end_w": 0.5,
+    "tail_end_h_frac": 0.958,
+    "rake_monotonic": true,
+    "rake_profile": [
+     [
+      0.0061,
+      0.1283
+     ],
+     [
+      0.0502,
+      0.1277
+     ],
+     [
+      0.0517,
+      0.127
+     ],
+     [
+      0.0537,
+      0.1264
+     ],
+     [
+      0.056,
+      0.1258
+     ],
+     [
+      0.0589,
+      0.1253
+     ],
+     [
+      0.0622,
+      0.1248
+     ],
+     [
+      0.0657,
+      0.1244
+     ],
+     [
+      0.0698,
+      0.124
+     ],
+     [
+      0.0741,
+      0.1237
+     ],
+     [
+      0.0789,
+      0.1233
+     ],
+     [
+      0.084,
+      0.123
+     ],
+     [
+      0.0895,
+      0.1228
+     ],
+     [
+      0.0952,
+      0.1226
+     ],
+     [
+      0.1014,
+      0.1224
+     ],
+     [
+      0.1078,
+      0.1222
+     ],
+     [
+      0.1147,
+      0.1221
+     ],
+     [
+      0.1217,
+      0.122
+     ],
+     [
+      0.1292,
+      0.1219
+     ],
+     [
+      0.1369,
+      0.1219
+     ],
+     [
+      0.1403,
+      0.1218
+     ],
+     [
+      0.1403,
+      0.1218
+     ],
+     [
+      0.1404,
+      0.1219
+     ],
+     [
+      0.1404,
+      0.1219
+     ]
+    ],
+    "wall_lean_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sides_flat": true
+   },
+   "pylon_inner_L": {
+    "width_m": 0.1,
+    "length_m": 1.1,
+    "visible_depth_m": 0.118,
+    "w_over_depth": 0.85,
+    "keel_frac": 0.907,
+    "nose_end_h_frac": 0.4,
+    "nose_below_skin_m": 0.146,
+    "nose_end_w": 0.5,
+    "tail_end_w": 0.5,
+    "tail_end_h_frac": 0.98,
+    "rake_monotonic": true,
+    "rake_profile": [
+     [
+      0.0059,
+      0.186
+     ],
+     [
+      0.0486,
+      0.179
+     ],
+     [
+      0.0502,
+      0.1727
+     ],
+     [
+      0.0523,
+      0.1674
+     ],
+     [
+      0.0548,
+      0.1624
+     ],
+     [
+      0.0578,
+      0.1582
+     ],
+     [
+      0.0613,
+      0.1541
+     ],
+     [
+      0.065,
+      0.1506
+     ],
+     [
+      0.0694,
+      0.1473
+     ],
+     [
+      0.0739,
+      0.1443
+     ],
+     [
+      0.079,
+      0.1415
+     ],
+     [
+      0.0843,
+      0.1391
+     ],
+     [
+      0.0902,
+      0.1367
+     ],
+     [
+      0.0962,
+      0.1347
+     ],
+     [
+      0.1028,
+      0.1327
+     ],
+     [
+      0.1095,
+      0.131
+     ],
+     [
+      0.1169,
+      0.1293
+     ],
+     [
+      0.1242,
+      0.1279
+     ],
+     [
+      0.1295,
+      0.1264
+     ],
+     [
+      0.1373,
+      0.1253
+     ],
+     [
+      0.139,
+      0.1241
+     ],
+     [
+      0.1381,
+      0.1232
+     ],
+     [
+      0.1373,
+      0.1223
+     ],
+     [
+      0.1366,
+      0.1214
+     ]
+    ],
+    "wall_lean_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sides_flat": true
+   },
+   "pylon_inner_R": {
+    "width_m": 0.1,
+    "length_m": 1.1,
+    "visible_depth_m": 0.118,
+    "w_over_depth": 0.85,
+    "keel_frac": 0.907,
+    "nose_end_h_frac": 0.4,
+    "nose_below_skin_m": 0.146,
+    "nose_end_w": 0.5,
+    "tail_end_w": 0.5,
+    "tail_end_h_frac": 0.98,
+    "rake_monotonic": true,
+    "rake_profile": [
+     [
+      0.0059,
+      0.186
+     ],
+     [
+      0.0486,
+      0.179
+     ],
+     [
+      0.0502,
+      0.1727
+     ],
+     [
+      0.0523,
+      0.1674
+     ],
+     [
+      0.0548,
+      0.1624
+     ],
+     [
+      0.0578,
+      0.1582
+     ],
+     [
+      0.0613,
+      0.1541
+     ],
+     [
+      0.065,
+      0.1506
+     ],
+     [
+      0.0694,
+      0.1473
+     ],
+     [
+      0.0739,
+      0.1443
+     ],
+     [
+      0.079,
+      0.1415
+     ],
+     [
+      0.0843,
+      0.1391
+     ],
+     [
+      0.0902,
+      0.1367
+     ],
+     [
+      0.0962,
+      0.1347
+     ],
+     [
+      0.1028,
+      0.1327
+     ],
+     [
+      0.1095,
+      0.131
+     ],
+     [
+      0.1169,
+      0.1293
+     ],
+     [
+      0.1242,
+      0.1279
+     ],
+     [
+      0.1322,
+      0.1264
+     ],
+     [
+      0.1373,
+      0.1253
+     ],
+     [
+      0.1391,
+      0.1241
+     ],
+     [
+      0.1383,
+      0.1232
+     ],
+     [
+      0.1373,
+      0.1223
+     ],
+     [
+      0.1365,
+      0.1214
+     ]
+    ],
+    "wall_lean_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sides_flat": true
+   },
+   "pylon_outer_L": {
+    "width_m": 0.092,
+    "length_m": 0.9,
+    "visible_depth_m": 0.117,
+    "w_over_depth": 0.783,
+    "keel_frac": 0.907,
+    "nose_end_h_frac": 0.4,
+    "nose_below_skin_m": 0.076,
+    "nose_end_w": 0.5,
+    "tail_end_w": 0.5,
+    "tail_end_h_frac": 1.001,
+    "rake_monotonic": true,
+    "rake_profile": [
+     [
+      0.0059,
+      0.1224
+     ],
+     [
+      0.0484,
+      0.1215
+     ],
+     [
+      0.0498,
+      0.1207
+     ],
+     [
+      0.0517,
+      0.1198
+     ],
+     [
+      0.0539,
+      0.1189
+     ],
+     [
+      0.0566,
+      0.1185
+     ],
+     [
+      0.0597,
+      0.1181
+     ],
+     [
+      0.063,
+      0.1177
+     ],
+     [
+      0.0669,
+      0.1173
+     ],
+     [
+      0.071,
+      0.1168
+     ],
+     [
+      0.0755,
+      0.1164
+     ],
+     [
+      0.0803,
+      0.116
+     ],
+     [
+      0.0855,
+      0.1159
+     ],
+     [
+      0.0909,
+      0.1158
+     ],
+     [
+      0.0968,
+      0.1156
+     ],
+     [
+      0.1027,
+      0.1155
+     ],
+     [
+      0.1093,
+      0.1154
+     ],
+     [
+      0.1159,
+      0.1153
+     ],
+     [
+      0.1201,
+      0.1152
+     ],
+     [
+      0.127,
+      0.1152
+     ],
+     [
+      0.1293,
+      0.1153
+     ],
+     [
+      0.1295,
+      0.1154
+     ],
+     [
+      0.1305,
+      0.1155
+     ],
+     [
+      0.1306,
+      0.1156
+     ]
+    ],
+    "wall_lean_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sides_flat": true
+   },
+   "pylon_outer_R": {
+    "width_m": 0.092,
+    "length_m": 0.9,
+    "visible_depth_m": 0.117,
+    "w_over_depth": 0.783,
+    "keel_frac": 0.907,
+    "nose_end_h_frac": 0.4,
+    "nose_below_skin_m": 0.076,
+    "nose_end_w": 0.5,
+    "tail_end_w": 0.5,
+    "tail_end_h_frac": 1.001,
+    "rake_monotonic": true,
+    "rake_profile": [
+     [
+      0.0059,
+      0.1224
+     ],
+     [
+      0.0484,
+      0.1215
+     ],
+     [
+      0.0498,
+      0.1207
+     ],
+     [
+      0.0517,
+      0.1198
+     ],
+     [
+      0.0539,
+      0.1189
+     ],
+     [
+      0.0566,
+      0.1185
+     ],
+     [
+      0.0597,
+      0.1181
+     ],
+     [
+      0.063,
+      0.1177
+     ],
+     [
+      0.0669,
+      0.1173
+     ],
+     [
+      0.071,
+      0.1168
+     ],
+     [
+      0.0755,
+      0.1164
+     ],
+     [
+      0.0803,
+      0.116
+     ],
+     [
+      0.0855,
+      0.1159
+     ],
+     [
+      0.0909,
+      0.1158
+     ],
+     [
+      0.0968,
+      0.1156
+     ],
+     [
+      0.1027,
+      0.1155
+     ],
+     [
+      0.1093,
+      0.1154
+     ],
+     [
+      0.1159,
+      0.1153
+     ],
+     [
+      0.123,
+      0.1152
+     ],
+     [
+      0.127,
+      0.1152
+     ],
+     [
+      0.1296,
+      0.1153
+     ],
+     [
+      0.1304,
+      0.1154
+     ],
+     [
+      0.1305,
+      0.1155
+     ],
+     [
+      0.1306,
+      0.1156
+     ]
+    ],
+    "wall_lean_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sides_flat": true
+   }
+  },
+  "pylon_seal": {
+   "pylon_centre": {
+    "wall_step_max_mm": 0.0,
+    "samples": 40,
+    "misses": 0,
+    "exposed_vertices": 466,
+    "mirror_max_mm": 0.0,
+    "normal_mirror_max_deg": 0.0,
+    "bury_samples": 60,
+    "bury_missing": 0,
+    "bury_min_mm": 16.06
+   },
+   "pylon_inner_L": {
+    "wall_step_max_mm": 0.0,
+    "samples": 40,
+    "misses": 0,
+    "exposed_vertices": 463,
+    "mirror_max_mm": 0.0,
+    "normal_mirror_max_deg": 4.61,
+    "bury_samples": 60,
+    "bury_missing": 0,
+    "bury_min_mm": 14.47
+   },
+   "pylon_inner_R": {
+    "wall_step_max_mm": 0.0,
+    "samples": 40,
+    "misses": 0,
+    "exposed_vertices": 463,
+    "mirror_max_mm": 0.0,
+    "normal_mirror_max_deg": 4.61,
+    "bury_samples": 60,
+    "bury_missing": 0,
+    "bury_min_mm": 14.5
+   },
+   "pylon_outer_L": {
+    "wall_step_max_mm": 0.0,
+    "samples": 40,
+    "misses": 0,
+    "exposed_vertices": 462,
+    "mirror_max_mm": 0.0,
+    "normal_mirror_max_deg": 5.99,
+    "bury_samples": 60,
+    "bury_missing": 0,
+    "bury_min_mm": 14.42
+   },
+   "pylon_outer_R": {
+    "wall_step_max_mm": 0.0,
+    "samples": 40,
+    "misses": 0,
+    "exposed_vertices": 462,
+    "mirror_max_mm": 0.0,
+    "normal_mirror_max_deg": 5.99,
+    "bury_samples": 60,
+    "bury_missing": 0,
+    "bury_min_mm": 14.42
+   }
+  },
+  "strip_align": {
+   "L": {
+    "strip_slope": 0.0186,
+    "sill_slope": 0.0185,
+    "angle_deg": 0.007,
+    "door_strip_w_mm": 24.1,
+    "door_strip_len": 0.668
+   },
+   "R": {
+    "strip_slope": 0.0185,
+    "sill_slope": 0.0184,
+    "angle_deg": 0.008,
+    "door_strip_w_mm": 24.1,
+    "door_strip_len": 0.668
+   }
+  },
+  "tip_tris": {
+   "L": {
+    "lens_ngons": 0,
+    "rwr_ngons": 0
+   },
+   "R": {
+    "lens_ngons": 0,
+    "rwr_ngons": 0
+   }
+  }
+ },
+ "r4": {
+  "rail_step": {
+   "ext_L": {
+    "step_mm": 0.01,
+    "plan_jog_mm": 22.5,
+    "hood_end_y": -1.3778,
+    "rear_start_y": -1.4238
+   },
+   "ext_R": {
+    "step_mm": 0.01,
+    "plan_jog_mm": 22.5,
+    "hood_end_y": -1.3778,
+    "rear_start_y": -1.4238
+   },
+   "ck_L": {
+    "step_mm": 0.22,
+    "plan_jog_mm": 22.57,
+    "hood_end_y": -1.3778,
+    "rear_start_y": -1.4238
+   },
+   "ck_R": {
+    "step_mm": 0.22,
+    "plan_jog_mm": 22.57,
+    "hood_end_y": -1.3778,
+    "rear_start_y": -1.4238
+   }
+  },
+  "rail_cover": {
+   "canopy_windscreen": {
+    "rail_vertices_outside_bow": 0,
+    "rail_tabs": 0,
+    "free_rail_ends": [],
+    "bows": 4,
+    "rails": 2,
+    "detail": {}
+   },
+   "canopy_hood": {
+    "rail_vertices_outside_bow": 0,
+    "rail_tabs": 0,
+    "free_rail_ends": [],
+    "bows": 4,
+    "rails": 5,
+    "detail": {}
+   },
+   "canopy_rear": {
+    "rail_vertices_outside_bow": 0,
+    "rail_tabs": 0,
+    "free_rail_ends": [],
+    "bows": 3,
+    "rails": 4,
+    "detail": {}
+   },
+   "ckcanopy_fixed": {
+    "rail_vertices_outside_bow": 0,
+    "rail_tabs": 0,
+    "free_rail_ends": [],
+    "bows": 7,
+    "rails": 6,
+    "detail": {}
+   },
+   "ckcanopy_hood": {
+    "rail_vertices_outside_bow": 0,
+    "rail_tabs": 0,
+    "free_rail_ends": [],
+    "bows": 4,
+    "rails": 4,
+    "detail": {}
+   }
+  },
+  "rail_fair": {
+   "a6m2_second_diff_mm": 0.0845,
+   "rails": {
+    "ext_L": {
+     "second_diff_mm": 0.0412,
+     "over_glass_mm": [
+      2.86,
+      3.03
+     ],
+     "n": 16
+    },
+    "ext_R": {
+     "second_diff_mm": 0.0412,
+     "over_glass_mm": [
+      2.83,
+      3.03
+     ],
+     "n": 16
+    },
+    "ck_L": {
+     "second_diff_mm": 0.0386,
+     "over_glass_mm": [
+      2.71,
+      2.88
+     ],
+     "n": 16
+    },
+    "ck_R": {
+     "second_diff_mm": 0.0386,
+     "over_glass_mm": [
+      2.65,
+      2.88
+     ],
+     "n": 16
+    }
+   }
+  },
+  "hood_sill": {
+   "L": {
+    "exposed_underside_faces": 0,
+    "kink_deg": 3.38,
+    "kink_at": [
+     -0.348,
+     -0.964,
+     0.462
+    ],
+    "kink_near_114_deg": 2.59,
+    "gap_max_mm": 0.0,
+    "rings": 46,
+    "end_dip_mm": 0.43
+   },
+   "R": {
+    "exposed_underside_faces": 0,
+    "kink_deg": 3.38,
+    "kink_at": [
+     0.348,
+     -0.964,
+     0.462
+    ],
+    "kink_near_114_deg": 2.59,
+    "gap_max_mm": 0.0,
+    "rings": 46,
+    "end_dip_mm": 0.43
+   }
+  },
+  "bows": {
+   "canopy_windscreen:bow_ws_arch": {
+    "lean_deg": 0.16,
+    "plane_dev_mm": 0.79,
+    "kink_deg": 8.01,
+    "kink_at": [
+     0.183,
+     -0.267,
+     0.968
+    ]
+   },
+   "canopy_hood:bow_hood_aft": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 5.01,
+    "kink_at": [
+     0.124,
+     -1.378,
+     1.063
+    ]
+   },
+   "canopy_hood:bow_hood_frame": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 3.89,
+    "kink_at": [
+     -0.14,
+     -0.624,
+     1.097
+    ]
+   },
+   "canopy_hood:bow_hood_front": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 4.24,
+    "kink_at": [
+     0.131,
+     -0.265,
+     1.1
+    ]
+   },
+   "canopy_hood:bow_hood_split": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 4.56,
+    "kink_at": [
+     -0.13,
+     -1.012,
+     1.11
+    ]
+   },
+   "canopy_rear:bow_rear_end": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 4.29,
+    "kink_at": [
+     -0.103,
+     -1.996,
+     0.696
+    ]
+   },
+   "canopy_rear:bow_rear_frame": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 4.61,
+    "kink_at": [
+     -0.112,
+     -1.76,
+     0.845
+    ]
+   },
+   "canopy_rear:bow_rear_front": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 5.28,
+    "kink_at": [
+     0.113,
+     -1.424,
+     1.026
+    ]
+   },
+   "ckcanopy_fixed:bow_rear_end": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 2.82,
+    "kink_at": [
+     0.107,
+     -1.996,
+     0.701
+    ]
+   },
+   "ckcanopy_fixed:bow_rear_frame": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 4.16,
+    "kink_at": [
+     -0.11,
+     -1.76,
+     0.857
+    ]
+   },
+   "ckcanopy_fixed:bow_rear_front": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 4.68,
+    "kink_at": [
+     0.111,
+     -1.424,
+     1.038
+    ]
+   },
+   "ckcanopy_fixed:bow_ws_arch": {
+    "lean_deg": 0.21,
+    "plane_dev_mm": 0.86,
+    "kink_deg": 5.84,
+    "kink_at": [
+     0.185,
+     -0.267,
+     0.995
+    ]
+   },
+   "ckcanopy_hood:bow_hood_aft": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 3.58,
+    "kink_at": [
+     -0.128,
+     -1.378,
+     1.07
+    ]
+   },
+   "ckcanopy_hood:bow_hood_frame": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 4.03,
+    "kink_at": [
+     0.135,
+     -0.624,
+     1.113
+    ]
+   },
+   "ckcanopy_hood:bow_hood_front": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 5.05,
+    "kink_at": [
+     -0.133,
+     -0.265,
+     1.106
+    ]
+   },
+   "ckcanopy_hood:bow_hood_split": {
+    "lean_deg": 0.0,
+    "plane_dev_mm": 0.0,
+    "kink_deg": 4.39,
+    "kink_at": [
+     -0.135,
+     -1.012,
+     1.116
+    ]
+   }
+  },
+  "glass_vs_bows": {
+   "canopy_windscreen:bow_ws_arch": {
+    "min_margin_mm": 2.13,
+    "rays": 67
+   },
+   "canopy_hood:bow_hood_front": {
+    "min_margin_mm": 3.8,
+    "rays": 77
+   },
+   "canopy_hood:bow_hood_frame": {
+    "min_margin_mm": 3.71,
+    "rays": 243
+   },
+   "canopy_hood:bow_hood_split": {
+    "min_margin_mm": 3.7,
+    "rays": 245
+   },
+   "canopy_hood:bow_hood_aft": {
+    "min_margin_mm": 3.59,
+    "rays": 162
+   },
+   "canopy_rear:bow_rear_front": {
+    "min_margin_mm": 3.67,
+    "rays": 142
+   },
+   "canopy_rear:bow_rear_frame": {
+    "min_margin_mm": 3.73,
+    "rays": 213
+   },
+   "canopy_rear:bow_rear_end": {
+    "min_margin_mm": 3.71,
+    "rays": 126
+   },
+   "ckcanopy_fixed:bow_ws_arch": {
+    "min_margin_mm": 2.24,
+    "rays": 55
+   },
+   "ckcanopy_fixed:bow_rear_front": {
+    "min_margin_mm": 2.84,
+    "rays": 106
+   },
+   "ckcanopy_fixed:bow_rear_frame": {
+    "min_margin_mm": 2.87,
+    "rays": 159
+   },
+   "ckcanopy_fixed:bow_rear_end": {
+    "min_margin_mm": 2.95,
+    "rays": 102
+   },
+   "ckcanopy_hood:bow_hood_front": {
+    "min_margin_mm": 2.74,
+    "rays": 118
+   },
+   "ckcanopy_hood:bow_hood_frame": {
+    "min_margin_mm": 2.87,
+    "rays": 177
+   },
+   "ckcanopy_hood:bow_hood_split": {
+    "min_margin_mm": 2.76,
+    "rays": 175
+   },
+   "ckcanopy_hood:bow_hood_aft": {
+    "min_margin_mm": 2.9,
+    "rays": 171
+   }
+  },
+  "panes": {
+   "canopy_windscreen:pane_front": 0.0,
+   "canopy_windscreen:pane_quarter_R": 0.0,
+   "canopy_windscreen:pane_quarter_L": 0.0,
+   "canopy_windscreen:pane_armour": 0.0,
+   "canopy_windscreen:pane_top(ruled, plane dev)": 103.4,
+   "ckcanopy_fixed:pane_front": 0.0,
+   "ckcanopy_fixed:pane_quarter_R": 0.0,
+   "ckcanopy_fixed:pane_quarter_L": 0.0,
+   "ckcanopy_fixed:pane_armour": 0.0,
+   "ckcanopy_fixed:pane_top(ruled, plane dev)": 90.0
+  },
+  "ws_joints": {
+   "ext_B_R": {
+    "lines": 3,
+    "samples": 303,
+    "misses": 0,
+    "max_step_mm": 0.79,
+    "worst_at": {
+     "frac": 0.3,
+     "s_mm": 1,
+     "h_mm": [
+      5.24,
+      5.25,
+      5.26,
+      5.28,
+      4.63,
+      5.42,
+      6.01,
+      6.53,
+      7.06,
+      7.59
+     ],
+     "line_mm": [
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.6,
+      5.5,
+      5.4,
+      5.3,
+      5.3,
+      5.2,
+      5.2,
+      5.2,
+      5.3,
+      6.0,
+      7.6,
+      9.2,
+      11.0,
+      11.0,
+      10.3,
+      9.6,
+      9.0,
+      8.4,
+      7.9,
+      7.5,
+      7.1,
+      6.7,
+      6.3,
+      5.9,
+      5.5,
+      5.1,
+      5.0,
+      4.9,
+      4.9
+     ]
+    }
+   },
+   "ext_D_R": {
+    "lines": 3,
+    "samples": 273,
+    "misses": 0,
+    "max_step_mm": 1.28,
+    "worst_at": {
+     "frac": 0.3,
+     "s_mm": -4,
+     "h_mm": [
+      2.6,
+      2.58,
+      2.56,
+      2.54,
+      2.52,
+      1.25,
+      1.19,
+      1.13,
+      1.22,
+      2.29
+     ],
+     "line_mm": [
+      3.5,
+      3.4,
+      3.4,
+      3.3,
+      3.3,
+      3.2,
+      3.2,
+      3.1,
+      3.1,
+      3.0,
+      3.0,
+      2.9,
+      2.9,
+      2.8,
+      2.8,
+      2.7,
+      2.6,
+      2.6,
+      2.5,
+      1.2,
+      2.3,
+      3.2,
+      3.7,
+      4.2,
+      2.5,
+      2.4,
+      2.7,
+      2.5,
+      2.6,
+      2.8,
+      2.7
+     ]
+    }
+   },
+   "ext_B_L": {
+    "lines": 3,
+    "samples": 303,
+    "misses": 0,
+    "max_step_mm": 0.79,
+    "worst_at": {
+     "frac": -0.3,
+     "s_mm": 1,
+     "h_mm": [
+      5.24,
+      5.25,
+      5.26,
+      5.28,
+      4.63,
+      5.42,
+      6.01,
+      6.53,
+      7.06,
+      7.59
+     ],
+     "line_mm": [
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.6,
+      5.5,
+      5.4,
+      5.3,
+      5.3,
+      5.2,
+      5.2,
+      5.2,
+      5.3,
+      6.0,
+      7.6,
+      9.2,
+      11.0,
+      11.0,
+      10.3,
+      9.6,
+      9.0,
+      8.4,
+      7.9,
+      7.5,
+      7.1,
+      6.7,
+      6.3,
+      5.9,
+      5.5,
+      5.1,
+      5.0,
+      4.9,
+      4.9
+     ]
+    }
+   },
+   "ext_D_L": {
+    "lines": 3,
+    "samples": 273,
+    "misses": 0,
+    "max_step_mm": 1.19,
+    "worst_at": {
+     "frac": -0.3,
+     "s_mm": -4,
+     "h_mm": [
+      2.6,
+      2.58,
+      2.56,
+      2.54,
+      2.52,
+      1.33,
+      1.48,
+      1.62,
+      1.76,
+      2.37
+     ],
+     "line_mm": [
+      3.5,
+      3.4,
+      3.4,
+      3.3,
+      3.3,
+      3.2,
+      3.2,
+      3.1,
+      3.1,
+      3.0,
+      3.0,
+      2.9,
+      2.9,
+      2.8,
+      2.8,
+      2.7,
+      2.6,
+      2.6,
+      2.5,
+      1.5,
+      2.4,
+      3.2,
+      3.7,
+      4.2,
+      2.7,
+      2.9,
+      2.7,
+      2.9,
+      3.1,
+      2.9,
+      3.0
+     ]
+    }
+   },
+   "ck_B_R": {
+    "lines": 3,
+    "samples": 303,
+    "misses": 0,
+    "max_step_mm": 0.62,
+    "worst_at": {
+     "frac": 0.3,
+     "s_mm": 1,
+     "h_mm": [
+      3.8,
+      3.87,
+      3.94,
+      3.87,
+      3.26,
+      3.88,
+      4.35,
+      4.75,
+      5.16,
+      5.58
+     ],
+     "line_mm": [
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.4,
+      3.4,
+      3.5,
+      3.6,
+      3.8,
+      3.9,
+      4.3,
+      5.6,
+      6.9,
+      6.5,
+      5.8,
+      5.2,
+      4.7,
+      4.3,
+      3.9,
+      3.5,
+      3.1,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      2.9,
+      2.9,
+      2.9,
+      2.9,
+      2.9
+     ]
+    }
+   },
+   "ck_D_R": {
+    "lines": 3,
+    "samples": 273,
+    "misses": 0,
+    "max_step_mm": 0.98,
+    "worst_at": {
+     "frac": 0.3,
+     "s_mm": -4,
+     "h_mm": [
+      2.48,
+      2.47,
+      2.47,
+      2.47,
+      2.46,
+      1.48,
+      1.58,
+      1.67,
+      1.64,
+      2.31
+     ],
+     "line_mm": [
+      2.7,
+      2.7,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      1.6,
+      2.3,
+      2.3,
+      3.4,
+      2.5,
+      2.3,
+      2.6,
+      2.4,
+      2.6,
+      2.7,
+      2.5,
+      2.7
+     ]
+    }
+   },
+   "ck_B_L": {
+    "lines": 3,
+    "samples": 303,
+    "misses": 0,
+    "max_step_mm": 0.62,
+    "worst_at": {
+     "frac": -0.3,
+     "s_mm": 1,
+     "h_mm": [
+      3.8,
+      3.87,
+      3.94,
+      3.87,
+      3.26,
+      3.88,
+      4.35,
+      4.75,
+      5.16,
+      5.58
+     ],
+     "line_mm": [
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.4,
+      3.4,
+      3.5,
+      3.6,
+      3.8,
+      3.9,
+      4.3,
+      5.6,
+      6.9,
+      6.5,
+      5.8,
+      5.2,
+      4.7,
+      4.3,
+      3.9,
+      3.5,
+      3.1,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      2.9,
+      2.9,
+      2.9,
+      2.9,
+      2.9
+     ]
+    }
+   },
+   "ck_D_L": {
+    "lines": 3,
+    "samples": 273,
+    "misses": 0,
+    "max_step_mm": 0.75,
+    "worst_at": {
+     "frac": -0.3,
+     "s_mm": -4,
+     "h_mm": [
+      2.48,
+      2.47,
+      2.47,
+      2.47,
+      2.46,
+      1.71,
+      1.7,
+      1.7,
+      1.74,
+      2.35
+     ],
+     "line_mm": [
+      2.7,
+      2.7,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      1.7,
+      2.3,
+      2.5,
+      3.4,
+      2.5,
+      2.8,
+      2.6,
+      2.8,
+      2.9,
+      2.8,
+      3.0,
+      3.1
+     ]
+    }
+   }
+  },
+  "slide": {
+   "ext": {
+    "overlapping_pairs": 0,
+    "min_clear_mm": 1.99,
+    "min_clear_after_20mm": 5.6,
+    "front_bow_vs_windscreen_min_mm": 6.42,
+    "steps": [
+     [
+      0.0,
+      0,
+      1.99,
+      6.42
+     ],
+     [
+      0.0098,
+      0,
+      6.13,
+      8.63
+     ],
+     [
+      0.0196,
+      0,
+      6.17,
+      9.24
+     ],
+     [
+      0.0293,
+      0,
+      5.6,
+      6.7
+     ],
+     [
+      0.0391,
+      0,
+      6.46,
+      6.55
+     ],
+     [
+      0.0489,
+      0,
+      9.34,
+      12.1
+     ],
+     [
+      0.0587,
+      0,
+      9.19,
+      20.36
+     ],
+     [
+      0.0685,
+      0,
+      9.06,
+      29.29
+     ],
+     [
+      0.0783,
+      0,
+      8.93,
+      38.28
+     ],
+     [
+      0.088,
+      0,
+      9.46,
+      47.28
+     ],
+     [
+      0.0978,
+      0,
+      11.63,
+      56.28
+     ],
+     [
+      0.1076,
+      0,
+      11.6,
+      65.3
+     ],
+     [
+      0.1174,
+      0,
+      11.54,
+      74.41
+     ],
+     [
+      0.1272,
+      0,
+      11.47,
+      83.6
+     ],
+     [
+      0.137,
+      0,
+      11.43,
+      92.84
+     ],
+     [
+      0.1467,
+      0,
+      11.35,
+      102.12
+     ],
+     [
+      0.1565,
+      0,
+      11.29,
+      111.41
+     ],
+     [
+      0.1663,
+      0,
+      11.2,
+      120.7
+     ],
+     [
+      0.1761,
+      0,
+      11.11,
+      130.02
+     ],
+     [
+      0.1859,
+      0,
+      11.01,
+      139.36
+     ],
+     [
+      0.1957,
+      0,
+      10.87,
+      148.71
+     ],
+     [
+      0.2054,
+      0,
+      10.76,
+      158.08
+     ],
+     [
+      0.2152,
+      0,
+      10.67,
+      167.46
+     ],
+     [
+      0.225,
+      0,
+      10.47,
+      176.84
+     ]
+    ],
+    "overlap_at": [],
+    "min_after_20mm_at": [
+     0.029,
+     [
+      -0.198,
+      -0.278,
+      0.975
+     ]
+    ]
+   },
+   "ck": {
+    "overlapping_pairs": 0,
+    "min_clear_mm": 1.74,
+    "min_clear_after_20mm": 6.46,
+    "front_bow_vs_windscreen_min_mm": 6.68,
+    "steps": [
+     [
+      0.0,
+      0,
+      1.74,
+      7.51
+     ],
+     [
+      0.0098,
+      0,
+      7.16,
+      8.85
+     ],
+     [
+      0.0196,
+      0,
+      6.33,
+      7.13
+     ],
+     [
+      0.0293,
+      0,
+      6.46,
+      6.68
+     ],
+     [
+      0.0391,
+      0,
+      8.38,
+      12.68
+     ],
+     [
+      0.0489,
+      0,
+      8.55,
+      21.21
+     ],
+     [
+      0.0587,
+      0,
+      8.71,
+      30.24
+     ],
+     [
+      0.0685,
+      0,
+      8.86,
+      39.27
+     ],
+     [
+      0.0783,
+      0,
+      9.0,
+      48.29
+     ],
+     [
+      0.088,
+      0,
+      9.13,
+      57.34
+     ],
+     [
+      0.0978,
+      0,
+      9.24,
+      66.52
+     ],
+     [
+      0.1076,
+      0,
+      9.34,
+      75.76
+     ],
+     [
+      0.1174,
+      0,
+      9.44,
+      85.07
+     ],
+     [
+      0.1272,
+      0,
+      9.52,
+      94.42
+     ],
+     [
+      0.137,
+      0,
+      9.58,
+      103.82
+     ],
+     [
+      0.1467,
+      0,
+      9.64,
+      113.24
+     ],
+     [
+      0.1565,
+      0,
+      9.52,
+      122.66
+     ],
+     [
+      0.1663,
+      0,
+      9.39,
+      132.1
+     ],
+     [
+      0.1761,
+      0,
+      9.26,
+      141.56
+     ],
+     [
+      0.1859,
+      0,
+      9.13,
+      151.04
+     ],
+     [
+      0.1957,
+      0,
+      9.03,
+      160.52
+     ],
+     [
+      0.2054,
+      0,
+      8.93,
+      170.02
+     ],
+     [
+      0.2152,
+      0,
+      8.84,
+      179.53
+     ],
+     [
+      0.225,
+      0,
+      7.92,
+      189.01
+     ]
+    ],
+    "overlap_at": [],
+    "min_after_20mm_at": [
+     0.029,
+     [
+      -0.195,
+      -0.281,
+      1.011
+     ]
+    ]
+   }
+  },
+  "bow_pair": {
+   "hood_aft_bow_y": [
+    -1.3978,
+    -1.3578
+   ],
+   "rear_front_bow_y": [
+    -1.4438,
+    -1.4038
+   ],
+   "gap_mm": 6.0
+  },
+  "open_gap": {
+   "slide": 0.225,
+   "gap_m": 0.1177,
+   "a6m2_m": 0.1121,
+   "limit_m": 0.1271
+  },
+  "top_line": {
+   "rise_deg": 1.74,
+   "added_deg": 0.0,
+   "fall_deg": -36.94,
+   "front_step_mm": 32.4,
+   "a6m2_front_step_mm": 18.1,
+   "level_top_z": 1.157
+  },
+  "seat_clear": {
+   "head_mm": 137.0,
+   "headbox_mm": 38.6,
+   "r0_proxy": {
+    "head": 118.5,
+    "seat": 20.5
+   }
+  },
+  "ejection": {
+   "head": {
+    "points": 398,
+    "first_hits": {
+     "canopy_hood": 398
+    }
+   },
+   "headbox": {
+    "points": 1356,
+    "first_hits": {
+     "canopy_hood": 1356
+    }
+   },
+   "seat_low": {
+    "points": 2450,
+    "first_hits": {
+     "canopy_hood": 1672,
+     "canopy_windscreen": 228,
+     "fus_center": 545,
+     "ckcanopy_hood": 3,
+     "ckcanopy_fixed": 2
+    }
+   }
+  },
+  "pov_side": {
+   "rays": 336,
+   "opaque_above_sill": 0,
+   "samples": []
+  },
+  "opaque_band_m2": {
+   "lf40": 0.079,
+   "a6m2": 0.2063
+  },
+  "open_frame_edges": {
+   "canopy_windscreen": 0,
+   "canopy_hood": 0,
+   "canopy_rear": 0,
+   "ckcanopy_fixed": 0,
+   "ckcanopy_hood": 0
+  },
+  "cockpit": {
+   "period": {
+    "objects": [],
+    "materials": [],
+    "pedals": []
+   },
+   "symmetry_mm": {
+    "cockpit_tub": 0.0,
+    "cockpit_floor": 0.0,
+    "cockpit_panel": 0.0,
+    "cockpit_bezel": 0.0,
+    "cockpit_coaming": 0.0,
+    "cockpit_combiner": 0.0,
+    "cockpit_combiner_glass": 0.0
+   },
+   "eye": [
+    0.0,
+    -0.85,
+    0.74
+   ],
+   "stick_sweep": {
+    "hits_other": 0,
+    "hits_console_outside_boot": 0,
+    "hits_seat": 0,
+    "min_panel_mm": 34.6,
+    "poses": 289
+   },
+   "throttle_sweep": {
+    "hits": 0,
+    "hits_seat": 0,
+    "arm_hits": 0,
+    "min_console_mm": 20.2,
+    "min_panel_mm": 22.3,
+    "grip_travel_m": 0.114,
+    "console_floor_gap_mm": -3.0
+   },
+   "display_visibility": {
+    "map": {
+     "eye": 1.0,
+     "eye_low_fwd": 1.0
+    },
+    "fuel": {
+     "eye": 1.0,
+     "eye_low_fwd": 1.0
+    },
+    "engines": {
+     "eye": 1.0,
+     "eye_low_fwd": 1.0
+    },
+    "attitude": {
+     "eye": 1.0,
+     "eye_low_fwd": 1.0
+    }
+   },
+   "zfight_pairs": 0,
+   "escape_rays": {
+    "rays": 4440,
+    "escapes": 0,
+    "at_az_el": []
+   },
+   "stock_art": {
+    "plates": 9,
+    "uv_outside": 0,
+    "worst_aspect_err": 0.012,
+    "over_slot": [],
+    "over_boot": []
+   },
+   "stock_art_upright": {
+    "faces": 9,
+    "unassigned": 0,
+    "wrong": [],
+    "per_face": [
+     {
+      "region": "antiskid",
+      "centre": [
+       -0.175,
+       -0.303,
+       0.56
+      ],
+      "up_px": [
+       -1.0,
+       0.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     },
+     {
+      "region": "toggles",
+      "centre": [
+       0.175,
+       -0.303,
+       0.56
+      ],
+      "up_px": [
+       1.0,
+       0.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     },
+     {
+      "region": "gear",
+      "centre": [
+       -0.215,
+       -0.303,
+       0.276
+      ],
+      "up_px": [
+       -1.0,
+       0.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     },
+     {
+      "region": "placard",
+      "centre": [
+       0.215,
+       -0.303,
+       0.276
+      ],
+      "up_px": [
+       1.0,
+       0.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     },
+     {
+      "region": "master",
+      "centre": [
+       -0.086,
+       -0.303,
+       0.556
+      ],
+      "up_px": [
+       0.0,
+       -1.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     },
+     {
+      "region": "fuel",
+      "centre": [
+       0.086,
+       -0.303,
+       0.556
+      ],
+      "up_px": [
+       0.0,
+       -1.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     },
+     {
+      "region": "master",
+      "centre": [
+       -0.4,
+       -0.368,
+       0.197
+      ],
+      "up_px": [
+       0.0,
+       -1.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     },
+     {
+      "region": "fuel",
+      "centre": [
+       -0.362,
+       -0.582,
+       0.197
+      ],
+      "up_px": [
+       0.0,
+       -1.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     },
+     {
+      "region": "placard",
+      "centre": [
+       0.335,
+       -0.337,
+       0.168
+      ],
+      "up_px": [
+       1.0,
+       0.0
+      ],
+      "dot": 1.0,
+      "right_dot": 1.0
+     }
+    ]
+   },
+   "foot_exposure": {
+    "vertices": 4584,
+    "exposed": 0,
+    "at": []
+   },
+   "figure": {
+    "vertices": 3814,
+    "inside_cockpit_solids": 7,
+    "visible_clipping": 0,
+    "visible_samples": [],
+    "below_floor_plate": 570,
+    "outside_airframe_sampled": 0,
+    "note": "the figure is hidden in the cockpit view (Pilot.TogglePilotVisibility(false), CameraCockpitState.cs:66); legs below the floor are under the opaque floor plate from outside"
+   }
+  }
+ },
+ "r5": {
+  "internals": {
+   "fus_engine": {
+    "mat": "engine",
+    "mat_faces": 1338,
+    "obj_name": "engine_accessories",
+    "obj": true
+   },
+   "fus_center": {
+    "mat": "tank",
+    "mat_faces": 512,
+    "obj_name": "armour_seat",
+    "obj": true
+   },
+   "fus_rear": {
+    "mat": null,
+    "mat_faces": 0,
+    "obj_name": "avionics_rear",
+    "obj": true,
+    "units": 3
+   },
+   "wing_inner_L": {
+    "mat": "tank",
+    "mat_faces": 336,
+    "obj_name": "gun30_bay_L",
+    "obj": true
+   },
+   "wing_inner_R": {
+    "mat": "tank",
+    "mat_faces": 336,
+    "obj_name": "gun30_bay_R",
+    "obj": true
+   },
+   "bolts": {
+    "bolts_fus_center_fwd": 32,
+    "bolts_fus_center_aft": 32,
+    "bolts_fus_engine_aft": 23,
+    "bolts_fus_rear_fwd": 32
+   }
+  },
+  "joined": {
+   "avionics_rear": {
+    "part": "fus_rear",
+    "islands": 34,
+    "floating": [],
+    "worst_mm": 0.35,
+    "direct": 3
+   },
+   "armour_seat": {
+    "part": "fus_center",
+    "islands": 22,
+    "floating": [],
+    "worst_mm": 0.4,
+    "direct": 13
+   },
+   "engine_accessories": {
+    "part": "fus_engine",
+    "islands": 7,
+    "floating": [],
+    "worst_mm": 0.4,
+    "direct": 2
+   },
+   "bolts_fus_center_fwd": {
+    "part": "fus_center",
+    "islands": 32,
+    "floating": [],
+    "worst_mm": 0.02,
+    "direct": 32
+   },
+   "bolts_fus_center_aft": {
+    "part": "fus_center",
+    "islands": 32,
+    "floating": [],
+    "worst_mm": 0.4,
+    "direct": 32
+   },
+   "bolts_fus_engine_aft": {
+    "part": "fus_engine",
+    "islands": 23,
+    "floating": [],
+    "worst_mm": 0.4,
+    "direct": 23
+   },
+   "bolts_fus_rear_fwd": {
+    "part": "fus_rear",
+    "islands": 32,
+    "floating": [],
+    "worst_mm": 0.4,
+    "direct": 32
+   },
+   "fairing_back_L": {
+    "part": "fus_engine",
+    "islands": 33,
+    "floating": [],
+    "worst_mm": 0.0,
+    "direct": 33
+   },
+   "fairing_back_R": {
+    "part": "fus_engine",
+    "islands": 23,
+    "floating": [],
+    "worst_mm": 0.04,
+    "direct": 23
+   }
+  },
+  "overlap": {
+   "avionics_rear": 0,
+   "armour_seat": 0,
+   "engine_accessories": 0,
+   "bolts_fus_center_fwd": 0,
+   "bolts_fus_center_aft": 0,
+   "bolts_fus_engine_aft": 0,
+   "bolts_fus_rear_fwd": 0
+  },
+  "layers": {
+   "fairing_back_L": {
+    "vertices": 189,
+    "outside": 0,
+    "faces": 121,
+    "worst_mm": 0.6
+   },
+   "fairing_back_R": {
+    "vertices": 155,
+    "outside": 0,
+    "faces": 106,
+    "worst_mm": 0.6
+   }
+  },
+  "inside": {
+   "avionics_rear": {
+    "part": "fus_rear",
+    "outside": 0,
+    "plane_min_m": 0.4804
+   },
+   "armour_seat": {
+    "part": "fus_center",
+    "outside": 0,
+    "plane_min_m": 0.5918
+   },
+   "engine_accessories": {
+    "part": "fus_engine",
+    "outside": 0,
+    "plane_min_m": 0.3761
+   },
+   "bolts_fus_center_fwd": {
+    "part": "fus_center",
+    "outside": 0,
+    "plane_min_m": 0.0956
+   },
+   "bolts_fus_center_aft": {
+    "part": "fus_center",
+    "outside": 0,
+    "plane_min_m": 0.0956
+   },
+   "bolts_fus_engine_aft": {
+    "part": "fus_engine",
+    "outside": 0,
+    "plane_min_m": 0.0956
+   },
+   "bolts_fus_rear_fwd": {
+    "part": "fus_rear",
+    "outside": 0,
+    "plane_min_m": 0.0956
+   }
+  },
+  "avionics": {
+   "units": 3,
+   "seated": {
+    "unit_0_x-0.195": {
+     "points": 81,
+     "within_mm": 81,
+     "share": 1.0,
+     "median_gap_mm": 0.4,
+     "max_gap_mm": 0.4
+    },
+    "unit_1_x-0.010": {
+     "points": 81,
+     "within_mm": 81,
+     "share": 1.0,
+     "median_gap_mm": 0.4,
+     "max_gap_mm": 0.4
+    },
+    "unit_2_x+0.185": {
+     "points": 81,
+     "within_mm": 81,
+     "share": 1.0,
+     "median_gap_mm": 0.4,
+     "max_gap_mm": 0.4
+    }
+   },
+   "shape": {
+    "unit_0_x-0.195": {
+     "volume_m3": 0.001501,
+     "bbox_m3": 0.001512,
+     "fill": 0.993
+    },
+    "unit_1_x-0.010": {
+     "volume_m3": 0.004065,
+     "bbox_m3": 0.00408,
+     "fill": 0.996
+    },
+    "unit_2_x+0.185": {
+     "volume_m3": 0.002317,
+     "bbox_m3": 0.00233,
+     "fill": 0.995
+    }
+   },
+   "visible": {
+    "unit_0_x-0.195": {
+     "fwd": 0.551,
+     "aft": 1.0
+    },
+    "unit_1_x-0.010": {
+     "fwd": 0.673,
+     "aft": 0.592
+    },
+    "unit_2_x+0.185": {
+     "fwd": 0.653,
+     "aft": 1.0
+    }
+   },
+   "breaks_y": [
+    -2.715,
+    -4.143
+   ]
+  },
+  "gen_mirror": {
+   "dx_min": 0.05,
+   "dx_max": 0.049,
+   "dy_aft": 0.025,
+   "dz": 0.0392
+  },
+  "seat": {
+   "seat_mm": 32.1,
+   "figure_mm": 309.7,
+   "head_top_z": 0.9,
+   "seat_top_z": 1.0091
+  },
+  "cover": {
+   "shoulders": {
+    "points": 261,
+    "covered": 261,
+    "share": 1.0
+   },
+   "head": {
+    "points": 155,
+    "covered": 155,
+    "share": 1.0
+   },
+   "neck": {
+    "points": 195,
+    "covered": 121,
+    "share": 0.621
+   }
+  },
+  "glass": {
+   "fixed_mm": 22.0,
+   "hood_mm": 39.6,
+   "hood_steps_mm": [
+    39.6,
+    39.7,
+    39.8,
+    39.9,
+    40.4,
+    42.7,
+    44.4,
+    44.8,
+    45.2,
+    45.6,
+    45.9,
+    46.3,
+    46.6,
+    47.0,
+    47.2,
+    47.5,
+    47.8,
+    47.9,
+    48.1,
+    48.3,
+    48.4,
+    48.6,
+    48.6,
+    48.7
+   ]
+  },
+  "pov": {
+   "left_shoulder": {
+    "points": 255,
+    "visible": 48,
+    "share": 0.188
+   },
+   "right_shoulder": {
+    "points": 255,
+    "visible": 48,
+    "share": 0.188
+   },
+   "outside_left": {
+    "points": 255,
+    "visible": 127,
+    "share": 0.498
+   },
+   "outside_right": {
+    "points": 255,
+    "visible": 127,
+    "share": 0.498
+   }
+  },
+  "gear": {
+   "wing_inner_L": {
+    "children": [
+     "gear_main_L_strut",
+     "gear_main_L_wheel",
+     "gun30_L",
+     "gun30_bay_L",
+     "pylon_inner_L",
+     "slimelight_door_L",
+     "slimelight_leg_L",
+     "slimelight_root_L",
+     "wing_inner_L"
+    ]
+   },
+   "wing_inner_R": {
+    "children": [
+     "gear_main_R_strut",
+     "gear_main_R_wheel",
+     "gun30_R",
+     "gun30_bay_R",
+     "pylon_inner_R",
+     "slimelight_door_R",
+     "slimelight_leg_R",
+     "slimelight_root_R",
+     "store_no6_bomb",
+     "store_no6_rack",
+     "wing_inner_R"
+    ]
+   },
+   "doors": {
+    "L": {
+     "parent": "fus_center",
+     "to_root_mm": 0.27
+    },
+    "R": {
+     "parent": "fus_center",
+     "to_root_mm": 0.27
+    }
+   },
+   "doors_on_root": true
+  },
+  "holes": {
+   "prop_aft (detached row)": {
+    "rays_hit": 2466,
+    "back_first": 0,
+    "share_pct": 0.0,
+    "at": []
+   },
+   "prop_fwd (detached row)": {
+    "rays_hit": 2334,
+    "back_first": 0,
+    "share_pct": 0.0,
+    "at": []
+   },
+   "fus_engine without both rows": {
+    "rays_hit": 14912,
+    "back_first": 2,
+    "share_pct": 0.0134,
+    "at": [
+     [
+      0.207,
+      1.262,
+      0.546
+     ],
+     [
+      0.461,
+      0.973,
+      0.31
+     ]
+    ]
+   },
+   "avionics_rear alone": {
+    "rays_hit": 10538,
+    "back_first": 0,
+    "share_pct": 0.0,
+    "at": []
+   },
+   "armour_seat alone": {
+    "rays_hit": 10808,
+    "back_first": 0,
+    "share_pct": 0.0,
+    "at": []
+   },
+   "engine_accessories alone": {
+    "rays_hit": 7504,
+    "back_first": 0,
+    "share_pct": 0.0,
+    "at": []
+   }
+  },
+  "struct": {
+   "avionics_rear": [
+    [
+     0.02,
+     0.025,
+     0.725
+    ],
+    [
+     0.02,
+     0.025,
+     0.677
+    ],
+    [
+     0.004,
+     0.319,
+     0.647
+    ],
+    [
+     0.002,
+     0.02,
+     0.04
+    ],
+    [
+     0.002,
+     0.02,
+     0.04
+    ],
+    [
+     0.002,
+     0.02,
+     0.04
+    ]
+   ],
+   "armour_seat": [],
+   "engine_accessories": [],
+   "bolts_fus_center_fwd": [],
+   "bolts_fus_center_aft": [],
+   "bolts_fus_engine_aft": [],
+   "bolts_fus_rear_fwd": []
+  }
+ },
+ "r8": {
+  "canopy_hood": {
+   "cords": 3,
+   "ends": [
+    [
+     "bow_hood_front",
+     4.95
+    ],
+    [
+     "bow_hood_aft",
+     5.04
+    ],
+    [
+     "bow_hood_front",
+     5.29
+    ],
+    [
+     "bow_hood_aft",
+     5.43
+    ],
+    [
+     "bow_hood_front",
+     5.29
+    ],
+    [
+     "bow_hood_aft",
+     5.4
+    ]
+   ]
+  },
+  "ckcanopy_hood": {
+   "cords": 3,
+   "ends": [
+    [
+     "bow_hood_front",
+     4.15
+    ],
+    [
+     "bow_hood_aft",
+     4.15
+    ],
+    [
+     "bow_hood_front",
+     4.34
+    ],
+    [
+     "bow_hood_aft",
+     4.43
+    ],
+    [
+     "bow_hood_front",
+     4.34
+    ],
+    [
+     "bow_hood_aft",
+     4.4
+    ]
+   ]
+  }
+ }
+}

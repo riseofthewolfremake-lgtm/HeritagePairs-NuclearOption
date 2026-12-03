@@ -1,8 +1,7 @@
 # Heritage Pairs
 
-Seven new flyable aircraft for [Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/): three pairs of a
-historical aircraft and its rebuild with the game's 2080s technology, and the first aircraft of a fourth pair, the A6M2 Zero
-(its rebuilt twin is not made yet).
+Eight new flyable aircraft for [Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/): four pairs of a
+historical aircraft and its rebuild with the game's 2080s technology.
 
 > This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Original Nuclear Option assets, vehicle designs, audio, and code are Copyright (c) 2026 Shockfront Studios Pty Ltd. All rights reserved. Nuclear Option and Shockfront Studios are trademarks or registered trademarks of Shockfront Studios Pty Ltd. Original mod content and all other trademarks belong to their respective owners.
 
@@ -17,12 +16,13 @@ agent), directed and tested by a human. Part of the art was generated with AI im
 | **B-25H Mitchell** (1944): twin-engine gunship with a 75 mm nose cannon, eight forward .50 guns, bombs and rockets | **GA-25X**: heavy gunship with a guided 76 mm nose gun, a belly laser turret against missiles, tail hook |
 | **Hawker Nimrod Mk I** (1932): carrier biplane fighter with two Vickers guns, four 20 lb bombs, arrester hook | **FD-32 Nimrod**: fleet-defence biplane with electric drive, retracting gear, light missiles and guided bombs |
 | **B-17G Flying Fortress** (1944): four-engine heavy bomber with thirteen .50 guns in turrets and flexible mounts | **MSB-17**: four-turboshaft heavy strike aircraft with a weapons bay, wing pylons, two 20 mm turrets, two lasers |
-| **Mitsubishi A6M2 Zero Model 21** (1941, new in 1.9.15): carrier fighter with two 7.7 mm guns, two 20 mm cannons, two 60 kg bombs and an Event-Content special-attack charge, arrester hook, folding wing tips | (not made yet) |
+| **Mitsubishi A6M2 Zero Model 21** (1941, new in 1.9.15): carrier fighter with two 7.7 mm guns, two 20 mm cannons, two 60 kg bombs and an Event-Content special-attack charge, arrester hook, folding wing tips | **LF-40 Zero** (new in 1.9.16): BDF light fighter on the Zero's lines with two turboshafts and contra-rotating propellers, two 30 mm cannons, four pylons and a centreline station, glass cockpit, ejection seat, arrester hook, folding wing tips |
 
 Every aircraft is a new unit added beside the stock aircraft; nothing in the game is replaced. Each has its own model, cockpit with
-working instruments or screens, damage model, flight model and liveries for both factions; the carrier aircraft (Nimrod Mk I, FD-32 and
-A6M2 Zero) also have a naval livery for each faction. Weapons are the game's own, except the 75 mm cannon, the Vickers guns, the 20 lb
-bomb, the twin 20 mm turret and the four weapons of the Zero, which are defined by this mod from stock parts.
+working instruments or screens, damage model, flight model and liveries for both factions; the carrier aircraft (Nimrod Mk I, FD-32,
+A6M2 Zero and LF-40 Zero) also have a naval livery for each faction. Weapons are the game's own, except the 75 mm cannon, the Vickers
+guns, the 20 lb bomb, the twin 20 mm turret, the four weapons of the Zero and the 30 mm cannons of the LF-40, which are defined by this
+mod from stock parts.
 
 ### A6M2 Zero (1.9.15)
 
@@ -38,16 +38,29 @@ bomb, the twin 20 mm turret and the four weapons of the Zero, which are defined 
   break ends and internals when it is shot apart. Settings for its plugin pieces are in the `[A6M2]` section of the settings file
   (`Auto` = on).
 
+### LF-40 Zero (1.9.16)
+
+- **Weapons:** two 30 mm cannons in the wing gun bays (120 rounds each, with the game's 27 mm gun sounds); a centreline station
+  (GPO-N, GPO-500, PAB-250LR), two inner pylons (MMR-S3, IRM-S2 x2, AGM-48 x3, AGR-24 x4, PAB-80LR x2) and two outer pylons
+  (IRM-S2), all stores the game's own. Standard loadouts: Escort, Helo hunter, Strike.
+- **Systems:** no radar; an infrared sensor (10 km, x2) in the cowl gun troughs, 60 IR flares, a built-in radar jammer (the same kind
+  as the GA-25X and MSB-17), armour and self-sealing tanks.
+- **Liveries (eight):** BDF Gray Camo, BDF Matte Gray, BDF Temperate Camo, BDF Navy Hex; PALA Desert Splinter, PALA Desert Digital
+  Camo, PALA Matte Black, PALA Navy Splinter.
+- Glass cockpit made from the game's own FS-12 stick, throttle and screens, the game's ejection seat (the canopy has detonating
+  cords), retracting main gear and tail wheel, a working arrester hook, wing tips that fold like the Zero's, open break ends and
+  internals when it is shot apart. It uses the Zero's plugin pieces (air brake, wing fold, taxi speed cap, runway line-up).
+
 ## Requirements
 
 - Nuclear Option 0.34.6. This release was built against game 0.34.6, and its test builds were tried in the game on 0.34.6. The manifest inside the pack, which the
   Blueprinter editor project writes, says 0.34.3 (the game version that project was set up with); Blueprinter compares only the
   first two numbers, so it raises no warning on 0.34.6.
 - [BepInEx 5](https://github.com/BepInEx/BepInEx) (5.4.x, Windows x64; tested with 5.4.23.5)
-- [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) 2.1.1 by nikkorap (`com.nikkorap.blueprinter`); 1.9.15 was
-  tested in the game with Blueprinter 2.1.2.
+- [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) 2.1.1 by nikkorap (`com.nikkorap.blueprinter`); 1.9.15 and the
+  1.9.16 test builds were tried in the game with Blueprinter 2.1.2.
 
-The download is about 264 MB.
+The download is about 284 MB.
 
 ## Install
 
@@ -90,7 +103,13 @@ same lobby: the aircraft and weapons exist for everyone who has the mod.
 ## Known issues
 
 - **Not tested:** multiplayer; placing these aircraft in the mission editor; NOMM's own install of the zip.
-- 1.9.15 A6M2 Zero: tried in the game on test builds with the same plugin code and aircraft as this release (the version number is the
+- 1.9.16 LF-40 Zero: the final download was installed from the release zip and checked in the game (all eight aircraft load with
+  no errors; an LF-40 and an A6M2 flew off the runway). **Computer-flown LF-40s often fail carrier landings on the Hyperion** (2 of 2
+  crashed on the approach in the last test): the game's AI has trouble landing modded aircraft on carriers, and in some cases stock
+  aircraft too. Player landings with the hook work (7 of 7 wires caught in the last test). **A computer-flown LF-40 spawned in the
+  Hyperion's hangar R3 can roll off the deck.** A faint second copy of the seat's side plates can show behind the seat in the
+  cockpit view.
+- 1.9.15 A6M2 Zero: tried in the game on test builds with the same plugin code and aircraft as release 1.9.15 (the version number is the
   only difference); the final download itself was not flown. Not tested: a carrier landing of the Zero by a computer pilot, a mission
   saved with the special-attack charge and then loaded with Event Content off.
 - 1.9.15 ground fixes, from the test builds: no B-17G lost its tail while taxiing; no aircraft circled without being caught in the last
@@ -177,7 +196,7 @@ You need your own copy of the game; no game file is in this repository.
    the supported build. The `B25H.Instruments.csproj` beside the source is a convenience for IDEs; it has not been built with
    a .NET SDK and is not expected to give the same bytes.
    The build is deterministic: the same source, compiler and reference DLLs give the same DLL bytes. The released
-   `B25H.Instruments.dll` 1.9.15 has sha256 `eea726f82bc8f068f7d0b6358288fcb2410ef6f8ef6d104897a69cb8e9afc497` and was built with:
+   `B25H.Instruments.dll` 1.9.16 has sha256 `f1959f5140288c1a7eb0ae767f995044b5424e70a4bfe5a55b7e309c0ce1bac1` and was built with:
    - Nuclear Option 0.34.6, Steam build id 26327221 (`Assembly-CSharp.dll` sha256 `babdd626bbab...813c2bce`);
    - BepInEx 5.4.23.5 (`BepInEx.dll` sha256 `8255b2890288...ef14ce70`, `0Harmony.dll` sha256 `1a21cc03424f...285c1031`);
    - Unity 2022.3.62f2: its Roslyn `csc.dll` 4.3.1-3.22526.13 (41a5af9d), run by its bundled .NET runtime 6.0.21.
@@ -187,7 +206,7 @@ You need your own copy of the game; no game file is in this repository.
    `export_*.py`, `check_*_model.py`). The built models and textures are in `assets/`.
 3. **Pack:** set up the Blueprinter editor project (Unity 2022.3.62f2, Blueprinter editor package, your game's assemblies
    imported by Blueprinter's setup window), copy `unity/Editor/*.cs` into its `Assets/Editor`, and run
-   `Unity -batchmode -executeMethod B25HTools.FamilyBuild.BuildAll`. It builds the seven aircraft, runs their checks and writes the
+   `Unity -batchmode -executeMethod B25HTools.FamilyBuild.BuildAll`. It builds the eight aircraft, runs their checks and writes the
    `.nobp`.
 4. **Tests:** the plugin's offline tests are `src/B25H.Instruments/stub_test.py`, `nimrod_stub_test.py`, `fd32_stub_test.py`,
    `fd32tac_stub_test.py` and `b17g_stub_test.py` (run each with `python`). Rows that compare against earlier private builds

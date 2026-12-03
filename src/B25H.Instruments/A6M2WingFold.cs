@@ -21,6 +21,7 @@ namespace B25H.Instruments
     public static class A6M2WingFoldMath
     {
         public const float FoldDeg = 90f;          // A6M2Build.WingFoldDeg
+        public static bool IsKey(string k) => k == KamikazeFuzeMath.Key || k == "LF40";   // LF-40 (released 1.9.16)
         // r8c (game r8b: an AI on the carrier lift taxied off 0.5 s after spawn with the tips folded; the unfold came ~13 s later because the
         // stock-law wait polled in 1 s steps while the lift rose): unfold as soon as the aircraft has SETTLED - |vertical speed| under SettleVy
         // for SettleTime - after a short FirstDelay, or at MaxWait whatever the lift does; an AI A6M2 is held at idle + brakes until the
@@ -156,7 +157,7 @@ namespace B25H.Instruments
             try
             {
                 var a = pilot.aircraft;
-                if (a == null || a.definition == null || a.definition.jsonKey != KamikazeFuzeMath.Key || !a.IsServer) return;
+                if (a == null || a.definition == null || !A6M2WingFoldMath.IsKey(a.definition.jsonKey) || !a.IsServer) return;   // LF-40 (released 1.9.16)
                 var d = a.GetComponent<A6M2WingFoldDriver>();
                 if (d == null || !A6M2WingFoldMath.HoldAi(d.amount)) return;
                 var ci = a.GetInputs();
@@ -173,7 +174,7 @@ namespace B25H.Instruments
             try
             {
                 var a = __instance as Aircraft;
-                if (a == null || a.definition == null || a.definition.jsonKey != KamikazeFuzeMath.Key) return;
+                if (a == null || a.definition == null || !A6M2WingFoldMath.IsKey(a.definition.jsonKey)) return;   // LF-40 (released 1.9.16)
                 if (a.GetComponent<A6M2WingFoldDriver>() != null) return;
                 var hl = FindFoldHinges(a);
                 if (hl.Count != 2) { Log.LogWarning($"A6M2 wing fold: {hl.Count} hinges found on {a.name} (want 2), skipped"); return; }

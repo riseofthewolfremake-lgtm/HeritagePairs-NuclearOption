@@ -33,12 +33,14 @@ namespace B25H.Instruments
     public static class GroundGripMath
     {
         public const float GripMu = 0.6f, GripResp = 1.0f, YawDamp = 6.0f;
-        public static float IzzFor(string key) => key == "B17G" ? 800000f : key == "NIMROD1" ? 4962f * 1714f / 1567f : key == "FD32" ? 6060f * 1830f / 1486f : key == MsbKey ? MsbIzz : key == A6M2Key ? A6M2Izz : 0f;
-        public static bool IsGripKey(string key) => key == "B17G" || key == "NIMROD1" || key == "FD32" || key == A6M2Key;
+        public static float IzzFor(string key) => key == "B17G" ? 800000f : key == "NIMROD1" ? 4962f * 1714f / 1567f : key == "FD32" ? 6060f * 1830f / 1486f : key == MsbKey ? MsbIzz : key == A6M2Key ? A6M2Izz : key == LF40Key ? LF40Izz : 0f;   // LF-40 (released 1.9.16)
+        public static bool IsGripKey(string key) => key == "B17G" || key == "NIMROD1" || key == "FD32" || key == A6M2Key || key == LF40Key;   // LF-40 (released 1.9.16)
         // 2026-11-18 A6M2 Zero (design 6: the accepted Mk I / FD-32 taildragger stack from day one; DeckRelative197, TaxiTurn1811 and DeckHold198
         // ride on IsGripKey). Izz = the root rigidbody's yaw inertia of the BUILT prefab (A6M2Build log 'Izz', the Nimrod method), see A6M2Izz.
         public const string A6M2Key = "A6M2";
         public const float A6M2Izz = 9227f * 1948f / 1641f;   // A6M2Build log 2026-11-18: root rigidbody inertiaTensor.y 9,227 kg m^2 at the 1,641 kg parts mass, scaled to 1,948 kg (80 % fuel), as the Mk I entry
+        public const string LF40Key = "LF40";   // LF-40 (released 1.9.16)
+        public const float LF40Izz = 11533f * 2524f / 2076f;   // LF40Build log 2026-11-28 (R3 attempt 2: 11,533, the RWR windows in the fold collider mesh; R3: pylons / guns / strips are render-only, 11,534; R2b 11,533; R2 11,528; R1 11,429): inertiaTensor.y 11,533 kg m^2 at the 2,076 kg parts mass, scaled to 2,524 kg (80 % fuel), the A6M2 rule   // LF-40 (released 1.9.16)
         // 1.9.0: the MSB-17/80 (the upgraded B-17G, same gear on the B-17G stations, 34-43 t): Izz = the B-17G's x mass ratio (34 / 28.47) x 1.10
         // (tools/flightmodel/msb1780_ground.py); registered only with [Ground] MsbGround190 on (Plugin.MsbGroundOn)
         public const string MsbKey = "MSB17";   // 1.9.9: was "MSB1780"

@@ -30,11 +30,12 @@ INCLUDE = ['README.md', 'LICENSE', 'LICENSE-ASSETS', 'CREDITS.md', 'CHANGELOG.md
            'assets/*',
            'tools/build_instruments.sh', 'tools/make_release_zip.py', 'tools/pack_asset_report.py', 'tools/pack_strings199.py', 'tools/atlas_pack_check1816.py',
            'tools/nomnom_schema_check.py', 'tools/make_public_tree.py', 'tools/paint_out_marks1910.py', 'tools/pack_texture_diff1910.py',
-           'docs/publishing/HeritagePairs.json', 'docs/publishing/pack_asset_report_1.9.15.txt',      # the current release's report only
+           'docs/publishing/HeritagePairs.json', 'docs/publishing/pack_asset_report_1.9.16.txt',      # the current release's report only
            'docs/publishing/RELEASE_NOTES_*.md', 'docs/publishing/HOW_TO_RELEASE.md']
 EXCLUDE = ['*/__pycache__/*', '*.pyc', '*.blend1',
-           # ship gate: an aircraft the user has not released yet is listed here by path pattern (none since 1.9.15: the A6M2 Zero was
-           # excluded from 2026-11-18 until its release in 1.9.15, and from then on goes out like the other aircraft)
+           # ship gate: an aircraft the user has not released yet is listed here by path pattern, one line per pattern group, each line
+           # ending in the gate mark (GATE_MARK); those lines are dropped from the public copy of this file. History: the A6M2 Zero
+           # was excluded from 2026-11-18 until its release in 1.9.15, its modernised twin from 2026-11-28 until its release in 1.9.16.
 
            'blender/*/study/*',                      # study scripts that read the user's game export
            'assets/*/renders/*', 'assets/*/previews/*', 'assets/*/drafts/*',      # review renders and drafts: not needed to rebuild
@@ -49,6 +50,20 @@ EXCLUDE = ['*/__pycache__/*', '*.pyc', '*.blend1',
            'assets/textures_v2/fal_raw_cockpit_b25h/v3/panel_v3b_7322_2.png', 'assets/textures_ga25x/fal_raw_cockpit/v034/quadrant_gate_2.png',   # six unused panel alternates
            'assets/model_b17g/src/fal/remesh/ck_yoke_remesh*']               # first-round yoke model, replaced by ck_yoke2 (its hub carries an insignia-like badge)
 EXTRA = []      # untracked files to take as well (none)
+GATE_MARK = '# @' + 'gate'      # a source line of this file ending in this mark is a ship-gate line: not copied into the public tree
+
+
+def public_copy_text(rel, text):
+    """the text a tracked file gets in the public tree: as it is, except this file, whose ship-gate lines are dropped (an unreleased
+    aircraft's name must not appear in the public tree, not even in the exclusion list)."""
+    if rel != 'tools/make_public_tree.py':
+        return text
+    return ''.join(l for l in text.splitlines(True) if not l.rstrip().endswith(GATE_MARK))
+
+
+def select(tracked):
+    """the repository paths that go into the public tree (INCLUDE minus EXCLUDE)."""
+    return [f for f in tracked if match(f, INCLUDE) and not match(f, EXCLUDE)]
 GITIGNORE = '''# Python, Blender, .NET
 __pycache__/
 *.pyc
@@ -132,13 +147,16 @@ def main():
     if os.path.exists(out) and [x for x in os.listdir(out) if x != '.git']:
         print('out dir is not empty:', out); sys.exit(2)
     tracked = [f for f in subprocess.run(['git', '-C', REPO, 'ls-files'], capture_output=True, text=True).stdout.split('\n') if f]
-    take = [f for f in tracked + EXTRA if match(f, INCLUDE) and not match(f, EXCLUDE) and os.path.exists(os.path.join(REPO, f))]
-    # 1.9.15: every file goes out as it is in the repository (the A6M2 dev strip of 1.9.14-1.9.15 development is no longer applied: the released
+    take = [f for f in select(tracked + EXTRA) if os.path.exists(os.path.join(REPO, f))]
+    # 1.9.15 / 1.9.16: every file goes out as it is in the repository (the dev strips of the two Zeros are no longer applied: the released
     # DLL is built from exactly this source)
     for f in take:
         dst = os.path.join(out, f)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copyfile(os.path.join(REPO, f), dst)
+        if f == 'tools/make_public_tree.py':
+            open(dst, 'w', encoding='utf-8', newline='').write(public_copy_text(f, open(os.path.join(REPO, f), encoding='utf-8', newline='').read()))
+        else:
+            shutil.copyfile(os.path.join(REPO, f), dst)
     open(os.path.join(out, '.gitignore'), 'w', newline='\n').write(GITIGNORE)
     open(os.path.join(out, '.gitattributes'), 'w', newline='\n').write(GITATTRIBUTES)
     # ---------------- scan the copy

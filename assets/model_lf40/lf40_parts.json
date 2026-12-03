@@ -1,0 +1,4071 @@
+[
+ {
+  "name": "LF40_root",
+  "parent": null,
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "CoM (fuel 70%), 2468 kg"
+  }
+ },
+ {
+  "name": "aileron_L",
+  "parent": "wing_mid_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2152,
+   -0.1865,
+   -1.0846
+  ],
+  "tris": 1092,
+  "local_axes_unity": {
+   "x": [
+    0.9857,
+    -0.1032,
+    -0.1329
+   ],
+   "y": [
+    0.1022,
+    0.9947,
+    -0.0138
+   ],
+   "z": [
+    0.1336,
+    -0.0,
+    0.991
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.9857451915740967,
+    -0.132912740111351,
+    -0.10315313190221786
+   ],
+   "hinge_axis_unity": [
+    0.9857,
+    -0.1032,
+    -0.1329
+   ]
+  }
+ },
+ {
+  "name": "aileron_R",
+  "parent": "wing_mid_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2152,
+   -0.1865,
+   -1.0846
+  ],
+  "tris": 1092,
+  "local_axes_unity": {
+   "x": [
+    0.9857,
+    0.1032,
+    0.1329
+   ],
+   "y": [
+    -0.1022,
+    0.9947,
+    -0.0138
+   ],
+   "z": [
+    -0.1336,
+    -0.0,
+    0.991
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.9857451915740967,
+    0.132912740111351,
+    0.10315313190221786
+   ],
+   "hinge_axis_unity": [
+    0.9857,
+    0.1032,
+    0.1329
+   ]
+  }
+ },
+ {
+  "name": "armour_seat",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.4056,
+   -1.4531
+  ],
+  "tris": 4584,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 back + head armour plates behind the seat"
+  }
+ },
+ {
+  "name": "avionics_rear",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   -0.1123,
+   -3.4088
+  ],
+  "tris": 2216,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 avionics bay (flight computer, jammer, datalink)"
+  }
+ },
+ {
+  "name": "bolts_fus_center_aft",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.2655,
+   -2.6688
+  ],
+  "tris": 768,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 bolted end-frame flange"
+  }
+ },
+ {
+  "name": "bolts_fus_center_fwd",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.2629,
+   0.8019
+  ],
+  "tris": 768,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 bolted end-frame flange"
+  }
+ },
+ {
+  "name": "bolts_fus_engine_aft",
+  "parent": "fus_engine",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.2783,
+   1.0019
+  ],
+  "tris": 552,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 bolted end-frame flange"
+  }
+ },
+ {
+  "name": "bolts_fus_rear_fwd",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.2648,
+   -2.8688
+  ],
+  "tris": 768,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 bolted end-frame flange"
+  }
+ },
+ {
+  "name": "cannon_body_L",
+  "parent": "wing_inner_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -1.8052,
+   -0.2039,
+   -0.0585
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gun_hp"
+  }
+ },
+ {
+  "name": "cannon_body_R",
+  "parent": "wing_inner_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   1.8052,
+   -0.2039,
+   -0.0585
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gun_hp"
+  }
+ },
+ {
+  "name": "canopy_hood",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.9377,
+   -0.8618
+  ],
+  "tris": 49028,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "canopy",
+   "slide_m": 0.225
+  }
+ },
+ {
+  "name": "canopy_rear",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.9377,
+   -1.7732
+  ],
+  "tris": 25248,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "glass"
+  }
+ },
+ {
+  "name": "canopy_windscreen",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.9377,
+   -0.2051
+  ],
+  "tris": 4996,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "glass"
+  }
+ },
+ {
+  "name": "ckcanopy_fixed",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.9377,
+   -1.4107
+  ],
+  "tris": 31212,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "ck_canopy",
+   "layer": "cockpit only"
+  }
+ },
+ {
+  "name": "ckcanopy_hood",
+  "parent": "canopy_hood",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.9377,
+   -0.9402
+  ],
+  "tris": 49460,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "ck_canopy",
+   "layer": "cockpit only, slides with the hood"
+  }
+ },
+ {
+  "name": "cockpit_bezel",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.5177,
+   -0.3535
+  ],
+  "tris": 256,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "cockpit_coaming",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.7377,
+   -0.3535
+  ],
+  "tris": 2108,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "cockpit_combiner",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.7377,
+   -0.3535
+  ],
+  "tris": 12,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "cockpit_combiner_glass",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.7977,
+   -0.3535
+  ],
+  "tris": 2,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit_glass"
+  }
+ },
+ {
+  "name": "cockpit_consoles",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.1877,
+   -0.6035
+  ],
+  "tris": 264,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "cockpit_details",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.2877,
+   -0.6035
+  ],
+  "tris": 748,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "note": "bezel buttons + console switch panels"
+  }
+ },
+ {
+  "name": "cockpit_eye",
+  "parent": "fus_center",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.0,
+   0.8277,
+   -0.9035
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "eye"
+  }
+ },
+ {
+  "name": "cockpit_floor",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   -0.9035
+  ],
+  "tris": 12,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "cockpit_panel",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.5177,
+   -0.3535
+  ],
+  "tris": 564,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "cockpit_screen_c",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.5177,
+   -0.3505
+  ],
+  "tris": 8,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "mfd",
+   "screen": "tac (map + three stock pages)"
+  }
+ },
+ {
+  "name": "cockpit_stick",
+  "parent": "fus_center",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.335,
+   0.2527,
+   -0.5135
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit_stick",
+   "drive": "Cockpit.Joystick",
+   "stock_mesh": "fighter1_joystick",
+   "range": 9
+  }
+ },
+ {
+  "name": "cockpit_throttle",
+  "parent": "fus_center",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.31,
+   -0.6988,
+   -0.5035
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit_throttle",
+   "drive": "Cockpit.Throttle",
+   "stock_mesh": "fighter1_throttle",
+   "rotation": true,
+   "range": 6.5
+  }
+ },
+ {
+  "name": "cockpit_throttle_arm",
+  "parent": "cockpit_throttle",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.342,
+   0.3012,
+   -0.577
+  ],
+  "tris": 12,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "note": "turns with the stock throttle grip"
+  }
+ },
+ {
+  "name": "cockpit_tub",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.2877,
+   -0.9035
+  ],
+  "tris": 4872,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "elevator_L",
+  "parent": "stab_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.3419,
+   0.2637,
+   -5.3131
+  ],
+  "tris": 330,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "hinge_axis_unity": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "name": "elevator_R",
+  "parent": "stab_R",
+  "type": "MESH",
+  "pivot_unity": [
+   0.3419,
+   0.2637,
+   -5.3131
+  ],
+  "tris": 330,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "hinge_axis_unity": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "name": "engine_L",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.2414,
+   0.0877,
+   1.2539
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "empty",
+   "note": "turbine core L (TurbineEngine)"
+  }
+ },
+ {
+  "name": "engine_R",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.2414,
+   0.0877,
+   1.2539
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "empty",
+   "note": "turbine core R (TurbineEngine)"
+  }
+ },
+ {
+  "name": "engine_accessories",
+  "parent": "fus_engine",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   -0.1823,
+   1.3829
+  ],
+  "tris": 792,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 two starter-generators"
+  }
+ },
+ {
+  "name": "exhaust_point",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.2916,
+   -0.5056,
+   1.0145
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "ir_source"
+  }
+ },
+ {
+  "name": "exhaust_point_L",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.2684,
+   -0.4238,
+   1.0718
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "empty",
+   "note": "IR source engine L"
+  }
+ },
+ {
+  "name": "exhaust_point_R",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.2669,
+   -0.4252,
+   1.0718
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "empty",
+   "note": "IR source engine R"
+  }
+ },
+ {
+  "name": "fairing_back_L",
+  "parent": "fus_engine",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.2085,
+   0.6365,
+   1.0894
+  ],
+  "tris": 121,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 back layer of sensor_fairing_L"
+  }
+ },
+ {
+  "name": "fairing_back_R",
+  "parent": "fus_engine",
+  "type": "MESH",
+  "pivot_unity": [
+   0.2092,
+   0.6297,
+   1.1407
+  ],
+  "tris": 106,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R5 back layer of sensor_fairing_R"
+  }
+ },
+ {
+  "name": "fin",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.8877,
+   -5.1535
+  ],
+  "tris": 2226,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "flap_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.7096,
+   -0.4264,
+   -1.274
+  ],
+  "tris": 4132,
+  "local_axes_unity": {
+   "x": [
+    0.9855,
+    -0.1086,
+    -0.1303
+   ],
+   "y": [
+    0.1076,
+    0.9941,
+    -0.0142
+   ],
+   "z": [
+    0.1311,
+    0.0,
+    0.9914
+   ]
+  },
+  "info": {
+   "kind": "flap",
+   "hinge_axis": [
+    0.9855126142501831,
+    -0.13030965626239777,
+    -0.1085558608174324
+   ],
+   "poses": {
+    "combat": 12.0,
+    "takeoff": 19.8,
+    "landing": 60.0
+   },
+   "hinge_axis_unity": [
+    0.9855,
+    -0.1086,
+    -0.1303
+   ]
+  }
+ },
+ {
+  "name": "flap_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   0.7096,
+   -0.4264,
+   -1.274
+  ],
+  "tris": 4132,
+  "local_axes_unity": {
+   "x": [
+    0.9855,
+    0.1086,
+    0.1303
+   ],
+   "y": [
+    -0.1076,
+    0.9941,
+    -0.0142
+   ],
+   "z": [
+    -0.1311,
+    0.0,
+    0.9914
+   ]
+  },
+  "info": {
+   "kind": "flap",
+   "hinge_axis": [
+    0.9855126142501831,
+    0.13030965626239777,
+    0.1085558608174324
+   ],
+   "poses": {
+    "combat": 12.0,
+    "takeoff": 19.8,
+    "landing": 60.0
+   },
+   "hinge_axis_unity": [
+    0.9855,
+    0.1086,
+    0.1303
+   ]
+  }
+ },
+ {
+  "name": "flash_cannon_L",
+  "parent": "wing_inner_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -1.9269,
+   -0.1858,
+   0.9572
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "muzzle_flash"
+  }
+ },
+ {
+  "name": "flash_cannon_R",
+  "parent": "wing_inner_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   1.9268,
+   -0.1858,
+   0.9572
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "muzzle_flash"
+  }
+ },
+ {
+  "name": "fus_center",
+  "parent": "LF40_root",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   -0.9535
+  ],
+  "tris": 59556,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "fus_engine",
+  "parent": "LF40_root",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   1.2465
+  ],
+  "tris": 23448,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "fus_rear",
+  "parent": "LF40_root",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.1377,
+   -3.4535
+  ],
+  "tris": 10340,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "fus_tail",
+  "parent": "LF40_root",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.1877,
+   -5.0535
+  ],
+  "tris": 17187,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "gear_door_L",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0945,
+   -0.5388,
+   0.3297
+  ],
+  "tris": 2428,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "gear_door",
+   "hinge_axis": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "open_deg": 85.0,
+   "hinge_axis_unity": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "open_unity": "rotate -85.0 deg (Unity AngleAxis) about (-0.0, -0.0, -1.0) (parent space) from the CLOSED pose"
+  }
+ },
+ {
+  "name": "gear_door_R",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0945,
+   -0.5388,
+   0.3297
+  ],
+  "tris": 2432,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "gear_door",
+   "hinge_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "open_deg": 85.0,
+   "hinge_axis_unity": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "open_unity": "rotate -85.0 deg (Unity AngleAxis) about (0.0, 0.0, 1.0) (parent space) from the CLOSED pose"
+  }
+ },
+ {
+  "name": "gear_main_L_strut",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.7378,
+   -0.217,
+   0.3769
+  ],
+  "tris": 7580,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_leg",
+   "retract_axis_world": [
+    -0.048462219536304474,
+    -0.9895265102386475,
+    -0.13597267866134644
+   ],
+   "retract_deg": 84.69095127050565,
+   "pivot": [
+    -1.7377822399139404,
+    0.43042290210723877,
+    -0.30471527576446533
+   ],
+   "wheel_up": [
+    -0.4143323302268982,
+    0.38315683603286743,
+    -0.43243423104286194
+   ],
+   "note": "LF-40 R3: strengthened leg ({'oleo': 1.0, 'slider': 1.17, 'fork': 1.17, 'link': 1.0}, brake line); the A6M2 cover"
+  }
+ },
+ {
+  "name": "gear_main_L_wheel",
+  "parent": "gear_main_L_strut",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.7348,
+   -1.5354,
+   0.5579
+  ],
+  "tris": 2896,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "wheel",
+   "radius": 0.3187945387945388,
+   "spin_axis_local": "+X"
+  }
+ },
+ {
+  "name": "gear_main_R_strut",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   1.7378,
+   -0.217,
+   0.3769
+  ],
+  "tris": 7584,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_leg",
+   "retract_axis_world": [
+    -0.048462219536304474,
+    0.9895265102386475,
+    0.13597267866134644
+   ],
+   "retract_deg": 84.69095127050565,
+   "pivot": [
+    1.7377822399139404,
+    0.43042290210723877,
+    -0.30471527576446533
+   ],
+   "wheel_up": [
+    0.4143323302268982,
+    0.38315683603286743,
+    -0.43243423104286194
+   ],
+   "note": "LF-40 R3: strengthened leg ({'oleo': 1.0, 'slider': 1.17, 'fork': 1.17, 'link': 1.0}, brake line); the A6M2 cover"
+  }
+ },
+ {
+  "name": "gear_main_R_wheel",
+  "parent": "gear_main_R_strut",
+  "type": "MESH",
+  "pivot_unity": [
+   1.7348,
+   -1.5354,
+   0.5579
+  ],
+  "tris": 2896,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "wheel",
+   "radius": 0.3187945387945388,
+   "spin_axis_local": "+X"
+  }
+ },
+ {
+  "name": "gear_tail_strut",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   -0.0963,
+   -5.7606
+  ],
+  "tris": 148,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_leg",
+   "note": "fixed down in round 1 (semi-retraction visual not driven)"
+  }
+ },
+ {
+  "name": "gear_tail_wheel",
+  "parent": "gear_tail_strut",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   -0.2683,
+   -6.184
+  ],
+  "tris": 1632,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "wheel",
+   "radius": 0.07894438894438893
+  }
+ },
+ {
+  "name": "gun30_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.9269,
+   -0.1858,
+   0.6072
+  ],
+  "tris": 720,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gun_barrel",
+   "note": "LF-40 R3 30 mm barrel"
+  }
+ },
+ {
+  "name": "gun30_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   1.9268,
+   -0.1858,
+   0.6072
+  ],
+  "tris": 720,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gun_barrel",
+   "note": "LF-40 R3 30 mm barrel"
+  }
+ },
+ {
+  "name": "gun30_bay_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.9269,
+   -0.1858,
+   -0.1735
+  ],
+  "tris": 1396,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R3 30 mm receiver + belt box"
+  }
+ },
+ {
+  "name": "gun30_bay_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   1.9268,
+   -0.1858,
+   -0.1735
+  ],
+  "tris": 1396,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internals",
+   "note": "LF-40 R3 30 mm receiver + belt box"
+  }
+ },
+ {
+  "name": "hp_bomb_L",
+  "parent": "wing_inner_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -2.3834,
+   -0.4061,
+   -0.1802
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint"
+  }
+ },
+ {
+  "name": "hp_bomb_R",
+  "parent": "wing_inner_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   2.3834,
+   -0.4061,
+   -0.1802
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint"
+  }
+ },
+ {
+  "name": "hp_centre",
+  "parent": "fus_center",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.0,
+   -0.6783,
+   -0.0875
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint",
+   "note": "pylon bottom face (stock mount convention)"
+  }
+ },
+ {
+  "name": "hp_inner_L",
+  "parent": "wing_inner_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -2.383,
+   -0.4073,
+   -0.0305
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint",
+   "note": "pylon bottom face (stock mount convention)"
+  }
+ },
+ {
+  "name": "hp_inner_R",
+  "parent": "wing_inner_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   2.383,
+   -0.4073,
+   -0.0305
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint",
+   "note": "pylon bottom face (stock mount convention)"
+  }
+ },
+ {
+  "name": "hp_outer_L",
+  "parent": "wing_mid_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.4,
+   -0.2693,
+   -0.2505
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint",
+   "note": "pylon bottom face (stock mount convention)"
+  }
+ },
+ {
+  "name": "hp_outer_R",
+  "parent": "wing_mid_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.4,
+   -0.2693,
+   -0.2505
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint",
+   "note": "pylon bottom face (stock mount convention)"
+  }
+ },
+ {
+  "name": "hp_special",
+  "parent": "fus_center",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.0,
+   -0.7379,
+   -0.488
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint",
+   "note": "round 3"
+  }
+ },
+ {
+  "name": "hp_tailhook",
+  "parent": "fus_rear",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.0,
+   -0.0773,
+   -3.6735
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "hardpoint"
+  }
+ },
+ {
+  "name": "muzzle_cannon_L",
+  "parent": "wing_inner_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -1.9269,
+   -0.1858,
+   0.9872
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "muzzle"
+  }
+ },
+ {
+  "name": "muzzle_cannon_R",
+  "parent": "wing_inner_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   1.9268,
+   -0.1858,
+   0.9872
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "muzzle"
+  }
+ },
+ {
+  "name": "navlight_L",
+  "parent": "wing_fold_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -5.9932,
+   0.2153,
+   -0.2485
+  ],
+  "tris": 1424,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "nav_light",
+   "note": "LF-40 R3 flush LED lens (stock NavLights)"
+  }
+ },
+ {
+  "name": "navlight_R",
+  "parent": "wing_fold_R",
+  "type": "MESH",
+  "pivot_unity": [
+   5.9932,
+   0.2153,
+   -0.2485
+  ],
+  "tris": 1424,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "nav_light",
+   "note": "LF-40 R3 flush LED lens (stock NavLights)"
+  }
+ },
+ {
+  "name": "pitot",
+  "parent": "wing_tip_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -4.8938,
+   0.1183,
+   0.8023
+  ],
+  "tris": 64,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "prop_aft",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.0178
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_part"
+  }
+ },
+ {
+  "name": "prop_aft_colmesh",
+  "parent": "prop_aft",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.0178
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "colmesh",
+   "note": "convex hub collider of prop_aft (Unity: MeshCollider, renderer removed)"
+  }
+ },
+ {
+  "name": "prop_blade_aft_0",
+  "parent": "prop_hub_aft",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.0178
+  ],
+  "tris": 600,
+  "local_axes_unity": {
+   "x": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_blade",
+   "note": "ONE renderer, material prop; aft row (turnDirection +1)"
+  }
+ },
+ {
+  "name": "prop_blade_aft_1",
+  "parent": "prop_hub_aft",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.0178
+  ],
+  "tris": 600,
+  "local_axes_unity": {
+   "x": [
+    0.5,
+    0.866,
+    0.0
+   ],
+   "y": [
+    -0.866,
+    0.5,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_blade",
+   "note": "ONE renderer, material prop; aft row (turnDirection +1)"
+  }
+ },
+ {
+  "name": "prop_blade_aft_2",
+  "parent": "prop_hub_aft",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.0178
+  ],
+  "tris": 600,
+  "local_axes_unity": {
+   "x": [
+    0.5,
+    -0.866,
+    0.0
+   ],
+   "y": [
+    0.866,
+    0.5,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_blade",
+   "note": "ONE renderer, material prop; aft row (turnDirection +1)"
+  }
+ },
+ {
+  "name": "prop_blade_fwd_0",
+  "parent": "prop_hub_fwd",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.2478
+  ],
+  "tris": 600,
+  "local_axes_unity": {
+   "x": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_blade",
+   "note": "ONE renderer, material prop; front row, mirror-handed (turnDirection -1)"
+  }
+ },
+ {
+  "name": "prop_blade_fwd_1",
+  "parent": "prop_hub_fwd",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.2478
+  ],
+  "tris": 600,
+  "local_axes_unity": {
+   "x": [
+    0.5,
+    -0.866,
+    0.0
+   ],
+   "y": [
+    0.866,
+    0.5,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_blade",
+   "note": "ONE renderer, material prop; front row, mirror-handed (turnDirection -1)"
+  }
+ },
+ {
+  "name": "prop_blade_fwd_2",
+  "parent": "prop_hub_fwd",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.2478
+  ],
+  "tris": 600,
+  "local_axes_unity": {
+   "x": [
+    0.5,
+    0.866,
+    0.0
+   ],
+   "y": [
+    -0.866,
+    0.5,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_blade",
+   "note": "ONE renderer, material prop; front row, mirror-handed (turnDirection -1)"
+  }
+ },
+ {
+  "name": "prop_fwd",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.2478
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_part",
+   "note": "front contra row (R2, design 3.4)"
+  }
+ },
+ {
+  "name": "prop_fwd_colmesh",
+  "parent": "prop_fwd",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.2478
+  ],
+  "tris": 432,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "colmesh",
+   "note": "convex hub collider of prop_fwd (Unity: MeshCollider, renderer removed)"
+  }
+ },
+ {
+  "name": "prop_hub_aft",
+  "parent": "prop_aft",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.0178
+  ],
+  "tris": 560,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_hub",
+   "note": "spin axis = Unity +Z; aft spinner piece + split drum (R2)"
+  }
+ },
+ {
+  "name": "prop_hub_fwd",
+  "parent": "prop_fwd",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.0877,
+   2.2478
+  ],
+  "tris": 880,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "prop_hub",
+   "note": "spin axis = Unity +Z; front spinner cone (R2)"
+  }
+ },
+ {
+  "name": "pylon_centre",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   -0.6283,
+   -0.0875
+  ],
+  "tris": 1376,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "pylon",
+   "hardpoint": "hp_centre",
+   "note": "LF-40 R3 pylon; not in any collider"
+  }
+ },
+ {
+  "name": "pylon_inner_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.383,
+   -0.3573,
+   -0.0305
+  ],
+  "tris": 1376,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "pylon",
+   "hardpoint": "hp_inner_L",
+   "note": "LF-40 R3 pylon; not in any collider"
+  }
+ },
+ {
+  "name": "pylon_inner_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.383,
+   -0.3573,
+   -0.0305
+  ],
+  "tris": 1376,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "pylon",
+   "hardpoint": "hp_inner_R",
+   "note": "LF-40 R3 pylon; not in any collider"
+  }
+ },
+ {
+  "name": "pylon_outer_L",
+  "parent": "wing_mid_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -3.4,
+   -0.2193,
+   -0.2505
+  ],
+  "tris": 1376,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "pylon",
+   "hardpoint": "hp_outer_L",
+   "note": "LF-40 R3 pylon; not in any collider"
+  }
+ },
+ {
+  "name": "pylon_outer_R",
+  "parent": "wing_mid_R",
+  "type": "MESH",
+  "pivot_unity": [
+   3.4,
+   -0.2193,
+   -0.2505
+  ],
+  "tris": 1376,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "pylon",
+   "hardpoint": "hp_outer_R",
+   "note": "LF-40 R3 pylon; not in any collider"
+  }
+ },
+ {
+  "name": "rudder",
+  "parent": "fin",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.4266,
+   -5.7355
+  ],
+  "tris": 1344,
+  "local_axes_unity": {
+   "x": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "z": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "hinge_axis_unity": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "name": "sensor_cam",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.2072,
+   0.6408,
+   1.2036
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "empty",
+   "note": "TargetCam (right cowl trough window)"
+  }
+ },
+ {
+  "name": "sensor_fairing_L",
+  "parent": "fus_engine",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.2164,
+   0.6259,
+   1.2104
+  ],
+  "tris": 257,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "sensor_fairing",
+   "note": "design 3.3: flush trough fairing (R2 attempt 2); livery UV from the skin under it"
+  }
+ },
+ {
+  "name": "sensor_fairing_R",
+  "parent": "fus_engine",
+  "type": "MESH",
+  "pivot_unity": [
+   0.2181,
+   0.6257,
+   1.2101
+  ],
+  "tris": 439,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "sensor_fairing",
+   "note": "design 3.3: flush trough fairing (R2 attempt 2); livery UV from the skin under it"
+  }
+ },
+ {
+  "name": "sensor_irst",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.2072,
+   0.6408,
+   1.2036
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "empty",
+   "note": "TargetDetector scanner (left cowl trough window)"
+  }
+ },
+ {
+  "name": "sensor_laser",
+  "parent": "fus_engine",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.2072,
+   0.5905,
+   1.2036
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "empty",
+   "note": "LaserDesignator (right cowl trough window)"
+  }
+ },
+ {
+  "name": "slimelight_door_L",
+  "parent": "gear_main_L_strut",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.8805,
+   -0.6623,
+   0.4265
+  ],
+  "tris": 136,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "leg cover"
+  }
+ },
+ {
+  "name": "slimelight_door_R",
+  "parent": "gear_main_R_strut",
+  "type": "MESH",
+  "pivot_unity": [
+   1.8805,
+   -0.6623,
+   0.4265
+  ],
+  "tris": 136,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "leg cover"
+  }
+ },
+ {
+  "name": "slimelight_fin_L",
+  "parent": "fin",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0395,
+   0.9627,
+   -5.1235
+  ],
+  "tris": 136,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "fin side"
+  }
+ },
+ {
+  "name": "slimelight_fin_R",
+  "parent": "fin",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0395,
+   0.9627,
+   -5.1235
+  ],
+  "tris": 136,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "fin side"
+  }
+ },
+ {
+  "name": "slimelight_fus_L",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.3617,
+   0.5313,
+   -0.8035
+  ],
+  "tris": 176,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "fuselage side"
+  }
+ },
+ {
+  "name": "slimelight_fus_R",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   0.3625,
+   0.53,
+   -0.8035
+  ],
+  "tris": 176,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "fuselage side"
+  }
+ },
+ {
+  "name": "slimelight_leg_L",
+  "parent": "gear_main_L_strut",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.7024,
+   -0.5155,
+   0.457
+  ],
+  "tris": 136,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "oleo front"
+  }
+ },
+ {
+  "name": "slimelight_leg_R",
+  "parent": "gear_main_R_strut",
+  "type": "MESH",
+  "pivot_unity": [
+   1.7024,
+   -0.5155,
+   0.457
+  ],
+  "tris": 136,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "oleo front"
+  }
+ },
+ {
+  "name": "slimelight_root_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.12,
+   -0.0523,
+   -0.1335
+  ],
+  "tris": 176,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "wing root top"
+  }
+ },
+ {
+  "name": "slimelight_root_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   1.12,
+   -0.0523,
+   -0.1335
+  ],
+  "tris": 176,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "wing root top"
+  }
+ },
+ {
+  "name": "slimelight_spine",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   0.6616,
+   -3.3135
+  ],
+  "tris": 176,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "gear_light",
+   "on": "spine"
+  }
+ },
+ {
+  "name": "stab_L",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.9,
+   0.2637,
+   -4.9535
+  ],
+  "tris": 2059,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "stab_R",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   0.9,
+   0.2637,
+   -4.9535
+  ],
+  "tris": 2059,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "store_no6_bomb",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.3834,
+   -0.5081,
+   -0.1802
+  ],
+  "tris": 972,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "store",
+   "length": 1.045,
+   "radius": 0.1,
+   "mass": 60.0
+  }
+ },
+ {
+  "name": "store_no6_rack",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.3834,
+   -0.4061,
+   -0.1802
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "store_rack"
+  }
+ },
+ {
+  "name": "store_tokko_bomb",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   -0.8899,
+   -0.488
+  ],
+  "tris": 972,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "store",
+   "length": 1.75,
+   "radius": 0.15,
+   "mass": 250.0
+  }
+ },
+ {
+  "name": "store_tokko_rack",
+  "parent": "fus_center",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   -0.7379,
+   -0.488
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "store_rack"
+  }
+ },
+ {
+  "name": "tailhook",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0,
+   -0.0773,
+   -3.6735
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "tailhook",
+   "length": 1.9,
+   "stowed_up_deg": 0.1,
+   "deployed_deg": -70.0
+  }
+ },
+ {
+  "name": "wing_C_qc",
+  "parent": "fus_center",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.0,
+   -0.3983,
+   0.0838
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "wing_fold_L",
+  "parent": "wing_tip_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -5.6,
+   0.1877,
+   -0.2535
+  ],
+  "tris": 4192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "wing_fold_R",
+  "parent": "wing_tip_R",
+  "type": "MESH",
+  "pivot_unity": [
+   5.6,
+   0.1877,
+   -0.2535
+  ],
+  "tris": 4192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "wing_inner_L",
+  "parent": "LF40_root",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.6,
+   -0.2423,
+   -0.4535
+  ],
+  "tris": 27980,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "wing_inner_R",
+  "parent": "LF40_root",
+  "type": "MESH",
+  "pivot_unity": [
+   1.6,
+   -0.2423,
+   -0.4535
+  ],
+  "tris": 27982,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "wing_mid_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -3.8,
+   -0.0123,
+   -0.3535
+  ],
+  "tris": 6748,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "wing_mid_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   3.8,
+   -0.0123,
+   -0.3535
+  ],
+  "tris": 6748,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "wing_tip_L",
+  "parent": "wing_mid_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -5.1,
+   0.1377,
+   -0.3035
+  ],
+  "tris": 2778,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "wing_tip_R",
+  "parent": "wing_mid_R",
+  "type": "MESH",
+  "pivot_unity": [
+   5.1,
+   0.1377,
+   -0.3035
+  ],
+  "tris": 2778,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ }
+]

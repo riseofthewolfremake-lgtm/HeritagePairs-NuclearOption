@@ -1,0 +1,2042 @@
+{
+ "meta": {
+  "generator": "blender/lf40/build_lf40.py (imports blender/a6m2/build_a6m2.py r8o, never edits it)",
+  "aircraft": "LF-40 Zero",
+  "jsonKey": "LF40",
+  "round": "R4",
+  "base": "A6M2 r8o",
+  "frame": "Unity: x right, y up, z forward; origin = LF40_root = CoM at combat trim (fuel 70 %)",
+  "placeholders": "none: R6 bakes the eight liveries (build_textures_lf40.py)"
+ },
+ "cg_blender": [
+  0.0,
+  0.0535,
+  -0.0877
+ ],
+ "parts_mass_kg": 2468.0,
+ "mass_rows": [
+  [
+   "LF40",
+   240,
+   [
+    0.0,
+    -0.88,
+    0.025
+   ]
+  ],
+  [
+   "fus_engine",
+   920,
+   [
+    0.0,
+    1.212,
+    -0.051
+   ]
+  ],
+  [
+   "prop_aft",
+   85,
+   [
+    0.0,
+    2.036,
+    0.0
+   ]
+  ],
+  [
+   "prop_fwd",
+   85,
+   [
+    0.0,
+    2.441,
+    0.0
+   ]
+  ],
+  [
+   "fus_rear",
+   50,
+   [
+    -0.0,
+    -3.429,
+    0.047
+   ]
+  ],
+  [
+   "fus_tail",
+   40,
+   [
+    -0.0,
+    -5.404,
+    0.055
+   ]
+  ],
+  [
+   "fin",
+   12,
+   [
+    0.0,
+    -4.93,
+    0.966
+   ]
+  ],
+  [
+   "rudder",
+   8,
+   [
+    0.0,
+    -5.964,
+    1.013
+   ]
+  ],
+  [
+   "wing_inner_L",
+   190,
+   [
+    -1.752,
+    -0.472,
+    -0.283
+   ]
+  ],
+  [
+   "wing_inner_R",
+   190,
+   [
+    1.752,
+    -0.472,
+    -0.283
+   ]
+  ],
+  [
+   "wing_mid_L",
+   65,
+   [
+    -3.783,
+    -0.155,
+    -0.107
+   ]
+  ],
+  [
+   "wing_mid_R",
+   65,
+   [
+    3.783,
+    -0.155,
+    -0.107
+   ]
+  ],
+  [
+   "wing_tip_L",
+   14,
+   [
+    -5.104,
+    -0.205,
+    0.054
+   ]
+  ],
+  [
+   "wing_tip_R",
+   14,
+   [
+    5.104,
+    -0.205,
+    0.054
+   ]
+  ],
+  [
+   "wing_fold_L",
+   12,
+   [
+    -5.67,
+    -0.243,
+    0.096
+   ]
+  ],
+  [
+   "wing_fold_R",
+   12,
+   [
+    5.67,
+    -0.243,
+    0.096
+   ]
+  ],
+  [
+   "aileron_L",
+   12,
+   [
+    -3.773,
+    -1.019,
+    -0.134
+   ]
+  ],
+  [
+   "aileron_R",
+   12,
+   [
+    3.773,
+    -1.019,
+    -0.134
+   ]
+  ],
+  [
+   "flap_L",
+   8,
+   [
+    -1.465,
+    -1.367,
+    -0.409
+   ]
+  ],
+  [
+   "flap_R",
+   8,
+   [
+    1.465,
+    -1.367,
+    -0.409
+   ]
+  ],
+  [
+   "stab_L",
+   12,
+   [
+    -1.159,
+    -4.938,
+    0.176
+   ]
+  ],
+  [
+   "stab_R",
+   12,
+   [
+    1.159,
+    -4.938,
+    0.176
+   ]
+  ],
+  [
+   "elevator_L",
+   5,
+   [
+    -1.309,
+    -5.459,
+    0.176
+   ]
+  ],
+  [
+   "elevator_R",
+   5,
+   [
+    1.309,
+    -5.459,
+    0.176
+   ]
+  ],
+  [
+   "fuel_fus",
+   105.0,
+   [
+    0.0,
+    -0.88,
+    0.025
+   ]
+  ],
+  [
+   "fuel_wing_L",
+   143.5,
+   [
+    -1.752,
+    -0.472,
+    -0.283
+   ]
+  ],
+  [
+   "fuel_wing_R",
+   143.5,
+   [
+    1.752,
+    -0.472,
+    -0.283
+   ]
+  ]
+ ],
+ "three_point_deg": -12.6,
+ "level_wheel_contact_height": 1.8542,
+ "gear": {
+  "main": {
+   "L": {
+    "pivot": [
+     -1.7378,
+     -0.217,
+     0.3769
+    ],
+    "axis_unity": [
+     -0.04846,
+     -0.13597,
+     -0.98953
+    ],
+    "retract_deg": 84.69,
+    "wheel_down": [
+     -1.7348,
+     -1.5354,
+     0.5579
+    ],
+    "wheel_up": [
+     -0.4143,
+     -0.3447,
+     0.3297
+    ],
+    "door": {
+     "hinge": [
+      -0.0945,
+      -0.5388,
+      0.3297
+     ],
+     "axis_unity": [
+      -0.0,
+      -0.0,
+      -1.0
+     ],
+     "open_deg": 85.0
+    }
+   },
+   "R": {
+    "pivot": [
+     1.7378,
+     -0.217,
+     0.3769
+    ],
+    "axis_unity": [
+     -0.04846,
+     0.13597,
+     0.98953
+    ],
+    "retract_deg": 84.69,
+    "wheel_down": [
+     1.7348,
+     -1.5354,
+     0.5579
+    ],
+    "wheel_up": [
+     0.4143,
+     -0.3447,
+     0.3297
+    ],
+    "door": {
+     "hinge": [
+      0.0945,
+      -0.5388,
+      0.3297
+     ],
+     "axis_unity": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "open_deg": 85.0
+    }
+   }
+  },
+  "wheel_r": 0.3188,
+  "tail_axle": [
+   -0.0,
+   -0.2683,
+   -6.184
+  ],
+  "tail_r": 0.0789,
+  "tail_pivot": [
+   -0.0,
+   -0.0963,
+   -5.7606
+  ]
+ },
+ "tailhook": {
+  "name": "tailhook",
+  "pivot": [
+   -0.0,
+   -0.0773,
+   -3.6735
+  ],
+  "length": 1.9,
+  "stowed_up_deg": 0.1,
+  "deployed_deg": -70.0,
+  "cast": [
+   -0.0,
+   -0.1523,
+   -4.2735
+  ],
+  "slot_y0": -3.6285
+ },
+ "guns": {
+  "type99": {
+   "muzzles": [
+    "muzzle_cannon_L",
+    "muzzle_cannon_R"
+   ],
+   "flashes": [
+    "flash_cannon_L",
+    "flash_cannon_R"
+   ]
+  }
+ },
+ "eye": [
+  -0.0,
+  0.8277,
+  -0.9035
+ ],
+ "mac": {
+  "len": 2.016,
+  "le_z": 0.577
+ },
+ "canopy": {
+  "hood": "canopy_hood",
+  "slide_m": 0.225
+ },
+ "attach": [
+  {
+   "obj": "gear_main_R_strut",
+   "p": [
+    1.7309975624084473,
+    0.5689566135406494,
+    -0.2856791019439697
+   ],
+   "to": [
+    "wing_inner_R",
+    "wing_C"
+   ]
+  },
+  {
+   "obj": "gear_main_L_strut",
+   "p": [
+    -1.7445669174194336,
+    0.2918891906738281,
+    -0.32375144958496094
+   ],
+   "to": [
+    "wing_inner_L",
+    "wing_C"
+   ]
+  },
+  {
+   "obj": "gear_tail_strut",
+   "p": [
+    0.0,
+    -5.707126140594482,
+    -0.18403595685958862
+   ],
+   "to": [
+    "fus_tail"
+   ]
+  },
+  {
+   "obj": "tailhook",
+   "p": [
+    0.05999999865889549,
+    -3.619999885559082,
+    -0.16500000655651093
+   ],
+   "to": [
+    "fus_rear",
+    "fus_tail"
+   ]
+  },
+  {
+   "obj": "pitot",
+   "p": [
+    -4.893833160400391,
+    0.4200057089328766,
+    0.04091639444231987
+   ],
+   "to": [
+    "wing_tip_L",
+    "wing_mid_L"
+   ]
+  },
+  {
+   "obj": "gun30_L",
+   "p": [
+    -1.9268465042114258,
+    0.6107192635536194,
+    -0.27353978157043457
+   ],
+   "to": [
+    "wing_inner_L"
+   ]
+  },
+  {
+   "obj": "gun30_bay_L",
+   "p": [
+    -1.9268465042114258,
+    -0.11999999731779099,
+    -0.27353978157043457
+   ],
+   "to": [
+    "wing_inner_L"
+   ]
+  },
+  {
+   "obj": "gun30_R",
+   "p": [
+    1.9268465042114258,
+    0.6107192635536194,
+    -0.27353978157043457
+   ],
+   "to": [
+    "wing_inner_R"
+   ]
+  },
+  {
+   "obj": "gun30_bay_R",
+   "p": [
+    1.9268465042114258,
+    -0.11999999731779099,
+    -0.27353978157043457
+   ],
+   "to": [
+    "wing_inner_R"
+   ]
+  },
+  {
+   "obj": "pylon_centre",
+   "p": [
+    0.0,
+    -0.03400000184774399,
+    -0.6421087980270386
+   ],
+   "to": [
+    "fus_center"
+   ]
+  },
+  {
+   "obj": "pylon_inner_L",
+   "p": [
+    -2.382999897003174,
+    0.023000000044703484,
+    -0.37535998225212097
+   ],
+   "to": [
+    "wing_inner_L"
+   ]
+  },
+  {
+   "obj": "pylon_inner_R",
+   "p": [
+    2.382999897003174,
+    0.023000000044703484,
+    -0.37535998225212097
+   ],
+   "to": [
+    "wing_inner_R"
+   ]
+  },
+  {
+   "obj": "pylon_outer_L",
+   "p": [
+    -3.4000000953674316,
+    -0.19699999690055847,
+    -0.23751164972782135
+   ],
+   "to": [
+    "wing_mid_L"
+   ]
+  },
+  {
+   "obj": "pylon_outer_R",
+   "p": [
+    3.4000000953674316,
+    -0.19699999690055847,
+    -0.23751166462898254
+   ],
+   "to": [
+    "wing_mid_R"
+   ]
+  },
+  {
+   "obj": "slimelight_leg_L",
+   "p": [
+    -1.7024093866348267,
+    0.5105270743370056,
+    -0.603190541267395
+   ],
+   "to": [
+    "gear_main_L_strut"
+   ]
+  },
+  {
+   "obj": "slimelight_leg_R",
+   "p": [
+    1.7024093866348267,
+    0.5105270743370056,
+    -0.603190541267395
+   ],
+   "to": [
+    "gear_main_R_strut"
+   ]
+  },
+  {
+   "obj": "slimelight_door_L",
+   "p": [
+    -1.8804837465286255,
+    0.47999998927116394,
+    -0.75
+   ],
+   "to": [
+    "gear_main_L_strut"
+   ]
+  },
+  {
+   "obj": "slimelight_door_R",
+   "p": [
+    1.880483865737915,
+    0.47999998927116394,
+    -0.75
+   ],
+   "to": [
+    "gear_main_R_strut"
+   ]
+  },
+  {
+   "obj": "slimelight_fus_L",
+   "p": [
+    -0.36168622970581055,
+    -0.75,
+    0.44355902075767517
+   ],
+   "to": [
+    "fus_center"
+   ]
+  },
+  {
+   "obj": "slimelight_fus_R",
+   "p": [
+    0.36255359649658203,
+    -0.75,
+    0.4422699511051178
+   ],
+   "to": [
+    "fus_center"
+   ]
+  },
+  {
+   "obj": "slimelight_root_L",
+   "p": [
+    -1.1200000047683716,
+    -0.07999999821186066,
+    -0.13996195793151855
+   ],
+   "to": [
+    "wing_inner_L"
+   ]
+  },
+  {
+   "obj": "slimelight_root_R",
+   "p": [
+    1.1200000047683716,
+    -0.07999999821186066,
+    -0.13996171951293945
+   ],
+   "to": [
+    "wing_inner_R"
+   ]
+  },
+  {
+   "obj": "slimelight_spine",
+   "p": [
+    0.0,
+    -3.259999990463257,
+    0.5738646984100342
+   ],
+   "to": [
+    "fus_rear"
+   ]
+  },
+  {
+   "obj": "slimelight_fin_L",
+   "p": [
+    -0.03949296474456787,
+    -5.070000171661377,
+    0.875
+   ],
+   "to": [
+    "fin"
+   ]
+  },
+  {
+   "obj": "slimelight_fin_R",
+   "p": [
+    0.03946876525878906,
+    -5.070000171661377,
+    0.875
+   ],
+   "to": [
+    "fin"
+   ]
+  },
+  {
+   "obj": "navlight_R",
+   "p": [
+    5.993237495422363,
+    -0.1949826180934906,
+    0.12761259078979492
+   ],
+   "to": [
+    "wing_fold_R"
+   ]
+  },
+  {
+   "obj": "navlight_L",
+   "p": [
+    -5.9932379722595215,
+    -0.1949826180934906,
+    0.1276126205921173
+   ],
+   "to": [
+    "wing_fold_L"
+   ]
+  },
+  {
+   "obj": "avionics_rear",
+   "p": [
+    0.3626999855041504,
+    -3.208199977874756,
+    -0.20999999344348907
+   ],
+   "to": [
+    "fus_rear"
+   ]
+  },
+  {
+   "obj": "armour_seat",
+   "p": [
+    0.2298000007867813,
+    -1.4160386323928833,
+    0.06499999761581421
+   ],
+   "to": [
+    "fus_center"
+   ]
+  },
+  {
+   "obj": "engine_accessories",
+   "p": [
+    -0.10400000214576721,
+    1.506831169128418,
+    -0.27000001072883606
+   ],
+   "to": [
+    "fus_engine"
+   ]
+  },
+  {
+   "obj": "bolts_fus_center_fwd",
+   "p": [
+    -0.10017955303192139,
+    0.8553779721260071,
+    -0.5027434229850769
+   ],
+   "to": [
+    "fus_center"
+   ]
+  },
+  {
+   "obj": "bolts_fus_center_aft",
+   "p": [
+    -0.03197596222162247,
+    -2.6152846813201904,
+    -0.4927162528038025
+   ],
+   "to": [
+    "fus_center"
+   ]
+  },
+  {
+   "obj": "bolts_fus_engine_aft",
+   "p": [
+    -0.45177868008613586,
+    1.0553779602050781,
+    -0.2734922766685486
+   ],
+   "to": [
+    "fus_engine"
+   ]
+  },
+  {
+   "obj": "bolts_fus_rear_fwd",
+   "p": [
+    -0.030095625668764114,
+    -2.8152847290039062,
+    -0.479122519493103
+   ],
+   "to": [
+    "fus_rear"
+   ]
+  },
+  {
+   "obj": "fairing_back_L",
+   "p": [
+    -0.2529502511024475,
+    0.9051035046577454,
+    0.5432221293449402
+   ],
+   "to": [
+    "sensor_fairing_L"
+   ]
+  },
+  {
+   "obj": "fairing_back_R",
+   "p": [
+    0.160299614071846,
+    0.9051011204719543,
+    0.5839681029319763
+   ],
+   "to": [
+    "sensor_fairing_R"
+   ]
+  }
+ ],
+ "wing_fold": {
+  "R": {
+   "hinge_le": [
+    5.3489,
+    0.1903,
+    0.3141
+   ],
+   "hinge_te": [
+    5.3509,
+    0.1223,
+    -0.9056
+   ],
+   "fold_deg": 90.0
+  },
+  "L": {
+   "hinge_le": [
+    -5.3489,
+    0.1903,
+    0.3141
+   ],
+   "hinge_te": [
+    -5.3509,
+    0.1223,
+    -0.9056
+   ],
+   "fold_deg": 90.0
+  }
+ },
+ "props": {
+  "aft": {
+   "part": "prop_aft",
+   "hub": "prop_hub_aft",
+   "plane": [
+    -0.0,
+    0.0877,
+    2.0178
+   ],
+   "blades": [
+    "prop_blade_aft_0",
+    "prop_blade_aft_1",
+    "prop_blade_aft_2"
+   ],
+   "turn": 1
+  },
+  "fwd": {
+   "part": "prop_fwd",
+   "hub": "prop_hub_fwd",
+   "plane": [
+    -0.0,
+    0.0877,
+    2.2478
+   ],
+   "blades": [
+    "prop_blade_fwd_0",
+    "prop_blade_fwd_1",
+    "prop_blade_fwd_2"
+   ],
+   "turn": -1
+  },
+  "tip_radius": 1.5055,
+  "spinner_back_y": 1.817,
+  "row_gap": 0.23
+ },
+ "empties": {
+  "engine_L": [
+   -0.2414,
+   0.0877,
+   1.2539
+  ],
+  "engine_R": [
+   0.2414,
+   0.0877,
+   1.2539
+  ],
+  "exhaust_point_L": [
+   -0.2684,
+   -0.4238,
+   1.0718
+  ],
+  "exhaust_point_R": [
+   0.2669,
+   -0.4252,
+   1.0718
+  ],
+  "sensor_irst": [
+   -0.2072,
+   0.6408,
+   1.2036
+  ],
+  "sensor_cam": [
+   0.2072,
+   0.6408,
+   1.2036
+  ],
+  "sensor_laser": [
+   0.2072,
+   0.5905,
+   1.2036
+  ]
+ },
+ "removed": [
+  "aerial",
+  "cannon_L",
+  "cannon_R"
+ ],
+ "removed_empties": [
+  "muzzle_gun_L",
+  "muzzle_gun_R",
+  "flash_gun_L",
+  "flash_gun_R"
+ ],
+ "nose": {
+  "round": "R2",
+  "prop_shift": 0.06,
+  "split_y": 2.19,
+  "split_gap": 0.003,
+  "cone_tip_y": 2.69,
+  "colliders": {
+   "aft": "prop_aft_colmesh",
+   "fwd": "prop_fwd_colmesh"
+  },
+  "sensor_fairings": [
+   "sensor_fairing_L",
+   "sensor_fairing_R"
+  ],
+  "cores": {
+   "x": 0.24,
+   "y": [
+    1.05,
+    1.5
+   ],
+   "r": 0.2,
+   "can_r": 0.23
+  }
+ },
+ "hook": "kept (decision 0, user 2026-11-28); R8: our own longer arm hinged in fus_rear, the A6M2 slot lengthened forward, stock TailHook in LF40Build",
+ "r3": {
+  "round": "R3",
+  "hardpoints": {
+   "hp_centre": [
+    -0.0,
+    -0.6783,
+    -0.0875
+   ],
+   "hp_inner_L": [
+    -2.383,
+    -0.4073,
+    -0.0305
+   ],
+   "hp_inner_R": [
+    2.383,
+    -0.4073,
+    -0.0305
+   ],
+   "hp_outer_L": [
+    -3.4,
+    -0.2693,
+    -0.2505
+   ],
+   "hp_outer_R": [
+    3.4,
+    -0.2693,
+    -0.2505
+   ]
+  },
+  "pylons": {
+   "pylon_centre": {
+    "part": "fus_center",
+    "hardpoint": "hp_centre"
+   },
+   "pylon_inner_L": {
+    "part": "wing_inner_L",
+    "hardpoint": "hp_inner_L"
+   },
+   "pylon_inner_R": {
+    "part": "wing_inner_R",
+    "hardpoint": "hp_inner_R"
+   },
+   "pylon_outer_L": {
+    "part": "wing_mid_L",
+    "hardpoint": "hp_outer_L"
+   },
+   "pylon_outer_R": {
+    "part": "wing_mid_R",
+    "hardpoint": "hp_outer_R"
+   }
+  },
+  "options": {
+   "Centreline": [
+    "nuclearBomb1_external",
+    "bomb_500_single",
+    "bomb_250_glide_single"
+   ],
+   "Inner Pylons": [
+    "AAM1_single",
+    "AAM3_double",
+    "AGM1_triple",
+    "Rocket2_4Pod",
+    "bomb_glide1_double_line"
+   ],
+   "Outer Pylons": [
+    "AAM3_single"
+   ]
+  },
+  "guns": {
+   "barrels": [
+    "gun30_L",
+    "gun30_R"
+   ],
+   "bays": [
+    "gun30_bay_L",
+    "gun30_bay_R"
+   ],
+   "muzzle": {
+    "L": [
+     -1.9269,
+     -0.1858,
+     0.9872
+    ],
+    "R": [
+     1.9268,
+     -0.1858,
+     0.9872
+    ]
+   },
+   "flash": {
+    "L": [
+     -1.9269,
+     -0.1858,
+     0.9572
+    ],
+    "R": [
+     1.9268,
+     -0.1858,
+     0.9572
+    ]
+   },
+   "bay": {
+    "L": {
+     "receiver": {
+      "c": [
+       -1.9268,
+       -0.12,
+       -0.2735
+      ],
+      "half": [
+       0.068,
+       0.42,
+       0.062
+      ]
+     },
+     "belt": {
+      "c": [
+       -2.1626,
+       -0.336,
+       -0.2534
+      ],
+      "half": [
+       0.1326,
+       0.3562,
+       0.0931
+      ]
+     }
+    },
+    "R": {
+     "receiver": {
+      "c": [
+       1.9268,
+       -0.12,
+       -0.2735
+      ],
+      "half": [
+       0.068,
+       0.42,
+       0.062
+      ]
+     },
+     "belt": {
+      "c": [
+       2.1626,
+       -0.336,
+       -0.2534
+      ],
+      "half": [
+       0.1326,
+       0.3562,
+       0.0931
+      ]
+     }
+    }
+   },
+   "cleared": {
+    "L": [
+     74,
+     5
+    ],
+    "R": [
+     74,
+     5
+    ]
+   }
+  },
+  "strips": {
+   "slimelight_leg_L": "gear_main_L_strut",
+   "slimelight_leg_R": "gear_main_R_strut",
+   "slimelight_door_L": "gear_main_L_strut",
+   "slimelight_door_R": "gear_main_R_strut",
+   "slimelight_fus_L": "fus_center",
+   "slimelight_fus_R": "fus_center",
+   "slimelight_root_L": "wing_inner_L",
+   "slimelight_root_R": "wing_inner_R",
+   "slimelight_spine": "fus_rear",
+   "slimelight_fin_L": "fin",
+   "slimelight_fin_R": "fin"
+  },
+  "gear": {
+   "scales": {
+    "oleo": 1.0,
+    "slider": 1.17,
+    "fork": 1.17,
+    "link": 1.0
+   },
+   "slider_r": 0.0608,
+   "a6m2_slider_r": 0.052,
+   "note": "oleo, bands and torque link keep the A6M2 radii: they pass the leg slot with 0.5 mm to spare (R3 measure on the A6M2 r8o)"
+  },
+  "tips": {
+   "R": {
+    "fwd": {
+     "y": [
+      -0.075,
+      -0.115
+     ],
+     "half_h": 0.009,
+     "x_edge": 5.9908
+    },
+    "aft": {
+     "y": [
+      -0.27,
+      -0.31
+     ],
+     "half_h": 0.009,
+     "x_edge": 5.9968
+    },
+    "led": {
+     "y": [
+      -0.135,
+      -0.255
+     ],
+     "x_edge": 5.9973,
+     "off_mm": [
+      0.4,
+      1.2
+     ]
+    }
+   },
+   "L": {
+    "fwd": {
+     "y": [
+      -0.075,
+      -0.115
+     ],
+     "half_h": 0.009,
+     "x_edge": 5.9908
+    },
+    "aft": {
+     "y": [
+      -0.27,
+      -0.31
+     ],
+     "half_h": 0.009,
+     "x_edge": 5.9968
+    },
+    "led": {
+     "y": [
+      -0.135,
+      -0.255
+     ],
+     "x_edge": 5.9973,
+     "off_mm": [
+      0.4,
+      1.2
+     ]
+    }
+   }
+  },
+  "fus_strip": {
+   "L": {
+    "sill_slope": 0.0187,
+    "sill_z_mid": 0.544
+   },
+   "R": {
+    "sill_slope": 0.0186,
+    "sill_z_mid": 0.542
+   }
+  },
+  "well_detail": {
+   "kept": {
+    "ring": 76,
+    "ring_shallow": 4,
+    "radial": 102,
+    "radial_shallow": 4,
+    "lip": 66
+   },
+   "dropped": {
+    "radial": 4,
+    "lip": 2
+   },
+   "faces": 1512,
+   "dark_ceiling_faces": 98
+  },
+  "borrow_worst_mm": {
+   "gun30_L": 131.85,
+   "gun30_R": 131.85,
+   "pylon_centre": 137.81,
+   "pylon_inner_L": 170.7,
+   "pylon_inner_R": 170.7,
+   "pylon_outer_L": 135.78,
+   "pylon_outer_R": 135.78
+  }
+ },
+ "lights": {
+  "gear": [
+   "slimelight_leg_L",
+   "slimelight_leg_R",
+   "slimelight_door_L",
+   "slimelight_door_R",
+   "slimelight_fus_L",
+   "slimelight_fus_R",
+   "slimelight_root_L",
+   "slimelight_root_R",
+   "slimelight_spine",
+   "slimelight_fin_L",
+   "slimelight_fin_R"
+  ],
+  "nav": {
+   "L": "navlight_L",
+   "R": "navlight_R"
+  }
+ },
+ "r4": {
+  "round": "R4",
+  "eye_blender": [
+   0.0,
+   -0.85,
+   0.74
+  ],
+  "eye": [
+   -0.0,
+   0.8277,
+   -0.9035
+  ],
+  "canopy": {
+   "level_h": 1.135,
+   "profile": [
+    0.2,
+    -0.35,
+    -1.12,
+    -1.98,
+    "level",
+    -1.12
+   ],
+   "lift_band": 0.16,
+   "hood_lift": 0.022,
+   "slide_m": 0.225,
+   "hinge_drop_m": 8.0,
+   "stations": {
+    "ws_front": 0.2011,
+    "ws_top": -0.1157,
+    "arch": -0.2655,
+    "hood_frame": -0.6235,
+    "split": -1.0117,
+    "hood_aft": -1.3778,
+    "hood_glass_end": -1.3878,
+    "rear_front": -1.4238,
+    "rear_glass_start": -1.4138,
+    "rear_frame": -1.7599,
+    "rear_end": -1.9962
+   },
+   "hood_aft_bow": [
+    -1.3578,
+    -1.3978
+   ],
+   "rear_front_bow": [
+    -1.4038,
+    -1.4438
+   ],
+   "split_y": -1.0117,
+   "foot_z": 0.5025,
+   "windscreen": {
+    "ext": {
+     "A": [
+      0.103,
+      0.2011,
+      0.6923
+     ],
+     "B": [
+      0.1056,
+      -0.1157,
+      1.0636
+     ],
+     "C": [
+      0.3165,
+      -0.2655,
+      0.5287
+     ],
+     "D": [
+      0.187,
+      -0.2655,
+      0.9676
+     ],
+     "D2": [
+      0.1397,
+      -0.2655,
+      1.0538
+     ],
+     "fillet_arc_m": 0.1,
+     "n_q": [
+      0.90812,
+      0.32168,
+      0.26805
+     ],
+     "npf": [
+      -0.0,
+      0.76075,
+      0.64905
+     ],
+     "knuckle_r_m": 0.035,
+     "post_end": [
+      0.014,
+      0.0025,
+      0.008,
+      0.002
+     ],
+     "ws_section": [
+      0.028,
+      0.005,
+      0.008,
+      0.003
+     ]
+    },
+    "ck": {
+     "A": [
+      0.1042,
+      0.2011,
+      0.6923
+     ],
+     "B": [
+      0.1056,
+      -0.1157,
+      1.0636
+     ],
+     "C": [
+      0.3165,
+      -0.2655,
+      0.6235
+     ],
+     "D": [
+      0.1901,
+      -0.2655,
+      0.9939
+     ],
+     "D2": [
+      0.1334,
+      -0.2655,
+      1.0769
+     ],
+     "fillet_arc_m": 0.1,
+     "n_q": [
+      0.88371,
+      0.35772,
+      0.30181
+     ],
+     "npf": [
+      -0.0,
+      0.76075,
+      0.64905
+     ],
+     "knuckle_r_m": 0.0225,
+     "post_end": [
+      0.012,
+      0.0025,
+      0.008,
+      0.002
+     ],
+     "ws_section": [
+      0.018,
+      0.003,
+      0.008,
+      0.002
+     ]
+    }
+   },
+   "rails": {
+    "ext": {
+     "mid_share": 0.5,
+     "pair_y": -1.4008,
+     "z_pair": 0.7734,
+     "slope": 0.1971,
+     "z_end": 0.6606,
+     "sill_centre": 0.016
+    },
+    "ck": {
+     "mid_share": 0.5,
+     "pair_y": -1.4008,
+     "z_pair": 0.8541,
+     "slope": 0.1823,
+     "z_end": 0.6874,
+     "sill_centre": 0.016
+    }
+   },
+   "borrow_worst_mm": {
+    "canopy_windscreen": 100.93,
+    "canopy_hood": 192.7,
+    "canopy_rear": 153.96
+   },
+   "tags": {
+    "canopy_windscreen": [
+     "pane_front",
+     "pane_quarter_R",
+     "pane_quarter_L",
+     "pane_top",
+     "pane_armour",
+     "armour_tunnel",
+     "ws_loop",
+     "ws_post_R",
+     "ws_post_L",
+     "rail_ws_base_R",
+     "rail_ws_base_L",
+     "ws_knuckle_B_R",
+     "ws_knuckle_A_R",
+     "ws_knuckle_B_L",
+     "ws_knuckle_A_L",
+     "bow_ws_arch",
+     "ws_fairing"
+    ],
+    "canopy_hood": [
+     "glass_hood",
+     "bow_hood_front",
+     "bow_hood_frame",
+     "bow_hood_split",
+     "bow_hood_aft",
+     "rail_sill_R",
+     "rail_sill_L",
+     "rail_mid_R",
+     "rail_mid_L",
+     "rail_spine",
+     "hood_front_seal",
+     "mdc"
+    ],
+    "canopy_rear": [
+     "glass_rear",
+     "bow_rear_front",
+     "bow_rear_frame",
+     "bow_rear_end",
+     "rail_sill_R",
+     "rail_sill_L",
+     "rail_mid_R",
+     "rail_mid_L",
+     "rear_end_cap"
+    ],
+    "ckcanopy_fixed": [
+     "pane_front",
+     "pane_quarter_R",
+     "pane_quarter_L",
+     "pane_top",
+     "pane_armour",
+     "armour_tunnel",
+     "ws_loop",
+     "ws_post_R",
+     "ws_post_L",
+     "rail_ws_base_R",
+     "rail_ws_base_L",
+     "ws_knuckle_B_R",
+     "ws_knuckle_A_R",
+     "ws_knuckle_B_L",
+     "ws_knuckle_A_L",
+     "bow_ws_arch",
+     "ws_fairing",
+     "ck_sill",
+     "glass_rear",
+     "bow_rear_front",
+     "bow_rear_frame",
+     "bow_rear_end",
+     "rail_sill_R",
+     "rail_sill_L",
+     "rail_mid_R",
+     "rail_mid_L",
+     "rear_end_cap",
+     "rear_lip"
+    ],
+    "ckcanopy_hood": [
+     "glass_hood",
+     "bow_hood_front",
+     "bow_hood_frame",
+     "bow_hood_split",
+     "bow_hood_aft",
+     "rail_sill_R",
+     "rail_sill_L",
+     "rail_mid_R",
+     "rail_mid_L",
+     "hood_front_seal",
+     "mdc"
+    ]
+   }
+  },
+  "cockpit": {
+   "tub": {
+    "floor_z": -0.2138,
+    "sill_z_at_eye": 0.5194,
+    "wall_x_at_eye_z0": 0.4603
+   },
+   "floor_plate_z": -0.1818,
+   "displays": [
+    {
+     "name": "map",
+     "centre": [
+      0.0,
+      -0.297,
+      0.405
+     ],
+     "w": 0.272,
+     "h": 0.1722,
+     "rt": [
+      0.001,
+      0.791,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "fuel",
+     "centre": [
+      -0.215,
+      -0.297,
+      0.41
+     ],
+     "w": 0.1081,
+     "h": 0.15,
+     "rt": [
+      0.802,
+      0.983,
+      0.718,
+      0.979
+     ]
+    },
+    {
+     "name": "engines",
+     "centre": [
+      0.215,
+      -0.297,
+      0.41
+     ],
+     "w": 0.1251,
+     "h": 0.15,
+     "rt": [
+      0.801,
+      0.985,
+      0.39,
+      0.697
+     ]
+    },
+    {
+     "name": "attitude",
+     "centre": [
+      0.0,
+      -0.297,
+      0.555
+     ],
+     "w": 0.0798,
+     "h": 0.098,
+     "rt": [
+      0.789,
+      0.983,
+      0.025,
+      0.341
+     ]
+    }
+   ],
+   "display_recess_mm": 3.0,
+   "display_lip_mm": 4.0,
+   "glare_roll": {
+    "r": 0.011,
+    "y": -0.309,
+    "x": [
+     -0.2776,
+     0.2776
+    ]
+   },
+   "combiner": {
+    "base": [
+     0.0,
+     -0.27,
+     0.65
+    ],
+    "top_z": 0.7592,
+    "lean_deg": 30
+   },
+   "consoles": {
+    "top": 0.195,
+    "top_right": 0.165,
+    "inboard": 0.275,
+    "y": [
+     -0.3,
+     -0.82
+    ],
+    "stick_well": [
+     0.28,
+     0.39,
+     -0.405,
+     -0.515,
+     0.045
+    ],
+    "throttle_slot": [
+     -0.355,
+     -0.329,
+     -0.3805,
+     -0.5515,
+     0.05
+    ],
+    "boot": [
+     0.058,
+     0.07,
+     0.007
+    ]
+   },
+   "stock_art": [
+    {
+     "name": "antiskid",
+     "centre": [
+      -0.175,
+      -0.3,
+      0.56
+     ],
+     "w": 0.1,
+     "h": 0.11,
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "toggles",
+     "centre": [
+      0.175,
+      -0.3,
+      0.56
+     ],
+     "w": 0.1,
+     "h": 0.112,
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "gear",
+     "centre": [
+      -0.215,
+      -0.3,
+      0.276
+     ],
+     "w": 0.053,
+     "h": 0.068,
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "placard",
+     "centre": [
+      0.215,
+      -0.3,
+      0.276
+     ],
+     "w": 0.083,
+     "h": 0.055,
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "master",
+     "centre": [
+      -0.0865,
+      -0.3,
+      0.556
+     ],
+     "w": 0.046,
+     "h": 0.098,
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "fuel",
+     "centre": [
+      0.0865,
+      -0.3,
+      0.556
+     ],
+     "w": 0.046,
+     "h": 0.065,
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "master",
+     "centre": [
+      -0.4,
+      -0.368,
+      0.195
+     ],
+     "w": 0.0471,
+     "h": 0.1,
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "fuel",
+     "centre": [
+      -0.362,
+      -0.582,
+      0.195
+     ],
+     "w": 0.0338,
+     "h": 0.048,
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "placard",
+     "centre": [
+      0.335,
+      -0.337,
+      0.165
+     ],
+     "w": 0.0576,
+     "h": 0.038,
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "details": {
+    "bezel_buttons": 6,
+    "switch_panels": 2,
+    "stock_art_plates": 9
+   },
+   "throttle_arm": {
+    "x": -0.342,
+    "y": -0.5235,
+    "z": [
+     0.165,
+     0.2235
+    ]
+   },
+   "clamped_under_skin": {
+    "cockpit_panel": 24
+   },
+   "stick": [
+    0.335,
+    -0.46,
+    0.165
+   ],
+   "throttle": [
+    -0.31,
+    -0.45,
+    -0.7865
+   ],
+   "eye": [
+    0.0,
+    -0.85,
+    0.74
+   ],
+   "stock": {
+    "stick": {
+     "obj": "cockpit_stick",
+     "mesh": "fighter1_joystick",
+     "material": "hotas",
+     "range": 9
+    },
+    "throttle": {
+     "obj": "cockpit_throttle",
+     "mesh": "fighter1_throttle",
+     "material": "hotas",
+     "rotation": true,
+     "range": 6.5
+    },
+    "seat": "ejectionSeat on the stock pilot figure (Pilot.ejectionSeat true)",
+    "screen": "cockpit_screen_c = tacScreenDisplay"
+   }
+  },
+  "removed_period_cockpit": "a6m2_cockpit.build_cockpit replaced in memory (no dials, sight, breeches, period seat / stick / throttle / walls)"
+ },
+ "r5": {
+  "round": "R5",
+  "internals": {
+   "avionics": {
+    "bay_y": [
+     -3.1953,
+     -3.5153
+    ],
+    "tray_z": -0.2,
+    "tray": {
+     "half_x": 0.3237,
+     "y": [
+      -3.1957,
+      -3.5149
+     ],
+     "top_z": -0.1956
+    },
+    "beams": [
+     {
+      "y": -3.2082,
+      "half_x": 0.3627,
+      "frame_face_y": -3.1953
+     },
+     {
+      "y": -3.5024,
+      "half_x": 0.3387,
+      "frame_face_y": -3.5153
+     }
+    ],
+    "harness": {
+     "y": -3.2097,
+     "z": -0.1842,
+     "x": [
+      -0.252,
+      0.2255
+     ],
+     "r": 0.011
+    },
+    "units": [
+     {
+      "name": "flight_computer",
+      "c": [
+       -0.195,
+       -3.3507,
+       -0.1502
+      ],
+      "half": [
+       0.06,
+       0.07,
+       0.045
+      ],
+      "front_y": -3.2807,
+      "bottom_z": -0.1952
+     },
+     {
+      "name": "jammer",
+      "c": [
+       -0.01,
+       -3.4007,
+       -0.1352
+      ],
+      "half": [
+       0.085,
+       0.1,
+       0.06
+      ],
+      "front_y": -3.3007,
+      "bottom_z": -0.1952
+     },
+     {
+      "name": "datalink",
+      "c": [
+       0.185,
+       -3.3687,
+       -0.1432
+      ],
+      "half": [
+       0.07,
+       0.08,
+       0.052
+      ],
+      "front_y": -3.2887,
+      "bottom_z": -0.1952
+     }
+    ]
+   },
+   "armour": {
+    "bulkhead_y": -1.416,
+    "bulkhead_mat": "interior",
+    "back": {
+     "y": [
+      -1.4056,
+      -1.3936
+     ],
+     "z": [
+      0.02,
+      0.6149
+     ],
+     "half_x": 0.27,
+     "pads": [
+      [
+       0.2298,
+       0.065
+      ],
+      [
+       -0.2298,
+       0.065
+      ],
+      [
+       0.1372,
+       0.5659
+      ],
+      [
+       -0.1372,
+       0.5659
+      ]
+     ]
+    },
+    "head": {
+     "y": [
+      -1.392,
+      -1.38
+     ],
+     "z": [
+      0.5685,
+      0.9
+     ],
+     "deck_z0": 0.6532,
+     "half_x": 0.2623,
+     "brackets": [
+      {
+       "x": 0.11,
+       "deck_z": 0.6344,
+       "brace_deck_z": 0.6317
+      },
+      {
+       "x": -0.11,
+       "deck_z": 0.6344,
+       "brace_deck_z": 0.6317
+      }
+     ]
+    }
+   },
+   "generators": {
+    "r": 0.05,
+    "sides": {
+     "L": {
+      "x": -0.104,
+      "z": -0.27,
+      "face_y": 1.5064,
+      "length": 0.15,
+      "terminal_dir": [
+       -0.944,
+       0.33
+      ],
+      "clearance_mm": 9.4
+     },
+     "R": {
+      "x": 0.154,
+      "z": -0.3075,
+      "face_y": 1.5064,
+      "length": 0.125,
+      "terminal_dir": [
+       0.912,
+       -0.41
+      ],
+      "clearance_mm": 17.2
+     }
+    },
+    "clearance_mm": 9.4
+   },
+   "bolts": {
+    "bolts_fus_center_fwd": {
+     "frame_y": 0.8554,
+     "bolts": 32,
+     "candidates": 88,
+     "skipped_overlap": 7,
+     "pruned_built": 2
+    },
+    "bolts_fus_center_aft": {
+     "frame_y": -2.6153,
+     "bolts": 32,
+     "candidates": 88,
+     "skipped_overlap": 0,
+     "pruned_built": 0
+    },
+    "bolts_fus_engine_aft": {
+     "frame_y": 1.0554,
+     "bolts": 23,
+     "candidates": 50,
+     "skipped_overlap": 4,
+     "pruned_built": 0
+    },
+    "bolts_fus_rear_fwd": {
+     "frame_y": -2.8153,
+     "bolts": 32,
+     "candidates": 88,
+     "skipped_overlap": 0,
+     "pruned_built": 0
+    }
+   },
+   "fairing_back_faces": {
+    "fairing_back_L": {
+     "faces": 121,
+     "skipped_near_panes": 0
+    },
+    "fairing_back_R": {
+     "faces": 106,
+     "skipped_near_panes": 13
+    }
+   },
+   "fairing_backs": {
+    "offset_mm": 0.6,
+    "objects": [
+     "fairing_back_L",
+     "fairing_back_R"
+    ]
+   },
+   "objects": [
+    "avionics_rear",
+    "armour_seat",
+    "engine_accessories",
+    "bolts_fus_center_fwd",
+    "bolts_fus_center_aft",
+    "bolts_fus_engine_aft",
+    "bolts_fus_rear_fwd",
+    "fairing_back_L",
+    "fairing_back_R"
+   ]
+  },
+  "damage": "design 11: open break faces (A6M2 r8o, C1-C11) + the R5 internals; armour / joints / tanks in LF40Build (R5 block)"
+ }
+}

@@ -34,8 +34,8 @@ PAYLOAD = ('Mesh', 'Texture2D', 'Sprite', 'AudioClip', 'Shader', 'ComputeShader'
            'Cubemap', 'Texture3D', 'RenderTexture', 'AnimatorController', 'PhysicMaterial')
 FORBIDDEN = ('AudioClip', 'ComputeShader', 'VideoClip')
 UNITY_SHADERS = ('Universal Render Pipeline/', 'Hidden/Universal Render Pipeline/', 'Hidden/Core/', 'Hidden/InternalErrorShader', 'Sprites/', 'UI/')
-OURS = ('b25h', 'ga25x', 'nimrod', 'fd32', 'b17g', 'msb17', 'anm2', 'a6m2')   # a6m2: released in 1.9.15
-SHIP_GATED = ()     # pack-folder names of aircraft not released yet (ship gate, HOW_TO_RELEASE.md); the A6M2 ('a6m2') was here until 1.9.15
+OURS = ('b25h', 'ga25x', 'nimrod', 'fd32', 'b17g', 'msb17', 'anm2', 'a6m2', 'lf40')   # a6m2: released in 1.9.15; lf40: released in 1.9.16
+SHIP_GATED = ()     # pack-folder names of aircraft not released yet (ship gate, HOW_TO_RELEASE.md); the A6M2 ('a6m2') was here until 1.9.15 (the LF-40 was gated by FamilyBuild.ShipGated until 1.9.16)
 PLACEHOLDER_MAX = 4096      # a placeholder stub is a name and a few fields
 VC = re.compile(r'm_VertexCount: (\d+)')
 

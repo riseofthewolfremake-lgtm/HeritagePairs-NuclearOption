@@ -13,7 +13,7 @@ our aircraft by copying the settings of stock components onto our own objects (`
 `unity/Editor/*Build.cs`, from the Blueprinter placeholder copies of the stock prefabs) and then changing what our aircraft
 needs. What stays in the released pack from those copies:
 
-- **Particle effects:** 117 of the pack's 124 particle systems (1.9.15) are byte-identical to stock ones (`CopyParticle` in the build
+- **Particle effects:** 125 of the pack's 134 particle systems (1.9.16) are byte-identical to stock ones (`CopyParticle` in the build
   scripts): muzzle flash, muzzle smoke, contact sparks, wheel dust, sabots, ejection smoke, laser muzzle. They are parameter
   blocks of about 7 kB each, about 0.9 MB together; they hold no texture or mesh.
 - **Audio-source settings and material parameter blocks:** largely the stock values (among the materials, the glass and
@@ -64,6 +64,11 @@ of the emblems.
 The MSB-17 uses no new generated art: it reuses the B-17G's tiles and is otherwise procedural.
 The A6M2 Zero (1.9.15) uses no new generated art either: its model, liveries, markings, cockpit art and its own cockpit tiles are
 made by script; where it has no tile of its own it reuses the Nimrod Mk I's fal tiles (`assets/textures_nimrod`).
+The LF-40 Zero (1.9.16) uses no new generated art: its model, liveries, markings, propellers and weapon icon are made by script, and
+its surface tiles are the A6M2's script-made tiles or, where the A6M2 has none, the Nimrod Mk I's fal tiles (`assets/textures_nimrod`). Its
+propeller blade colours (one dark blade colour and one tip-band colour) are two median colours read as numbers, on the author's PC,
+from the game's own CI-22 propeller texture (`blender/lf40/build_textures_lf40.py`); no pixel of a game texture is in the repository
+or the pack.
 The 1.9.12 additions: the air-brake panels and the MSB-17 light strips are built by script and use no generated art. The four
 naval liveries are painted by script (pattern, colours, markings); the naval colours were taken as numbers from the colour
 statistics of the game's own naval liveries, and no pixel of a game texture is in them. Two AI-generated tiling dirt textures
@@ -114,10 +119,28 @@ font file is in this repository or in the pack, only the rendered text.
     `blender/a6m2/textures/make_cockpit_art_a6m2.py`, `blender/a6m2/textures/make_prop_tips_a6m2.py`, `unity/Editor/A6M2Build.cs`.
   - Scripts that render our model at the reference's camera angles or put the two side by side: `blender/a6m2/render_a6m2.py`,
     `blender/a6m2/render_liveries_a6m2.py`, `blender/a6m2/compose_r1.py`. They need the reference renders, which are not provided.
+- **LF-40 Zero (1.9.16).** The LF-40 is built on the A6M2's model: `blender/lf40/build_lf40.py` imports the A6M2 generators listed
+  above and changes the nose, propellers, canopy, cockpit, wings, gear details and stores, and `unity/Editor/LF40Build.cs` began as a
+  copy of `unity/Editor/A6M2Build.cs`. So the A6M2 entry above (the War Thunder A6M2 model and cockpit as a measured reference)
+  applies to the LF-40's outer shape as well. The LF-40's own files add no War Thunder numbers: no file under `blender/lf40` or
+  `LF40Build.cs` names War Thunder or opens a reference file. Its new shapes are our own, checked against the game's own aircraft
+  (FS-12, FS-20, CI-22, KR-67, T/A-30: shapes and colours measured at run time from the author's export of the game; nothing of
+  them is in the repository).
+
+## Game parts used by name (kitbashed)
+
+As for the other aircraft, the pack names these stock parts through Blueprinter placeholders and the game supplies them at load
+(listed here for the LF-40, whose cockpit is built mostly from them):
+
+- **LF-40 Zero (1.9.16):** the FS-12 control stick and throttle meshes (`fighter1_joystick`, `fighter1_throttle`) and the FS-12
+  cockpit panel art on our panels, the stock pilot and ejection seat, the stock tactical screen display (`tacScreenDisplay`), the
+  stock tail hook, the stock flare ejector and the stock EW-1 built-in radar jammer settings, the game's 30 mm round (Gun30mm) for
+  its cannon with the game's own 27 mm gun start / loop / stop sounds, stock navigation lights and gear lights, and the game's own
+  pylon stores (GPO-N, GPO-500, PAB-250LR, MMR-S3, IRM-S2, AGM-48, AGR-24, PAB-80LR).
 
 ## Names and insignia
 
-B-25 Mitchell, B-17 Flying Fortress, Hawker Nimrod, Mitsubishi A6M Zero, Nakajima Sakae, North American Aviation, Boeing, Wright, Curtiss-Wright, Rolls-Royce,
+B-25 Mitchell, B-17 Flying Fortress, Hawker Nimrod, Mitsubishi A6M Zero (also behind the LF-40 Zero's name and description), Nakajima Sakae, North American Aviation, Boeing, Wright, Curtiss-Wright, Rolls-Royce,
 Vickers, Hamilton Standard, Bendix, Sperry, Pioneer, Kollsman, Weston, Smiths and other names of real aircraft, engines,
 weapons, instruments and manufacturers are used only to identify historical subjects, in the documents, in source comments
 and as text on cockpit placards and dial faces. Historical serials and unit markings on the liveries are there for period accuracy, and so are the

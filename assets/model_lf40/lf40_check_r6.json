@@ -1,0 +1,2467 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "name": "LF-40 R6: table: 8 rows in menu order, BDF Gray Camo / Matte Gray / Temperate Camo / Navy Hex then PALA Desert Splinter / Desert Digital Camo / Matte Black / Navy Splinter, none shared, gloss as designed; FAILURE PATH: a shared row",
+   "ok": true,
+   "detail": "BDF Gray Camo, BDF Matte Gray, BDF Temperate Camo, BDF Navy Hex, PALA Desert Splinter, PALA Desert Digital Camo, PALA Matte Black, PALA Navy Splinter"
+  },
+  {
+   "name": "LF-40 R6: atlas guard: the texture manifest == this model's livery atlas, every livery / skin texture painted on it",
+   "ok": true,
+   "detail": "atlas 7c68ae4bdccc37d9 == manifest (38 paint parts, 14 textures) lf40_atlas_manifest.json"
+  },
+  {
+   "name": "LF-40 R6: UV sharing measured (faces built after the pack borrow UV): texels written by two faces > 10 mm apart (reported; the display rows judge it)",
+   "ok": true,
+   "detail": "24481 texels, worst 421.8 mm"
+  },
+  {
+   "name": "LF-40 R6: borrowed paint: sensor fairings, pylons and gun fairings carry the paint of the skin they sit on (their texels are the skin texels), taken from within 0.25 m of each face at 90 % of their samples (the camo continues onto the fitting); R6 attempt 3: the wing break / fold end faces likewise (their texels are skin texels), within 0.35 m at 90 %",
+   "ok": true,
+   "detail": {
+    "sensor_fairing": {
+     "samples": 720,
+     "p50_mm": 14.9,
+     "p90_mm": 38.3
+    },
+    "pylon": {
+     "samples": 20640,
+     "p50_mm": 94.5,
+     "p90_mm": 130.1
+    },
+    "gun30": {
+     "samples": 1584,
+     "p50_mm": 83.0,
+     "p90_mm": 126.1
+    },
+    "wing_end_faces": {
+     "samples": 2408,
+     "p50_mm": 40.3,
+     "p90_mm": 234.8
+    }
+   }
+  },
+  {
+   "name": "LF-40 R6: display bdf_graycamo: the baked texture shows the scheme at every paint face's own position (<= 0.4% off overall, <= 1% per changed zone)",
+   "ok": true,
+   "detail": "135/380553 off; zones canopy 0/83821, nose_intake_sensors 0/12042, belly_hook_slot 0/2062, pylons 58/29971, gun_fairings 0/1584, sensor_fairings 0/720; by group {'canopy': 0, 'sensor': 0, 'pylon': 0, 'gun': 0, 'wing': 126, 'fus': 0, 'vtail': 0, 'htail': 9, 'gear': 0}"
+  },
+  {
+   "name": "LF-40 R6: seams bdf_graycamo: no colour jump across a part break where the scheme is continuous (overall and per break)",
+   "ok": true,
+   "detail": "3/5490 jumps over 37 breaks; worst breaks [('flap_R | fus_center', [84, 3]), ('aileron_L | wing_inner_L', [4, 0]), ('aileron_L | wing_mid_L', [1, 0])] [(np.str_('flap_R'), np.str_('wing_C'), [0.707, -1.595, -0.482]), (np.str_('flap_R'), np.str_('wing_C'), [0.707, -1.585, -0.483])]"
+  },
+  {
+   "name": "LF-40 R6: display bdf_mattegray: the baked texture shows the scheme at every paint face's own position (<= 0.4% off overall, <= 1% per changed zone)",
+   "ok": true,
+   "detail": "33/380553 off; zones canopy 0/83821, nose_intake_sensors 0/12042, belly_hook_slot 0/2062, pylons 8/29971, gun_fairings 0/1584, sensor_fairings 0/720; by group {'canopy': 0, 'sensor': 0, 'pylon': 0, 'gun': 0, 'wing': 33, 'fus': 0, 'vtail': 0, 'htail': 0, 'gear': 0}"
+  },
+  {
+   "name": "LF-40 R6: seams bdf_mattegray: no colour jump across a part break where the scheme is continuous (overall and per break)",
+   "ok": true,
+   "detail": "0/5937 jumps over 37 breaks; worst breaks [('aileron_L | wing_inner_L', [4, 0]), ('aileron_L | wing_mid_L', [1, 0]), ('aileron_L | wing_tip_L', [2, 0])] []"
+  },
+  {
+   "name": "LF-40 R6: display bdf_temperate: the baked texture shows the scheme at every paint face's own position (<= 0.4% off overall, <= 1% per changed zone)",
+   "ok": true,
+   "detail": "98/380553 off; zones canopy 0/83821, nose_intake_sensors 0/12042, belly_hook_slot 0/2062, pylons 35/29971, gun_fairings 0/1584, sensor_fairings 0/720; by group {'canopy': 0, 'sensor': 0, 'pylon': 0, 'gun': 0, 'wing': 91, 'fus': 0, 'vtail': 0, 'htail': 7, 'gear': 0}"
+  },
+  {
+   "name": "LF-40 R6: seams bdf_temperate: no colour jump across a part break where the scheme is continuous (overall and per break)",
+   "ok": true,
+   "detail": "1/5770 jumps over 37 breaks; worst breaks [('aileron_R | wing_inner_R', [2, 1]), ('aileron_L | wing_inner_L', [4, 0]), ('aileron_L | wing_mid_L', [1, 0])] [(np.str_('aileron_R'), np.str_('wing_inner_R'), [2.212, -1.08, -0.211])]"
+  },
+  {
+   "name": "LF-40 R6: display bdf_navyhex: the baked texture shows the scheme at every paint face's own position (<= 0.4% off overall, <= 1% per changed zone)",
+   "ok": true,
+   "detail": "835/380553 off; zones canopy 0/83821, nose_intake_sensors 0/12042, belly_hook_slot 0/2062, pylons 0/29971, gun_fairings 0/1584, sensor_fairings 0/720; by group {'canopy': 0, 'sensor': 0, 'pylon': 0, 'gun': 0, 'wing': 749, 'fus': 53, 'vtail': 2, 'htail': 31, 'gear': 0}"
+  },
+  {
+   "name": "LF-40 R6: seams bdf_navyhex: no colour jump across a part break where the scheme is continuous (overall and per break)",
+   "ok": true,
+   "detail": "4/5128 jumps over 35 breaks; worst breaks [('aileron_R | wing_inner_R', [2, 1]), ('wing_inner_R | wing_mid_R', [440, 3]), ('aileron_L | wing_inner_L', [4, 0])] [(np.str_('aileron_R'), np.str_('wing_inner_R'), [2.212, -1.08, -0.211]), (np.str_('wing_inner_R'), np.str_('wing_mid_R'), [2.7, -0.92, -0.143])]"
+  },
+  {
+   "name": "LF-40 R6: display pala_desertsplinter: the baked texture shows the scheme at every paint face's own position (<= 0.4% off overall, <= 1% per changed zone)",
+   "ok": true,
+   "detail": "1120/380553 off (end faces scored at their own position instead: 1638); zones canopy 0/83821, nose_intake_sensors 0/12042, belly_hook_slot 0/2062, pylons 13/29971, gun_fairings 0/1584, sensor_fairings 0/720; by group {'canopy': 0, 'sensor': 0, 'pylon': 0, 'gun': 0, 'wing': 983, 'fus': 101, 'vtail': 2, 'htail': 34, 'gear': 0}"
+  },
+  {
+   "name": "LF-40 R6: seams pala_desertsplinter: no colour jump across a part break where the scheme is continuous (overall and per break)",
+   "ok": true,
+   "detail": "1/5168 jumps over 37 breaks; worst breaks [('flap_R | wing_inner_R', [132, 1]), ('aileron_L | wing_inner_L', [4, 0]), ('aileron_L | wing_mid_L', [1, 0])] [(np.str_('wing_inner_R'), np.str_('flap_R'), [2.22, -1.02, -0.344])]"
+  },
+  {
+   "name": "LF-40 R6: display pala_desertdigital: the baked texture shows the scheme at every paint face's own position (<= 0.4% off overall, <= 1% per changed zone)",
+   "ok": true,
+   "detail": "677/380553 off (end faces scored at their own position instead: 1129); zones canopy 0/83821, nose_intake_sensors 0/12042, belly_hook_slot 0/2062, pylons 10/29971, gun_fairings 0/1584, sensor_fairings 0/720; by group {'canopy': 0, 'sensor': 0, 'pylon': 0, 'gun': 0, 'wing': 615, 'fus': 38, 'vtail': 2, 'htail': 22, 'gear': 0}"
+  },
+  {
+   "name": "LF-40 R6: seams pala_desertdigital: no colour jump across a part break where the scheme is continuous (overall and per break)",
+   "ok": true,
+   "detail": "0/5730 jumps over 37 breaks; worst breaks [('aileron_L | wing_inner_L', [4, 0]), ('aileron_L | wing_mid_L', [1, 0]), ('aileron_L | wing_tip_L', [2, 0])] []"
+  },
+  {
+   "name": "LF-40 R6: display pala_matteblack: the baked texture shows the scheme at every paint face's own position (<= 0.4% off overall, <= 1% per changed zone)",
+   "ok": true,
+   "detail": "12/380553 off; zones canopy 0/83821, nose_intake_sensors 0/12042, belly_hook_slot 0/2062, pylons 1/29971, gun_fairings 0/1584, sensor_fairings 0/720; by group {'canopy': 0, 'sensor': 0, 'pylon': 0, 'gun': 0, 'wing': 12, 'fus': 0, 'vtail': 0, 'htail': 0, 'gear': 0}"
+  },
+  {
+   "name": "LF-40 R6: seams pala_matteblack: no colour jump across a part break where the scheme is continuous (overall and per break)",
+   "ok": true,
+   "detail": "0/5965 jumps over 37 breaks; worst breaks [('aileron_L | wing_inner_L', [4, 0]), ('aileron_L | wing_mid_L', [1, 0]), ('aileron_L | wing_tip_L', [2, 0])] []"
+  },
+  {
+   "name": "LF-40 R6: display pala_navysplinter: the baked texture shows the scheme at every paint face's own position (<= 0.4% off overall, <= 1% per changed zone)",
+   "ok": true,
+   "detail": "156/380553 off; zones canopy 0/83821, nose_intake_sensors 0/12042, belly_hook_slot 0/2062, pylons 24/29971, gun_fairings 0/1584, sensor_fairings 0/720; by group {'canopy': 0, 'sensor': 0, 'pylon': 0, 'gun': 0, 'wing': 147, 'fus': 0, 'vtail': 3, 'htail': 6, 'gear': 0}"
+  },
+  {
+   "name": "LF-40 R6: seams pala_navysplinter: no colour jump across a part break where the scheme is continuous (overall and per break)",
+   "ok": true,
+   "detail": "4/5272 jumps over 37 breaks; worst breaks [('aileron_L | wing_inner_L', [4, 2]), ('aileron_L | wing_tip_L', [2, 1]), ('flap_R | wing_inner_R', [131, 1])] [(np.str_('aileron_L'), np.str_('wing_inner_L'), [-2.219, -1.271, -0.259]), (np.str_('aileron_L'), np.str_('wing_inner_L'), [-2.212, -1.191, -0.239])]"
+  },
+  {
+   "name": "LF-40 R6: FAILURE PATH display: the texture shifted 3 texels (a UV mismatch) fails the display row (matte black and temperate)",
+   "ok": true,
+   "detail": "temperate 1204/380553; matte black 499/380553 (a near-uniform scheme hides a shift: the temperate camo shows it)"
+  },
+  {
+   "name": "LF-40 R6: FAILURE PATH seams pala_matteblack: light texels along every UV island edge (the GA-25X white tail seam) fail the seam / display rows",
+   "ok": true,
+   "detail": "seam jumps 1268/5965, display 131798/380553"
+  },
+  {
+   "name": "LF-40 R6: FAILURE PATH seams bdf_navyhex: light texels along every UV island edge (the GA-25X white tail seam) fail the seam / display rows",
+   "ok": true,
+   "detail": "seam jumps 441/5128, display 131566/380553"
+  },
+  {
+   "name": "LF-40 R6: FAILURE PATH seams: the left middle wing painted in its own frame (camo shifted 0.43 m: jumps at its breaks to the inner wing, tip, aileron) fails the seam row",
+   "ok": true,
+   "detail": "110/5168 jumps; its breaks {'aileron_L | wing_mid_L': [1, 1], 'wing_inner_L | wing_mid_L': [439, 108], 'wing_mid_L | wing_tip_L': [254, 0]}"
+  },
+  {
+   "name": "LF-40 R6: demarcation line DEMARC(y) steps <= 3.0 mm (10 mm stations, nose to tail, canopy / intake / sensors / hook slot included); FAILURE PATH: the line from the fuselage profile (30 % of the local height, the 2026-11-01 tail-seam cause) steps",
+   "ok": true,
+   "detail": "DEMARC worst 0.00 mm; profile line worst 289.8 mm"
+  },
+  {
+   "name": "LF-40 R6: demarcation pala_desertsplinter: baked fuselage-side texels agree with DEMARC (under below it) beyond one texel of the line (>= 99.9%), and the line measured on the texels (10 mm stations, each side) stays within 1.5 texels of DEMARC at 95 % of the stations",
+   "ok": true,
+   "detail": "229375/229375 agree; measured line (texel-quantised, 5.8 mm texels): {'L': {'stations': 475, 'dev_p95_mm': 3.66, 'dev_max_mm': 4.5}, 'R': {'stations': 475, 'dev_p95_mm': 3.88, 'dev_max_mm': 4.33}}"
+  },
+  {
+   "name": "LF-40 R6: demarcation pala_desertdigital: baked fuselage-side texels agree with DEMARC (under below it) beyond one texel of the line (>= 99.9%), and the line measured on the texels (10 mm stations, each side) stays within 1.5 texels of DEMARC at 95 % of the stations",
+   "ok": true,
+   "detail": "229375/229375 agree; measured line (texel-quantised, 5.8 mm texels): {'L': {'stations': 475, 'dev_p95_mm': 3.93, 'dev_max_mm': 4.72}, 'R': {'stations': 475, 'dev_p95_mm': 4.14, 'dev_max_mm': 4.77}}"
+  },
+  {
+   "name": "LF-40 R6: FAILURE PATH demarcation: a desert texture painted on the profile line fails the agreement row",
+   "ok": true,
+   "detail": "202089/229375"
+  },
+  {
+   "name": "LF-40 R6: keep-out: every marking texel >= 20 mm from a gear-down strip",
+   "ok": true,
+   "detail": "91.9 mm; 102124 marking texels"
+  },
+  {
+   "name": "LF-40 R6: keep-out FAILURE PATH: a marking 5 mm from a strip fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "LF-40 R6: hook (USER 2026-11-29): modern finish, no yellow tip: tailhook materials hook (satin dark grey) + hook_tip (bare steel), none yellow; FAILURE PATH: the A6M2 materials (hook + hookyellow)",
+   "ok": true,
+   "detail": "slots ['hook', 'hook_tip'], faces use ['hook', 'hook_tip']"
+  },
+  {
+   "name": "LF-40 R6: modern finishes (attempt 2): the materials seen from outside (well = gear-door insides / wheel wells / flap interiors / hook slot, well_dark, interior = inner skin, ck_dark, spinner) are neutral modern finishes, the spinner dark; FAILURE PATH: the A6M2 rows (aotake teal, cockpit green, chrome)",
+   "ok": true,
+   "detail": {
+    "got": {
+     "well": [
+      0.7,
+      0.71,
+      0.72,
+      0.1
+     ],
+     "well_dark": [
+      0.26,
+      0.265,
+      0.27,
+      0.1
+     ],
+     "interior": [
+      0.2,
+      0.205,
+      0.21,
+      0.1
+     ],
+     "ck_dark": [
+      0.14,
+      0.145,
+      0.15,
+      0.1
+     ],
+     "spinner": [
+      0.05,
+      0.05,
+      0.052,
+      0.0
+     ]
+    },
+    "users": {
+     "well": [
+      "flap_L",
+      "flap_R",
+      "fus_center",
+      "fus_rear",
+      "fus_tail",
+      "gear_main_L_strut",
+      "gear_main_R_strut",
+      "wing_inner_L"
+     ],
+     "well_dark": [
+      "fus_center"
+     ],
+     "interior": [
+      "fairing_back_L",
+      "fairing_back_R",
+      "fin",
+      "fus_center",
+      "fus_engine",
+      "fus_rear",
+      "fus_tail",
+      "stab_L"
+     ],
+     "ck_dark": [
+      "fus_center"
+     ],
+     "spinner": [
+      "prop_hub_aft",
+      "prop_hub_fwd"
+     ]
+    }
+   }
+  },
+  {
+   "name": "LF-40 R6: BDF Matte Gray near-uniform like the stock FS-12 matte gray: pattern luminance spread (p5-p95) <= 3 % over every paint texel; FAILURE PATH: the attempt-1 checker (#7C7B7B / #696869)",
+   "ok": true,
+   "detail": "spread 0.015 (attempt 1 0.073); baked plain-skin texels p5-p95 0.016 incl. panel lines / weathering"
+  },
+  {
+   "name": "LF-40 R6: splinter schemes: no near-black flecks (no pattern colour darker than luminance 0.16, 0 % of the paint texels); FAILURE PATH: the attempt-1 desert accent #1F1B1A",
+   "ok": true,
+   "detail": "dark share {'pala_desertsplinter': 0.0, 'pala_navysplinter': 0.0} (attempt 1 0.063); baked desert plain-skin texels < 0.14: 0.0000"
+  },
+  {
+   "name": "LF-40 R6: PALA mark: no dark block behind the three point triangles (the ring gaps show the paint); FAILURE PATH: the faction_marks blocks (attempt 1)",
+   "ok": true,
+   "detail": "black in the gaps 0.000 (with blocks 1.000)"
+  },
+  {
+   "name": "LF-40 R6: BDF Navy Hex: plain lower grey #535556 (brightness and cast, within 0.035) on >= 90 % of the lower texels off the panel lines, one upper grey; FAILURE PATHS: the attempt-1 texture (80b5f2b: no lower colour, two greys + patches) and the lower surfaces in the upper grey #5B6263",
+   "ok": true,
+   "detail": "872110 lower texels: 0.9995 the lower grey; attempt-1 texture 0.1801; upper grey there 0.0000"
+  },
+  {
+   "name": "LF-40 R6: PALA Desert Splinter shards (attempt 3): jagged triangles in random directions (edge length in the 4 most common of 18 directions <= 0.45), fragment median area within 1/2-2 x the stock FS-20 desert at the same scale, mixed sizes (p90/p10 >= 8); FAILURE PATH: the attempt-2 slab-cell quilt",
+   "ok": true,
+   "detail": {
+    "ours": {
+     "count": 79,
+     "area_p10": 0.0047,
+     "area_p50": 0.0196,
+     "area_p90": 0.0833,
+     "size_spread": 17.5654,
+     "tri_share": 0.2278,
+     "tri_median": 0.6579,
+     "solidity_median": 0.8222,
+     "top4": 0.2962,
+     "shares": [
+      0.489,
+      0.326,
+      0.185
+     ]
+    },
+    "stock": [
+     {
+      "crop": [
+       0,
+       640
+      ],
+      "top4": 0.363,
+      "area_p50": 0.0239,
+      "size_spread": 10.6
+     },
+     {
+      "crop": [
+       700,
+       640
+      ],
+      "top4": 0.374,
+      "area_p50": 0.0167,
+      "size_spread": 22.4
+     },
+     {
+      "crop": [
+       560,
+       160
+      ],
+      "top4": 0.376,
+      "area_p50": 0.0163,
+      "size_spread": 41.2
+     }
+    ],
+    "stock_median_area": 0.0167,
+    "attempt2": {
+     "top4": 0.815,
+     "area_p50": 0.0358
+    }
+   }
+  },
+  {
+   "name": "LF-40 R6: PALA Desert Splinter edges antialiased in the baked texture (>= 60% of the camo-edge texel pairs on the wing tops hold a blended texel: no texel staircase); FAILURE PATH: the same texels painted with the hard pattern (the attempt-2 bake)",
+   "ok": true,
+   "detail": "0.899 of 31410 edge pairs (hard 0.000 of 25457)"
+  },
+  {
+   "name": "LF-40 R6: BDF Navy Hex (R6fix) pattern vs the stock FS-20 Navy Hex at the same scale (14.9 mm per pixel, one pipeline): hexagon lattice of the near-black clusters and of all tones at the stock pitch (+- 20%), coherent (>= 0.4), three tones each within 0.08 of the stock shares, tone colours within 0.03 of the stock medians; FAILURE PATH: the f79ada6 row (axis-aligned 3D Voronoi, 2 tones)",
+   "ok": true,
+   "detail": {
+    "stock": {
+     "w_black": 0.1196,
+     "w_all": 0.1181,
+     "score": 0.513,
+     "shares": [
+      0.4956,
+      0.3587,
+      0.1456
+     ],
+     "medians": [
+      "#273946",
+      "#526568",
+      "#191819"
+     ]
+    },
+    "ours": {
+     "w_black": 0.1196,
+     "w_all": 0.1196,
+     "score": [
+      0.836,
+      0.854
+     ],
+     "shares": [
+      0.465,
+      0.3723,
+      0.1627
+     ],
+     "tone_d": [
+      0.004,
+      0.004,
+      0.004
+     ]
+    },
+    "attempt3": {
+     "w_black": null,
+     "w_all": 0.2686,
+     "score": 0.285,
+     "shares": [
+      0.2751,
+      0.7249,
+      0.0
+     ],
+     "colour_d": [
+      0.035,
+      0.016
+     ]
+    }
+   }
+  },
+  {
+   "name": "LF-40 R6: BDF Navy Hex (R6fix) cell edges in three directions 60 deg apart (flat patch, 5 mm per pixel): f60 >= 0.6, f60 - f90 >= 0.15; FAILURE PATH: the f79ada6 row (stair steps along the axes)",
+   "ok": true,
+   "detail": {
+    "ours": [
+     0.832,
+     0.321
+    ],
+    "attempt3": [
+     0.442,
+     0.514
+    ]
+   }
+  },
+  {
+   "name": "LF-40 R6: BDF Navy Hex (R6fix) BAKED texture: hexagon pitch / coherence on the wing tops resampled to the plan view at 14.9 mm per pixel, tone shares over every camo texel of the aircraft, the same gate against the stock; FAILURE PATH: the f79ada6 texture (same atlas, same resampling)",
+   "ok": true,
+   "detail": {
+    "baked": {
+     "w_black": 0.1196,
+     "w_all": 0.1196,
+     "score": [
+      0.766,
+      0.744
+     ],
+     "shares": [
+      0.5042,
+      0.3486,
+      0.1472
+     ],
+     "wing_shares": [
+      0.4766,
+      0.3376,
+      0.1857
+     ],
+     "windows": 5,
+     "camo_px": 59372,
+     "camo_texels": 1173170
+    },
+    "f79ada6": {
+     "w_black": null,
+     "w_all": 0.1777,
+     "score": 0.615,
+     "shares": [
+      0.3116,
+      0.6884,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "LF-40 R6: BDF Navy Hex (R6fix) tone thresholds are current: recomputed from the camo texels of this bake (quantiles over the aircraft surface) == the scheme row within 1e-4, the aircraft then shows the design shares within 0.01; FAILURE PATH: thresholds from a 24 m flat patch miss the shares by > 0.05 on this aircraft",
+   "ok": true,
+   "detail": {
+    "row": [
+     0.502849,
+     0.640425
+    ],
+    "recomputed": [
+     0.502849,
+     0.640425
+    ],
+    "shares": [
+     0.5001,
+     0.3498,
+     0.1501
+    ],
+    "patch_threshold_shares": [
+     0.5618,
+     0.2747,
+     0.1635
+    ],
+    "texels": 1173170
+   }
+  },
+  {
+   "name": "LF-40 R6: BDF Navy Hex (R6fix) cell edges antialiased in the baked texture (>= 60% of the tone-edge texel pairs on the wing tops hold a blended texel); FAILURE PATH: the same texels painted with the hard pattern",
+   "ok": true,
+   "detail": "0.892 of 18890 edge pairs (hard 0.000 of 16772)"
+  }
+ ],
+ "results": {
+  "display": {
+   "bdf_graycamo": {
+    "samples": 380553,
+    "bad": 135,
+    "borrowed_samples": 25352,
+    "zones": {
+     "canopy": {
+      "samples": 83821,
+      "bad": 0
+     },
+     "nose_intake_sensors": {
+      "samples": 12042,
+      "bad": 0
+     },
+     "belly_hook_slot": {
+      "samples": 2062,
+      "bad": 0
+     },
+     "pylons": {
+      "samples": 29971,
+      "bad": 58
+     },
+     "gun_fairings": {
+      "samples": 1584,
+      "bad": 0
+     },
+     "sensor_fairings": {
+      "samples": 720,
+      "bad": 0
+     }
+    },
+    "bad_by_group": {
+     "canopy": 0,
+     "sensor": 0,
+     "pylon": 0,
+     "gun": 0,
+     "wing": 126,
+     "fus": 0,
+     "vtail": 0,
+     "htail": 9,
+     "gear": 0
+    },
+    "bad_end_faces_own_position": null
+   },
+   "bdf_mattegray": {
+    "samples": 380553,
+    "bad": 33,
+    "borrowed_samples": 25352,
+    "zones": {
+     "canopy": {
+      "samples": 83821,
+      "bad": 0
+     },
+     "nose_intake_sensors": {
+      "samples": 12042,
+      "bad": 0
+     },
+     "belly_hook_slot": {
+      "samples": 2062,
+      "bad": 0
+     },
+     "pylons": {
+      "samples": 29971,
+      "bad": 8
+     },
+     "gun_fairings": {
+      "samples": 1584,
+      "bad": 0
+     },
+     "sensor_fairings": {
+      "samples": 720,
+      "bad": 0
+     }
+    },
+    "bad_by_group": {
+     "canopy": 0,
+     "sensor": 0,
+     "pylon": 0,
+     "gun": 0,
+     "wing": 33,
+     "fus": 0,
+     "vtail": 0,
+     "htail": 0,
+     "gear": 0
+    },
+    "bad_end_faces_own_position": null
+   },
+   "bdf_temperate": {
+    "samples": 380553,
+    "bad": 98,
+    "borrowed_samples": 25352,
+    "zones": {
+     "canopy": {
+      "samples": 83821,
+      "bad": 0
+     },
+     "nose_intake_sensors": {
+      "samples": 12042,
+      "bad": 0
+     },
+     "belly_hook_slot": {
+      "samples": 2062,
+      "bad": 0
+     },
+     "pylons": {
+      "samples": 29971,
+      "bad": 35
+     },
+     "gun_fairings": {
+      "samples": 1584,
+      "bad": 0
+     },
+     "sensor_fairings": {
+      "samples": 720,
+      "bad": 0
+     }
+    },
+    "bad_by_group": {
+     "canopy": 0,
+     "sensor": 0,
+     "pylon": 0,
+     "gun": 0,
+     "wing": 91,
+     "fus": 0,
+     "vtail": 0,
+     "htail": 7,
+     "gear": 0
+    },
+    "bad_end_faces_own_position": null
+   },
+   "bdf_navyhex": {
+    "samples": 380553,
+    "bad": 835,
+    "borrowed_samples": 25352,
+    "zones": {
+     "canopy": {
+      "samples": 83821,
+      "bad": 0
+     },
+     "nose_intake_sensors": {
+      "samples": 12042,
+      "bad": 0
+     },
+     "belly_hook_slot": {
+      "samples": 2062,
+      "bad": 0
+     },
+     "pylons": {
+      "samples": 29971,
+      "bad": 0
+     },
+     "gun_fairings": {
+      "samples": 1584,
+      "bad": 0
+     },
+     "sensor_fairings": {
+      "samples": 720,
+      "bad": 0
+     }
+    },
+    "bad_by_group": {
+     "canopy": 0,
+     "sensor": 0,
+     "pylon": 0,
+     "gun": 0,
+     "wing": 749,
+     "fus": 53,
+     "vtail": 2,
+     "htail": 31,
+     "gear": 0
+    },
+    "bad_end_faces_own_position": null
+   },
+   "pala_desertsplinter": {
+    "samples": 380553,
+    "bad": 1120,
+    "borrowed_samples": 25352,
+    "zones": {
+     "canopy": {
+      "samples": 83821,
+      "bad": 0
+     },
+     "nose_intake_sensors": {
+      "samples": 12042,
+      "bad": 0
+     },
+     "belly_hook_slot": {
+      "samples": 2062,
+      "bad": 0
+     },
+     "pylons": {
+      "samples": 29971,
+      "bad": 13
+     },
+     "gun_fairings": {
+      "samples": 1584,
+      "bad": 0
+     },
+     "sensor_fairings": {
+      "samples": 720,
+      "bad": 0
+     }
+    },
+    "bad_by_group": {
+     "canopy": 0,
+     "sensor": 0,
+     "pylon": 0,
+     "gun": 0,
+     "wing": 983,
+     "fus": 101,
+     "vtail": 2,
+     "htail": 34,
+     "gear": 0
+    },
+    "bad_end_faces_own_position": 1638
+   },
+   "pala_desertdigital": {
+    "samples": 380553,
+    "bad": 677,
+    "borrowed_samples": 25352,
+    "zones": {
+     "canopy": {
+      "samples": 83821,
+      "bad": 0
+     },
+     "nose_intake_sensors": {
+      "samples": 12042,
+      "bad": 0
+     },
+     "belly_hook_slot": {
+      "samples": 2062,
+      "bad": 0
+     },
+     "pylons": {
+      "samples": 29971,
+      "bad": 10
+     },
+     "gun_fairings": {
+      "samples": 1584,
+      "bad": 0
+     },
+     "sensor_fairings": {
+      "samples": 720,
+      "bad": 0
+     }
+    },
+    "bad_by_group": {
+     "canopy": 0,
+     "sensor": 0,
+     "pylon": 0,
+     "gun": 0,
+     "wing": 615,
+     "fus": 38,
+     "vtail": 2,
+     "htail": 22,
+     "gear": 0
+    },
+    "bad_end_faces_own_position": 1129
+   },
+   "pala_matteblack": {
+    "samples": 380553,
+    "bad": 12,
+    "borrowed_samples": 25352,
+    "zones": {
+     "canopy": {
+      "samples": 83821,
+      "bad": 0
+     },
+     "nose_intake_sensors": {
+      "samples": 12042,
+      "bad": 0
+     },
+     "belly_hook_slot": {
+      "samples": 2062,
+      "bad": 0
+     },
+     "pylons": {
+      "samples": 29971,
+      "bad": 1
+     },
+     "gun_fairings": {
+      "samples": 1584,
+      "bad": 0
+     },
+     "sensor_fairings": {
+      "samples": 720,
+      "bad": 0
+     }
+    },
+    "bad_by_group": {
+     "canopy": 0,
+     "sensor": 0,
+     "pylon": 0,
+     "gun": 0,
+     "wing": 12,
+     "fus": 0,
+     "vtail": 0,
+     "htail": 0,
+     "gear": 0
+    },
+    "bad_end_faces_own_position": null
+   },
+   "pala_navysplinter": {
+    "samples": 380553,
+    "bad": 156,
+    "borrowed_samples": 25352,
+    "zones": {
+     "canopy": {
+      "samples": 83821,
+      "bad": 0
+     },
+     "nose_intake_sensors": {
+      "samples": 12042,
+      "bad": 0
+     },
+     "belly_hook_slot": {
+      "samples": 2062,
+      "bad": 0
+     },
+     "pylons": {
+      "samples": 29971,
+      "bad": 24
+     },
+     "gun_fairings": {
+      "samples": 1584,
+      "bad": 0
+     },
+     "sensor_fairings": {
+      "samples": 720,
+      "bad": 0
+     }
+    },
+    "bad_by_group": {
+     "canopy": 0,
+     "sensor": 0,
+     "pylon": 0,
+     "gun": 0,
+     "wing": 147,
+     "fus": 0,
+     "vtail": 3,
+     "htail": 6,
+     "gear": 0
+    },
+    "bad_end_faces_own_position": null
+   }
+  },
+  "seams": {
+   "bdf_graycamo": {
+    "pairs": 5490,
+    "jumps": 3,
+    "breaks": {
+     "aileron_L | wing_inner_L": [
+      4,
+      0
+     ],
+     "aileron_L | wing_mid_L": [
+      1,
+      0
+     ],
+     "aileron_L | wing_tip_L": [
+      2,
+      0
+     ],
+     "aileron_R | flap_R": [
+      4,
+      0
+     ],
+     "aileron_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_mid_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_tip_R": [
+      1,
+      0
+     ],
+     "canopy_hood | fus_center": [
+      111,
+      0
+     ],
+     "canopy_rear | fus_center": [
+      323,
+      0
+     ],
+     "canopy_windscreen | fus_center": [
+      32,
+      0
+     ],
+     "elevator_L | stab_L": [
+      35,
+      0
+     ],
+     "elevator_R | stab_R": [
+      23,
+      0
+     ],
+     "fin | fus_tail": [
+      6,
+      0
+     ],
+     "flap_L | fus_center": [
+      83,
+      0
+     ],
+     "flap_L | wing_inner_L": [
+      111,
+      0
+     ],
+     "flap_R | fus_center": [
+      84,
+      3
+     ],
+     "flap_R | wing_inner_R": [
+      123,
+      0
+     ],
+     "fus_center | fus_engine": [
+      545,
+      0
+     ],
+     "fus_center | fus_rear": [
+      381,
+      0
+     ],
+     "fus_center | gear_door_L": [
+      21,
+      0
+     ],
+     "fus_center | gear_door_R": [
+      26,
+      0
+     ],
+     "fus_center | sensor_fairing_L": [
+      53,
+      0
+     ],
+     "fus_center | sensor_fairing_R": [
+      48,
+      0
+     ],
+     "fus_center | wing_inner_L": [
+      610,
+      0
+     ],
+     "fus_center | wing_inner_R": [
+      621,
+      0
+     ],
+     "fus_engine | sensor_fairing_L": [
+      44,
+      0
+     ],
+     "fus_engine | sensor_fairing_R": [
+      59,
+      0
+     ],
+     "fus_rear | fus_tail": [
+      402,
+      0
+     ],
+     "gun30_L | wing_inner_L": [
+      6,
+      0
+     ],
+     "gun30_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "stab_L | stab_R": [
+      320,
+      0
+     ],
+     "wing_fold_L | wing_tip_L": [
+      6,
+      0
+     ],
+     "wing_fold_R | wing_tip_R": [
+      10,
+      0
+     ],
+     "wing_inner_L | wing_mid_L": [
+      441,
+      0
+     ],
+     "wing_inner_R | wing_mid_R": [
+      438,
+      0
+     ],
+     "wing_mid_L | wing_tip_L": [
+      253,
+      0
+     ],
+     "wing_mid_R | wing_tip_R": [
+      257,
+      0
+     ]
+    },
+    "examples": [
+     [
+      "flap_R",
+      "wing_C",
+      [
+       0.707,
+       -1.595,
+       -0.482
+      ]
+     ],
+     [
+      "flap_R",
+      "wing_C",
+      [
+       0.707,
+       -1.585,
+       -0.483
+      ]
+     ],
+     [
+      "flap_R",
+      "wing_C",
+      [
+       0.707,
+       -1.576,
+       -0.484
+      ]
+     ]
+    ]
+   },
+   "bdf_mattegray": {
+    "pairs": 5937,
+    "jumps": 0,
+    "breaks": {
+     "aileron_L | wing_inner_L": [
+      4,
+      0
+     ],
+     "aileron_L | wing_mid_L": [
+      1,
+      0
+     ],
+     "aileron_L | wing_tip_L": [
+      2,
+      0
+     ],
+     "aileron_R | flap_R": [
+      4,
+      0
+     ],
+     "aileron_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_mid_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_tip_R": [
+      1,
+      0
+     ],
+     "canopy_hood | fus_center": [
+      334,
+      0
+     ],
+     "canopy_rear | fus_center": [
+      409,
+      0
+     ],
+     "canopy_windscreen | fus_center": [
+      91,
+      0
+     ],
+     "elevator_L | stab_L": [
+      35,
+      0
+     ],
+     "elevator_R | stab_R": [
+      25,
+      0
+     ],
+     "fin | fus_tail": [
+      7,
+      0
+     ],
+     "flap_L | fus_center": [
+      85,
+      0
+     ],
+     "flap_L | wing_inner_L": [
+      118,
+      0
+     ],
+     "flap_R | fus_center": [
+      86,
+      0
+     ],
+     "flap_R | wing_inner_R": [
+      132,
+      0
+     ],
+     "fus_center | fus_engine": [
+      557,
+      0
+     ],
+     "fus_center | fus_rear": [
+      392,
+      0
+     ],
+     "fus_center | gear_door_L": [
+      21,
+      0
+     ],
+     "fus_center | gear_door_R": [
+      27,
+      0
+     ],
+     "fus_center | sensor_fairing_L": [
+      52,
+      0
+     ],
+     "fus_center | sensor_fairing_R": [
+      48,
+      0
+     ],
+     "fus_center | wing_inner_L": [
+      613,
+      0
+     ],
+     "fus_center | wing_inner_R": [
+      625,
+      0
+     ],
+     "fus_engine | sensor_fairing_L": [
+      52,
+      0
+     ],
+     "fus_engine | sensor_fairing_R": [
+      63,
+      0
+     ],
+     "fus_rear | fus_tail": [
+      402,
+      0
+     ],
+     "gun30_L | wing_inner_L": [
+      6,
+      0
+     ],
+     "gun30_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "stab_L | stab_R": [
+      320,
+      0
+     ],
+     "wing_fold_L | wing_tip_L": [
+      5,
+      0
+     ],
+     "wing_fold_R | wing_tip_R": [
+      11,
+      0
+     ],
+     "wing_inner_L | wing_mid_L": [
+      448,
+      0
+     ],
+     "wing_inner_R | wing_mid_R": [
+      445,
+      0
+     ],
+     "wing_mid_L | wing_tip_L": [
+      253,
+      0
+     ],
+     "wing_mid_R | wing_tip_R": [
+      257,
+      0
+     ]
+    },
+    "examples": []
+   },
+   "bdf_temperate": {
+    "pairs": 5770,
+    "jumps": 1,
+    "breaks": {
+     "aileron_L | wing_inner_L": [
+      4,
+      0
+     ],
+     "aileron_L | wing_mid_L": [
+      1,
+      0
+     ],
+     "aileron_L | wing_tip_L": [
+      2,
+      0
+     ],
+     "aileron_R | flap_R": [
+      4,
+      0
+     ],
+     "aileron_R | wing_inner_R": [
+      2,
+      1
+     ],
+     "aileron_R | wing_mid_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_tip_R": [
+      1,
+      0
+     ],
+     "canopy_hood | fus_center": [
+      253,
+      0
+     ],
+     "canopy_rear | fus_center": [
+      401,
+      0
+     ],
+     "canopy_windscreen | fus_center": [
+      21,
+      0
+     ],
+     "elevator_L | stab_L": [
+      35,
+      0
+     ],
+     "elevator_R | stab_R": [
+      25,
+      0
+     ],
+     "fin | fus_tail": [
+      7,
+      0
+     ],
+     "flap_L | fus_center": [
+      85,
+      0
+     ],
+     "flap_L | wing_inner_L": [
+      118,
+      0
+     ],
+     "flap_R | fus_center": [
+      83,
+      0
+     ],
+     "flap_R | wing_inner_R": [
+      122,
+      0
+     ],
+     "fus_center | fus_engine": [
+      556,
+      0
+     ],
+     "fus_center | fus_rear": [
+      392,
+      0
+     ],
+     "fus_center | gear_door_L": [
+      21,
+      0
+     ],
+     "fus_center | gear_door_R": [
+      27,
+      0
+     ],
+     "fus_center | sensor_fairing_L": [
+      53,
+      0
+     ],
+     "fus_center | sensor_fairing_R": [
+      48,
+      0
+     ],
+     "fus_center | wing_inner_L": [
+      614,
+      0
+     ],
+     "fus_center | wing_inner_R": [
+      626,
+      0
+     ],
+     "fus_engine | sensor_fairing_L": [
+      52,
+      0
+     ],
+     "fus_engine | sensor_fairing_R": [
+      63,
+      0
+     ],
+     "fus_rear | fus_tail": [
+      402,
+      0
+     ],
+     "gun30_L | wing_inner_L": [
+      6,
+      0
+     ],
+     "gun30_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "stab_L | stab_R": [
+      320,
+      0
+     ],
+     "wing_fold_L | wing_tip_L": [
+      5,
+      0
+     ],
+     "wing_fold_R | wing_tip_R": [
+      11,
+      0
+     ],
+     "wing_inner_L | wing_mid_L": [
+      449,
+      0
+     ],
+     "wing_inner_R | wing_mid_R": [
+      443,
+      0
+     ],
+     "wing_mid_L | wing_tip_L": [
+      253,
+      0
+     ],
+     "wing_mid_R | wing_tip_R": [
+      261,
+      0
+     ]
+    },
+    "examples": [
+     [
+      "aileron_R",
+      "wing_inner_R",
+      [
+       2.212,
+       -1.08,
+       -0.211
+      ]
+     ]
+    ]
+   },
+   "bdf_navyhex": {
+    "pairs": 5128,
+    "jumps": 4,
+    "breaks": {
+     "aileron_L | wing_inner_L": [
+      4,
+      0
+     ],
+     "aileron_L | wing_mid_L": [
+      1,
+      0
+     ],
+     "aileron_L | wing_tip_L": [
+      2,
+      0
+     ],
+     "aileron_R | flap_R": [
+      4,
+      0
+     ],
+     "aileron_R | wing_inner_R": [
+      2,
+      1
+     ],
+     "aileron_R | wing_mid_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_tip_R": [
+      1,
+      0
+     ],
+     "canopy_hood | fus_center": [
+      75,
+      0
+     ],
+     "elevator_L | stab_L": [
+      35,
+      0
+     ],
+     "elevator_R | stab_R": [
+      25,
+      0
+     ],
+     "fin | fus_tail": [
+      3,
+      0
+     ],
+     "flap_L | fus_center": [
+      85,
+      0
+     ],
+     "flap_L | wing_inner_L": [
+      119,
+      0
+     ],
+     "flap_R | fus_center": [
+      86,
+      0
+     ],
+     "flap_R | wing_inner_R": [
+      132,
+      0
+     ],
+     "fus_center | fus_engine": [
+      547,
+      0
+     ],
+     "fus_center | fus_rear": [
+      388,
+      0
+     ],
+     "fus_center | gear_door_L": [
+      21,
+      0
+     ],
+     "fus_center | gear_door_R": [
+      27,
+      0
+     ],
+     "fus_center | sensor_fairing_L": [
+      48,
+      0
+     ],
+     "fus_center | sensor_fairing_R": [
+      48,
+      0
+     ],
+     "fus_center | wing_inner_L": [
+      614,
+      0
+     ],
+     "fus_center | wing_inner_R": [
+      627,
+      0
+     ],
+     "fus_engine | sensor_fairing_L": [
+      48,
+      0
+     ],
+     "fus_engine | sensor_fairing_R": [
+      61,
+      0
+     ],
+     "fus_rear | fus_tail": [
+      378,
+      0
+     ],
+     "gun30_L | wing_inner_L": [
+      6,
+      0
+     ],
+     "gun30_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "stab_L | stab_R": [
+      320,
+      0
+     ],
+     "wing_fold_L | wing_tip_L": [
+      6,
+      0
+     ],
+     "wing_fold_R | wing_tip_R": [
+      11,
+      0
+     ],
+     "wing_inner_L | wing_mid_L": [
+      450,
+      0
+     ],
+     "wing_inner_R | wing_mid_R": [
+      440,
+      3
+     ],
+     "wing_mid_L | wing_tip_L": [
+      253,
+      0
+     ],
+     "wing_mid_R | wing_tip_R": [
+      257,
+      0
+     ]
+    },
+    "examples": [
+     [
+      "aileron_R",
+      "wing_inner_R",
+      [
+       2.212,
+       -1.08,
+       -0.211
+      ]
+     ],
+     [
+      "wing_inner_R",
+      "wing_mid_R",
+      [
+       2.7,
+       -0.92,
+       -0.143
+      ]
+     ],
+     [
+      "wing_inner_R",
+      "wing_mid_R",
+      [
+       2.701,
+       -0.919,
+       -0.143
+      ]
+     ],
+     [
+      "wing_inner_R",
+      "wing_mid_R",
+      [
+       2.704,
+       -0.921,
+       -0.142
+      ]
+     ]
+    ]
+   },
+   "pala_desertsplinter": {
+    "pairs": 5168,
+    "jumps": 1,
+    "breaks": {
+     "aileron_L | wing_inner_L": [
+      4,
+      0
+     ],
+     "aileron_L | wing_mid_L": [
+      1,
+      0
+     ],
+     "aileron_L | wing_tip_L": [
+      2,
+      0
+     ],
+     "aileron_R | flap_R": [
+      4,
+      0
+     ],
+     "aileron_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_mid_R": [
+      1,
+      0
+     ],
+     "aileron_R | wing_tip_R": [
+      1,
+      0
+     ],
+     "canopy_hood | fus_center": [
+      62,
+      0
+     ],
+     "canopy_rear | fus_center": [
+      51,
+      0
+     ],
+     "canopy_windscreen | fus_center": [
+      30,
+      0
+     ],
+     "elevator_L | stab_L": [
+      35,
+      0
+     ],
+     "elevator_R | stab_R": [
+      25,
+      0
+     ],
+     "fin | fus_tail": [
+      7,
+      0
+     ],
+     "flap_L | fus_center": [
+      85,
+      0
+     ],
+     "flap_L | wing_inner_L": [
+      118,
+      0
+     ],
+     "flap_R | fus_center": [
+      86,
+      0
+     ],
+     "flap_R | wing_inner_R": [
+      132,
+      1
+     ],
+     "fus_center | fus_engine": [
+      544,
+      0
+     ],
+     "fus_center | fus_rear": [
+      391,
+      0
+     ],
+     "fus_center | gear_door_L": [
+      21,
+      0
+     ],
+     "fus_center | gear_door_R": [
+      27,
+      0
+     ],
+     "fus_center | sensor_fairing_L": [
+      52,
+      0
+     ],
+     "fus_center | sensor_fairing_R": [
+      48,
+      0
+     ],
+     "fus_center | wing_inner_L": [
+      599,
+      0
+     ],
+     "fus_center | wing_inner_R": [
+      610,
+      0
+     ],
+     "fus_engine | sensor_fairing_L": [
+      50,
+      0
+     ],
+     "fus_engine | sensor_fairing_R": [
+      59,
+      0
+     ],
+     "fus_rear | fus_tail": [
+      395,
+      0
+     ],
+     "gun30_L | wing_inner_L": [
+      6,
+      0
+     ],
+     "gun30_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "stab_L | stab_R": [
+      315,
+      0
+     ],
+     "wing_fold_L | wing_tip_L": [
+      5,
+      0
+     ],
+     "wing_fold_R | wing_tip_R": [
+      11,
+      0
+     ],
+     "wing_inner_L | wing_mid_L": [
+      439,
+      0
+     ],
+     "wing_inner_R | wing_mid_R": [
+      431,
+      0
+     ],
+     "wing_mid_L | wing_tip_L": [
+      254,
+      0
+     ],
+     "wing_mid_R | wing_tip_R": [
+      263,
+      0
+     ]
+    },
+    "examples": [
+     [
+      "wing_inner_R",
+      "flap_R",
+      [
+       2.22,
+       -1.02,
+       -0.344
+      ]
+     ]
+    ]
+   },
+   "pala_desertdigital": {
+    "pairs": 5730,
+    "jumps": 0,
+    "breaks": {
+     "aileron_L | wing_inner_L": [
+      4,
+      0
+     ],
+     "aileron_L | wing_mid_L": [
+      1,
+      0
+     ],
+     "aileron_L | wing_tip_L": [
+      2,
+      0
+     ],
+     "aileron_R | flap_R": [
+      4,
+      0
+     ],
+     "aileron_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_mid_R": [
+      1,
+      0
+     ],
+     "aileron_R | wing_tip_R": [
+      1,
+      0
+     ],
+     "canopy_hood | fus_center": [
+      258,
+      0
+     ],
+     "canopy_rear | fus_center": [
+      301,
+      0
+     ],
+     "canopy_windscreen | fus_center": [
+      76,
+      0
+     ],
+     "elevator_L | stab_L": [
+      35,
+      0
+     ],
+     "elevator_R | stab_R": [
+      25,
+      0
+     ],
+     "fin | fus_tail": [
+      7,
+      0
+     ],
+     "flap_L | fus_center": [
+      85,
+      0
+     ],
+     "flap_L | wing_inner_L": [
+      118,
+      0
+     ],
+     "flap_R | fus_center": [
+      86,
+      0
+     ],
+     "flap_R | wing_inner_R": [
+      132,
+      0
+     ],
+     "fus_center | fus_engine": [
+      554,
+      0
+     ],
+     "fus_center | fus_rear": [
+      392,
+      0
+     ],
+     "fus_center | gear_door_L": [
+      21,
+      0
+     ],
+     "fus_center | gear_door_R": [
+      27,
+      0
+     ],
+     "fus_center | sensor_fairing_L": [
+      51,
+      0
+     ],
+     "fus_center | sensor_fairing_R": [
+      48,
+      0
+     ],
+     "fus_center | wing_inner_L": [
+      611,
+      0
+     ],
+     "fus_center | wing_inner_R": [
+      624,
+      0
+     ],
+     "fus_engine | sensor_fairing_L": [
+      44,
+      0
+     ],
+     "fus_engine | sensor_fairing_R": [
+      62,
+      0
+     ],
+     "fus_rear | fus_tail": [
+      401,
+      0
+     ],
+     "gun30_L | wing_inner_L": [
+      6,
+      0
+     ],
+     "gun30_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "stab_L | stab_R": [
+      320,
+      0
+     ],
+     "wing_fold_L | wing_tip_L": [
+      5,
+      0
+     ],
+     "wing_fold_R | wing_tip_R": [
+      11,
+      0
+     ],
+     "wing_inner_L | wing_mid_L": [
+      446,
+      0
+     ],
+     "wing_inner_R | wing_mid_R": [
+      443,
+      0
+     ],
+     "wing_mid_L | wing_tip_L": [
+      259,
+      0
+     ],
+     "wing_mid_R | wing_tip_R": [
+      265,
+      0
+     ]
+    },
+    "examples": []
+   },
+   "pala_matteblack": {
+    "pairs": 5965,
+    "jumps": 0,
+    "breaks": {
+     "aileron_L | wing_inner_L": [
+      4,
+      0
+     ],
+     "aileron_L | wing_mid_L": [
+      1,
+      0
+     ],
+     "aileron_L | wing_tip_L": [
+      2,
+      0
+     ],
+     "aileron_R | flap_R": [
+      4,
+      0
+     ],
+     "aileron_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_mid_R": [
+      1,
+      0
+     ],
+     "aileron_R | wing_tip_R": [
+      1,
+      0
+     ],
+     "canopy_hood | fus_center": [
+      334,
+      0
+     ],
+     "canopy_rear | fus_center": [
+      409,
+      0
+     ],
+     "canopy_windscreen | fus_center": [
+      91,
+      0
+     ],
+     "elevator_L | stab_L": [
+      35,
+      0
+     ],
+     "elevator_R | stab_R": [
+      25,
+      0
+     ],
+     "fin | fus_tail": [
+      7,
+      0
+     ],
+     "flap_L | fus_center": [
+      85,
+      0
+     ],
+     "flap_L | wing_inner_L": [
+      119,
+      0
+     ],
+     "flap_R | fus_center": [
+      86,
+      0
+     ],
+     "flap_R | wing_inner_R": [
+      132,
+      0
+     ],
+     "fus_center | fus_engine": [
+      557,
+      0
+     ],
+     "fus_center | fus_rear": [
+      392,
+      0
+     ],
+     "fus_center | gear_door_L": [
+      21,
+      0
+     ],
+     "fus_center | gear_door_R": [
+      27,
+      0
+     ],
+     "fus_center | sensor_fairing_L": [
+      53,
+      0
+     ],
+     "fus_center | sensor_fairing_R": [
+      48,
+      0
+     ],
+     "fus_center | wing_inner_L": [
+      614,
+      0
+     ],
+     "fus_center | wing_inner_R": [
+      626,
+      0
+     ],
+     "fus_engine | sensor_fairing_L": [
+      52,
+      0
+     ],
+     "fus_engine | sensor_fairing_R": [
+      63,
+      0
+     ],
+     "fus_rear | fus_tail": [
+      403,
+      0
+     ],
+     "gun30_L | wing_inner_L": [
+      6,
+      0
+     ],
+     "gun30_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "stab_L | stab_R": [
+      320,
+      0
+     ],
+     "wing_fold_L | wing_tip_L": [
+      6,
+      0
+     ],
+     "wing_fold_R | wing_tip_R": [
+      11,
+      0
+     ],
+     "wing_inner_L | wing_mid_L": [
+      451,
+      0
+     ],
+     "wing_inner_R | wing_mid_R": [
+      446,
+      0
+     ],
+     "wing_mid_L | wing_tip_L": [
+      261,
+      0
+     ],
+     "wing_mid_R | wing_tip_R": [
+      268,
+      0
+     ]
+    },
+    "examples": []
+   },
+   "pala_navysplinter": {
+    "pairs": 5272,
+    "jumps": 4,
+    "breaks": {
+     "aileron_L | wing_inner_L": [
+      4,
+      2
+     ],
+     "aileron_L | wing_mid_L": [
+      1,
+      0
+     ],
+     "aileron_L | wing_tip_L": [
+      2,
+      1
+     ],
+     "aileron_R | flap_R": [
+      4,
+      0
+     ],
+     "aileron_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "aileron_R | wing_mid_R": [
+      1,
+      0
+     ],
+     "aileron_R | wing_tip_R": [
+      1,
+      0
+     ],
+     "canopy_hood | fus_center": [
+      64,
+      0
+     ],
+     "canopy_rear | fus_center": [
+      38,
+      0
+     ],
+     "canopy_windscreen | fus_center": [
+      91,
+      0
+     ],
+     "elevator_L | stab_L": [
+      35,
+      0
+     ],
+     "elevator_R | stab_R": [
+      25,
+      0
+     ],
+     "fin | fus_tail": [
+      7,
+      0
+     ],
+     "flap_L | fus_center": [
+      85,
+      0
+     ],
+     "flap_L | wing_inner_L": [
+      117,
+      0
+     ],
+     "flap_R | fus_center": [
+      86,
+      0
+     ],
+     "flap_R | wing_inner_R": [
+      131,
+      1
+     ],
+     "fus_center | fus_engine": [
+      556,
+      0
+     ],
+     "fus_center | fus_rear": [
+      391,
+      0
+     ],
+     "fus_center | gear_door_L": [
+      21,
+      0
+     ],
+     "fus_center | gear_door_R": [
+      27,
+      0
+     ],
+     "fus_center | sensor_fairing_L": [
+      52,
+      0
+     ],
+     "fus_center | sensor_fairing_R": [
+      48,
+      0
+     ],
+     "fus_center | wing_inner_L": [
+      609,
+      0
+     ],
+     "fus_center | wing_inner_R": [
+      628,
+      0
+     ],
+     "fus_engine | sensor_fairing_L": [
+      52,
+      0
+     ],
+     "fus_engine | sensor_fairing_R": [
+      63,
+      0
+     ],
+     "fus_rear | fus_tail": [
+      398,
+      0
+     ],
+     "gun30_L | wing_inner_L": [
+      6,
+      0
+     ],
+     "gun30_R | wing_inner_R": [
+      2,
+      0
+     ],
+     "stab_L | stab_R": [
+      316,
+      0
+     ],
+     "wing_fold_L | wing_tip_L": [
+      6,
+      0
+     ],
+     "wing_fold_R | wing_tip_R": [
+      11,
+      0
+     ],
+     "wing_inner_L | wing_mid_L": [
+      448,
+      0
+     ],
+     "wing_inner_R | wing_mid_R": [
+      421,
+      0
+     ],
+     "wing_mid_L | wing_tip_L": [
+      259,
+      0
+     ],
+     "wing_mid_R | wing_tip_R": [
+      264,
+      0
+     ]
+    },
+    "examples": [
+     [
+      "aileron_L",
+      "wing_inner_L",
+      [
+       -2.219,
+       -1.271,
+       -0.259
+      ]
+     ],
+     [
+      "aileron_L",
+      "wing_inner_L",
+      [
+       -2.212,
+       -1.191,
+       -0.239
+      ]
+     ],
+     [
+      "aileron_L",
+      "wing_tip_L",
+      [
+       -5.335,
+       -0.873,
+       0.031
+      ]
+     ],
+     [
+      "wing_inner_R",
+      "flap_R",
+      [
+       2.22,
+       -1.02,
+       -0.344
+      ]
+     ]
+    ]
+   }
+  },
+  "demarc": {
+   "profile_line_worst_mm": 289.8442812263966,
+   "pala_desertsplinter": {
+    "texels": 229375,
+    "agree": 229375,
+    "measured": {
+     "L": {
+      "stations": 475,
+      "dev_p95_mm": 3.66,
+      "dev_max_mm": 4.5
+     },
+     "R": {
+      "stations": 475,
+      "dev_p95_mm": 3.88,
+      "dev_max_mm": 4.33
+     }
+    }
+   },
+   "pala_desertdigital": {
+    "texels": 229375,
+    "agree": 229375,
+    "measured": {
+     "L": {
+      "stations": 475,
+      "dev_p95_mm": 3.93,
+      "dev_max_mm": 4.72
+     },
+     "R": {
+      "stations": 475,
+      "dev_p95_mm": 4.14,
+      "dev_max_mm": 4.77
+     }
+    }
+   }
+  },
+  "shards": {
+   "ours": {
+    "count": 79,
+    "area_p10": 0.00474,
+    "area_p50": 0.0196,
+    "area_p90": 0.08326000000000003,
+    "size_spread": 17.56540084388186,
+    "tri_share": 0.22784810126582278,
+    "tri_median": 0.6578947368421053,
+    "solidity_median": 0.8222222222222222,
+    "top4": 0.2961904166901491,
+    "shares": [
+     0.489,
+     0.326,
+     0.185
+    ]
+   },
+   "stock": [
+    {
+     "count": 34,
+     "area_p10": 0.008236571,
+     "area_p50": 0.023866075,
+     "area_p90": 0.087383136,
+     "size_spread": 10.609164420485175,
+     "tri_share": 0.058823529411764705,
+     "tri_median": 0.5778313700777222,
+     "solidity_median": 0.8178047696637536,
+     "top4": 0.3631704611863009,
+     "crop": [
+      0,
+      640
+     ]
+    },
+    {
+     "count": 26,
+     "area_p10": 0.007326330000000001,
+     "area_p50": 0.01665075,
+     "area_p90": 0.164398405,
+     "size_spread": 22.439393939393938,
+     "tri_share": 0.07692307692307693,
+     "tri_median": 0.5763290427469532,
+     "solidity_median": 0.7443839943839944,
+     "top4": 0.3742772200092538,
+     "crop": [
+      700,
+      640
+     ]
+    },
+    {
+     "count": 52,
+     "area_p10": 0.007548340000000001,
+     "area_p50": 0.016317735,
+     "area_p90": 0.31088060299999987,
+     "size_spread": 41.18529411764704,
+     "tri_share": 0.057692307692307696,
+     "tri_median": 0.5906654490590011,
+     "solidity_median": 0.715213640515579,
+     "top4": 0.3761756594780568,
+     "crop": [
+      560,
+      160
+     ]
+    }
+   ],
+   "attempt2": {
+    "count": 102,
+    "area_p10": 0.0063,
+    "area_p50": 0.035750000000000004,
+    "area_p90": 0.24965000000000012,
+    "size_spread": 39.62698412698415,
+    "tri_share": 0.10784313725490197,
+    "tri_median": 0.5723571051374254,
+    "solidity_median": 0.8672064985099028,
+    "top4": 0.8146213750061824,
+    "shares": [
+     0.386,
+     0.312,
+     0.303
+    ]
+   }
+  },
+  "navyhex": {
+   "stock_black": {
+    "w_m": 0.1196,
+    "score": 0.513,
+    "shares": [
+     0.4956,
+     0.3587,
+     0.1456
+    ],
+    "windows": 17,
+    "f60": 0.52,
+    "f90": 0.451
+   },
+   "stock_all": {
+    "w_m": 0.1181,
+    "score": 0.512,
+    "shares": [
+     0.4956,
+     0.3587,
+     0.1456
+    ],
+    "windows": 20,
+    "f60": 0.551,
+    "f90": 0.473
+   },
+   "stock_medians": [
+    "#273946",
+    "#526568",
+    "#191819"
+   ],
+   "ours_black": {
+    "w_m": 0.1196,
+    "score": 0.836,
+    "shares": [
+     0.465,
+     0.3723,
+     0.1627
+    ],
+    "windows": 24,
+    "f60": 0.543,
+    "f90": 0.437
+   },
+   "ours_all": {
+    "w_m": 0.1196,
+    "score": 0.854,
+    "shares": [
+     0.465,
+     0.3723,
+     0.1627
+    ],
+    "windows": 24,
+    "f60": 0.544,
+    "f90": 0.432
+   },
+   "ours_dirs": [
+    0.8323525796491252,
+    0.32091150441240557
+   ],
+   "attempt3_black": {
+    "w_m": null,
+    "score": 0.0,
+    "shares": [
+     0.2751,
+     0.7249,
+     0.0
+    ],
+    "windows": 0,
+    "f60": null,
+    "f90": null
+   },
+   "attempt3_all": {
+    "w_m": 0.2686,
+    "score": 0.285,
+    "shares": [
+     0.2751,
+     0.7249,
+     0.0
+    ],
+    "windows": 24,
+    "f60": 0.448,
+    "f90": 0.443
+   },
+   "attempt3_dirs": [
+    0.4420978876691379,
+    0.5137284237088036
+   ],
+   "baked_black": {
+    "w_m": 0.1196,
+    "score": 0.766,
+    "shares": [
+     0.5042,
+     0.3486,
+     0.1472
+    ],
+    "windows": 5,
+    "f60": 0.522,
+    "f90": 0.445,
+    "wing_shares": [
+     0.4766,
+     0.3376,
+     0.1857
+    ]
+   },
+   "baked_all": {
+    "w_m": 0.1196,
+    "score": 0.744,
+    "shares": [
+     0.5042,
+     0.3486,
+     0.1472
+    ],
+    "windows": 5,
+    "f60": 0.539,
+    "f90": 0.428,
+    "wing_shares": [
+     0.4766,
+     0.3376,
+     0.1857
+    ]
+   },
+   "f79ada6_black": {
+    "w_m": null,
+    "score": 0.0,
+    "shares": [
+     0.3116,
+     0.6884,
+     0.0
+    ],
+    "windows": 0,
+    "f60": null,
+    "f90": null,
+    "wing_shares": [
+     0.3314,
+     0.6686,
+     0.0
+    ]
+   },
+   "f79ada6_all": {
+    "w_m": 0.1777,
+    "score": 0.615,
+    "shares": [
+     0.3116,
+     0.6884,
+     0.0
+    ],
+    "windows": 5,
+    "f60": 0.519,
+    "f90": 0.517,
+    "wing_shares": [
+     0.3314,
+     0.6686,
+     0.0
+    ]
+   },
+   "baked_camo_px": 59372
+  }
+ },
+ "tables": {
+  "serial": {
+   "yc": -5.3352,
+   "zc": 0.6,
+   "h": 0.15,
+   "w": 0.595
+  },
+  "emblem_fus_z": 0.0391,
+  "fold_x": 5.3429951667785645,
+  "tip_x": 6.000128746032715,
+  "fin_top": 1.6897892951965332,
+  "cowl_front": 1.9731996059417725,
+  "exhaust": [
+   [
+    -0.26273778732132724,
+    1.2281242684116513,
+    -0.4108272777268971
+   ],
+   [
+    0.26153486901820877,
+    1.2282495226447039,
+    -0.41165983119583505
+   ]
+  ]
+ }
+}

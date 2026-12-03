@@ -22,6 +22,7 @@ namespace B25H.Instruments
     public static class A6M2AiTaxiMath
     {
         public const float CapSpeed = 12f;      // m/s: above this, idle + brake (r1b: tail-wheel load falls off from ~13 m/s at taxi thrust, gone at 26)
+        public static bool IsCapKey(string k) => k == KamikazeFuzeMath.Key || k == "LF40";   // LF-40 (released 1.9.16)
         public const float SoftSpeed = 9f;      // m/s: above this the throttle is limited to SoftThrottle
         public const float SoftThrottle = 0.2f;
         public const float CapBrake = 0.6f;
@@ -122,7 +123,7 @@ namespace B25H.Instruments
             try
             {
                 var a = pilot.aircraft;
-                if (a == null || a.definition == null || a.definition.jsonKey != KamikazeFuzeMath.Key || !a.IsServer) return;
+                if (a == null || a.definition == null || !A6M2AiTaxiMath.IsCapKey(a.definition.jsonKey) || !a.IsServer) return;   // LF-40 (released 1.9.16)
                 var ci = a.GetInputs();
                 if (ci == null) return;
                 float t = ci.throttle, b = ci.brake;

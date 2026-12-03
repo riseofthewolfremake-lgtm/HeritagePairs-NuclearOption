@@ -19,7 +19,7 @@ namespace B25H.Instruments
         public const float LineUpDeg = 15f, LineUpThrottle = 0.30f, LineUpMaxSpeed = 12f;
         public const float BreakawaySpeed = 1.0f, BreakawayThrottle = 0.50f, LineUpMaxHold = 15f;
 
-        public static bool IsKey(string k) => k == "FD32" || k == "NIMROD1" || k == "B17G" || k == "MSB17";
+        public static bool IsKey(string k) => k == "FD32" || k == "NIMROD1" || k == "B17G" || k == "MSB17" || k == "LF40";   // LF-40 (released 1.9.16)
         public static bool HoldForLineUp(float headingErrorDeg, float speed, float radarAlt) => radarAlt < 1f && speed < LineUpMaxSpeed && headingErrorDeg > LineUpDeg;
         /// throttle ceiling while the hold acts; heldFor = seconds since it first acted on this aircraft
         public static float LineUpCap(float speed, float heldFor) => heldFor > LineUpMaxHold ? 1f : speed < BreakawaySpeed ? BreakawayThrottle : LineUpThrottle;

@@ -2,6 +2,37 @@
 
 Heritage Pairs, newest first. Versions before 1.9.10 were private test builds and were never released.
 
+## 1.9.16
+
+New aircraft:
+
+- **LF-40 Zero** (key `LF40`), the rebuilt 2080s twin of the A6M2 Zero, which completes the fourth pair. A BDF light fighter built on
+  the Zero's own model: the same outer lines, with two turboshafts in the cowling driving contra-rotating propellers, a glass cockpit
+  made from the game's own FS-12 stick, throttle and screens, an ejection seat (the canopy has detonating cords), retracting gear and
+  tail wheel, folding wing tips, armour, self-sealing tanks, open break ends and internals when it is shot apart. No radar: an
+  infrared sensor (10 km, x2) in the cowl gun troughs, 60 IR flares and a built-in radar jammer (the same kind of jammer as the
+  GA-25X and MSB-17).
+- **Working arrester hook:** in the last game test the hook caught a wire on the Hyperion in 7 of 7 hand-flown landings, level or
+  tail-low, and stopped the aircraft in 55 to 65 m without damage; it lets go and folds away by itself, and the aircraft took off
+  from the deck again afterwards.
+- **Weapons:** two 30 mm cannons in the wing gun bays (120 rounds each; made by this mod from the game's 30 mm round and using the
+  game's own 27 mm gun sounds), a centreline station (GPO-N, GPO-500, PAB-250LR), two inner pylons (MMR-S3, IRM-S2 x2, AGM-48 x3,
+  AGR-24 x4, PAB-80LR x2) and two outer pylons (IRM-S2). Every store is the game's own. Standard loadouts: Escort, Helo hunter, Strike.
+- **Eight liveries**, four per faction: BDF Gray Camo, BDF Matte Gray, BDF Temperate Camo, BDF Navy Hex; PALA Desert Splinter, PALA
+  Desert Digital Camo, PALA Matte Black, PALA Navy Splinter.
+- Companion plugin: the LF-40 gets the Zero's air brake below 5 % throttle, wing fold, taxi speed cap and runway line-up, and its own
+  ground-handling entry. The plugin code is the one the owner flew in the last test build; only the version number changed.
+
+Known issues (LF-40):
+
+- **Computer-flown LF-40s often fail carrier landings on the Hyperion** (in the last test 2 of 2 crashed on the approach). The
+  game's AI has trouble landing modded aircraft on carriers, and in some cases stock aircraft too; player landings with the hook
+  work.
+- **A computer-flown LF-40 spawned in the Hyperion's hangar R3 can roll off the deck.**
+- A faint second copy of the seat's side plates can show behind the seat in the cockpit view.
+
+Nothing else changed: the seven aircraft of 1.9.15, their models, flight models, weapons and liveries are those of 1.9.15.
+
 ## 1.9.15
 
 New aircraft:
