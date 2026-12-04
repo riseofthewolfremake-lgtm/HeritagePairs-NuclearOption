@@ -57,8 +57,8 @@ mod from stock parts.
   Blueprinter editor project writes, says 0.34.3 (the game version that project was set up with); Blueprinter compares only the
   first two numbers, so it raises no warning on 0.34.6.
 - [BepInEx 5](https://github.com/BepInEx/BepInEx) (5.4.x, Windows x64; tested with 5.4.23.5)
-- [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) 2.1.1 by nikkorap (`com.nikkorap.blueprinter`); 1.9.15 and the
-  1.9.16 test builds were tried in the game with Blueprinter 2.1.2.
+- [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) 2.1.1 by nikkorap (`com.nikkorap.blueprinter`); 1.9.15, the
+  1.9.16 release and the 1.9.17 test build were tried in the game with Blueprinter 2.1.2.
 
 The download is about 284 MB.
 
@@ -79,12 +79,12 @@ The download is about 284 MB.
 To remove the mod, delete that folder. Settings are in `BepInEx\config\b25h.instruments.cfg`. The plugin shows in the BepInEx
 log as "Heritage Pairs Instruments".
 
-**Air brake.** Whenever the throttle is below 5 % the air brake of every aircraft of the mod is on, on the ground as well as
-in the air, and the throttle gauge reads AIRBRAKE. The B-25H, Nimrod Mk I and B-17G brake without visible parts; the GA-25X
-opens a panel on each upper shoulder of the rear fuselage, the FD-32 a small panel on each side of the rear fuselage, the
-MSB-17 six spoiler panels on the wing. An aircraft parked at idle therefore stands with its panels open; they close at
-5 % throttle and above. Holding the throttle exactly at 5 % makes the brake open and close about once a second. The settings are in the `[Airbrake]` section of the settings file: `AirbrakeIdle1912 = Off` gives the
-behaviour of the game's own aircraft (brake only at exactly 0), `AirbrakeThrottle1912` is the limit (0.05).
+**Air brake.** Every aircraft of the mod has an air brake that works like the game's own aircraft: it opens when the throttle is
+at exactly 0, on the ground as well as in the air, and the throttle gauge then reads AIRBRAKE. Any throttle above 0 closes it. The
+B-25H, Nimrod Mk I, B-17G and A6M2 brake without visible parts; the GA-25X opens a panel on each upper shoulder of the rear
+fuselage, the FD-32 and (from 1.9.17) the LF-40 a panel on each side of the rear fuselage, the MSB-17 six spoiler panels on the
+wing. 1.9.12 - 1.9.16 opened the brake below 5 % throttle; that rule and its `[Airbrake]` settings were removed in 1.9.17 (old
+entries left in the settings file are ignored).
 
 **Computer-flown aircraft on the ground (1.9.15).** The plugin watches computer-flown aircraft while they taxi: one that circles, makes
 no progress or is stuck against another aircraft is re-routed, sent on to take off, or made to park or bail out; one that loses a part
@@ -103,6 +103,11 @@ same lobby: the aircraft and weapons exist for everyone who has the mod.
 ## Known issues
 
 - **Not tested:** multiplayer; placing these aircraft in the mission editor; NOMM's own install of the zip.
+- 1.9.17 air brakes: **computer-flown aircraft open and shut their air brakes several times on the final approach**, because the
+  game's own pilot moves the throttle on and off 0 there and the air brake follows the throttle. The game's own FS-12 Revoker does
+  the same; landings still complete. The `[Airbrake]` entries of 1.9.12 - 1.9.16 are no longer read: if they are still in
+  `b25h.instruments.cfg` they are ignored. The 1.9.17 final download was installed from the release zip and checked in the game (all
+  eight aircraft load with no errors; the LF-40 panels open at 0 throttle and stay shut at 2 %; an LF-40 and an A6M2 flew off the runway).
 - 1.9.16 LF-40 Zero: the final download was installed from the release zip and checked in the game (all eight aircraft load with
   no errors; an LF-40 and an A6M2 flew off the runway). **Computer-flown LF-40s often fail carrier landings on the Hyperion** (2 of 2
   crashed on the approach in the last test): the game's AI has trouble landing modded aircraft on carriers, and in some cases stock
@@ -196,7 +201,7 @@ You need your own copy of the game; no game file is in this repository.
    the supported build. The `B25H.Instruments.csproj` beside the source is a convenience for IDEs; it has not been built with
    a .NET SDK and is not expected to give the same bytes.
    The build is deterministic: the same source, compiler and reference DLLs give the same DLL bytes. The released
-   `B25H.Instruments.dll` 1.9.16 has sha256 `f1959f5140288c1a7eb0ae767f995044b5424e70a4bfe5a55b7e309c0ce1bac1` and was built with:
+   `B25H.Instruments.dll` 1.9.17 has sha256 `8608667de0dde9bf329279ea472724b8c5a2d308c11b6ee9cfa701da81b6527e` and was built with:
    - Nuclear Option 0.34.6, Steam build id 26327221 (`Assembly-CSharp.dll` sha256 `babdd626bbab...813c2bce`);
    - BepInEx 5.4.23.5 (`BepInEx.dll` sha256 `8255b2890288...ef14ce70`, `0Harmony.dll` sha256 `1a21cc03424f...285c1031`);
    - Unity 2022.3.62f2: its Roslyn `csc.dll` 4.3.1-3.22526.13 (41a5af9d), run by its bundled .NET runtime 6.0.21.

@@ -2,6 +2,26 @@
 
 Heritage Pairs, newest first. Versions before 1.9.10 were private test builds and were never released.
 
+## 1.9.17 (released 2026-12-04)
+
+Changes from the owner's report on 1.9.16. The owner tested the 1.9.17 test build in the game and approved it for release.
+
+- **Air brake at throttle 0, like the game's own aircraft.** 1.9.12 - 1.9.16 opened the air brake of every aircraft of the mod
+  whenever the throttle was below 5 %. That rule is gone: the plugin no longer patches the game's air brake or throttle gauge, so
+  every aircraft opens its air brake at exactly 0 throttle and closes it at any throttle above 0, and the gauge reads AIRBRAKE at
+  0 only. The three `[Airbrake]` settings (`AirbrakeIdle1912`, `AirbrakeThrottle1912`, `HudAirbrake1912`) are removed; old entries
+  left in the settings file are ignored.
+- **LF-40 Zero: visible air brake panels.** The LF-40 had an air brake with no moving parts, so nothing was seen to open at
+  throttle 0. It now opens a hinged panel on each side of the rear fuselage, aft of the national marking (about 0.5 x 0.36 m each,
+  hinged at the front edge, 55 degrees open, opening in about 1 s). The drag is unchanged. The panels carry the livery of the skin
+  under them; the model and the liveries are otherwise unchanged.
+- **MSB-17: metal and shine map restored.** Since its first build the MSB-17 looked for a metal map under a B-17G livery name that
+  it does not have, so it shipped with a flat placeholder (one even value for metal and shine over the whole aircraft). It now uses
+  its own map from the default livery (BDF Matte Gray). Shape and paint layout are unchanged.
+- Known issue: computer-flown aircraft open and shut their air brakes several times on the final approach, because the game's
+  pilot moves the throttle on and off 0 there. The game's own FS-12 Revoker does the same. Landings still complete.
+- Plugin version 1.9.17 (same code as the tested build; only the version number changed). Nothing else changed.
+
 ## 1.9.16
 
 New aircraft:

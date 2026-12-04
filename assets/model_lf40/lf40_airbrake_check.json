@@ -1,0 +1,109 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "name": "lf40_airbrake.json == the panels rebuilt from the model now (site, frames, counts, numbers)",
+   "ok": true,
+   "detail": "site {'y_hinge': -3.58, 'y_aft': -4.08, 'z_lo': -0.22, 'z_hi': 0.14}"
+  },
+  {
+   "name": "six objects: per side a hinge empty under fus_rear, one panel mesh under the hinge (paint = slot 0, dielectric seam / rim / knuckles, structure, metal_dark; UV livery + detail), one fixed well under fus_rear (well floor + structure stringers, no paint)",
+   "ok": true,
+   "detail": "L: panel ['paint', 'dielectric', 'metal_dark', 'structure'], well ['structure', 'well']; R: panel ['paint', 'dielectric', 'metal_dark', 'structure'], well ['structure', 'well']"
+  },
+  {
+   "name": "triangles: each panel <= 700, each well <= 250 (the LF-40 skin is denser than the FD-32 one: the panel follows its faces)",
+   "ok": true,
+   "detail": "{'airbrake_L': 654, 'airbrake_R': 638, 'airbrake_tray_L': 218, 'airbrake_tray_R': 214}"
+  },
+  {
+   "name": "paint texels: every panel paint corner has the atlas UV of the fus_rear skin point under it (within 0.25 texel of the 2048 atlas) and lies 3.0 - 4.4 mm above the skin",
+   "ok": true,
+   "detail": "794 corners, 4.15..4.24 mm above the skin, worst UV error 0.009 texel"
+  },
+  {
+   "name": "shut panel: every vertex of the inner body (structure faces) is below the skin surface (nothing pokes through the shut panel)",
+   "ok": true,
+   "detail": "highest inner-body vertex 0.00 mm relative to the skin surface"
+  },
+  {
+   "name": "seen from outside: every paint face of the shut panels faces outboard, and a side-view ray to its centre meets the panel before any other object of the model",
+   "ok": true,
+   "detail": "245 faces, 0 not facing outboard, blocked by nothing"
+  },
+  {
+   "name": "shut panel + well: >= 0.30 m from the spine strip, >= 0.15 m from the hook, >= 30 mm from the avionics bay and every other object of the model",
+   "ok": true,
+   "detail": "fus_tail 64 mm, avionics_rear 64 mm, stab_R 164 mm, stab_L 164 mm, tailhook 223 mm, fin 455 mm, slimelight_spine 521 mm"
+  },
+  {
+   "name": "outline: >= 50 mm ahead of the fus_rear | fus_tail break, >= 0.3 m from the flare ejectors (LF40Build: Unity y -0.45), on fus_rear only",
+   "ok": true,
+   "detail": "outline y -3.58 .. -4.08, z -0.22 .. 0.14; fus_tail from y -4.143, fus_rear from y -2.715, flare ejector z -0.538, tailplane LE y -4.173"
+  },
+  {
+   "name": "markings: the outline starts >= 40 mm aft of the fuselage emblem of both factions (drawn extent from lf40_paint.mark_layers at the builder's site lf40_liv.EMBLEM_FUS)",
+   "ok": true,
+   "detail": "emblem aft end y -3.515 (BDF half length 0.363, PALA 0.365), outline from y -3.58; builder site lines found: True"
+  },
+  {
+   "name": "stacking: well floor / stringers 1.6 - 3.4 mm above the skin, panel face >= 0.8 mm above the stringers",
+   "ok": true,
+   "detail": "well 1.96..3.27 mm, panel face 4.15..4.24 mm above the skin"
+  },
+  {
+   "name": "opening sense: the stock rotation (+55 deg about the hinge local X, Unity left-handed) moves the free edge outward >= 0.15 m, left = right; the Unity-way and the Blender-way rotation give the same point",
+   "ok": true,
+   "detail": "|x| gain L 0.4262 R 0.4262 m; open free edge (Blender) L [-0.7719, -3.8992, -0.04] R [0.7719, -3.8991, -0.04]"
+  },
+  {
+   "name": "hinges: mirror images within 1 mm, hinge line vertical (Unity local X = +-Y)",
+   "ok": true,
+   "detail": "L [-0.38484, 0.0477, -3.63391] R [0.38477, 0.0477, -3.6339], X L [0.0, 1.0, 0.0] R [0.0, -1.0, 0.0]"
+  },
+  {
+   "name": "opening sweep 0 - 55 deg in 5 deg steps: the panels touch no object of the model (strips, hook stowed and lowered, tailplane, fin, wings, canopy); fully open, only the panel root next to the hinge line is still inside the uncut skin (within 80 mm of the hinge line: the panel is 0.5 m long on a 0.38 m fuselage radius)",
+   "ok": true,
+   "detail": "0 contacts [], nearest other object 64 mm (fus_tail at 0 deg), buried points up to 26.2 mm aft of the hinge line"
+  },
+  {
+   "name": "open panels: free edges 0.6 - 0.9 m from the centre line (tailplane tip 2.3 m) and >= 0.25 m ahead of the tailplane leading edge",
+   "ok": true,
+   "detail": "[[-0.7719, -3.8992, -0.04], [0.7719, -3.8991, -0.04]], tailplane LE y -4.173"
+  },
+  {
+   "name": "lf40_airbrake.fbx re-imported: the six objects, same polygon counts, vertices (0.5 mm), material order and livery UVs as built",
+   "ok": true,
+   "detail": "['LF40_root', 'airbrake_L', 'airbrake_L_hinge', 'airbrake_R', 'airbrake_R_hinge', 'airbrake_tray_L', 'airbrake_tray_R']"
+  }
+ ],
+ "site": {
+  "y_hinge": -3.58,
+  "y_aft": -4.08,
+  "z_lo": -0.22,
+  "z_hi": 0.14
+ },
+ "nearest_objects_shut_mm": {
+  "fus_tail": 63.8,
+  "avionics_rear": 64.2,
+  "stab_R": 163.6,
+  "stab_L": 163.6,
+  "tailhook": 223.2,
+  "fin": 454.9,
+  "slimelight_spine": 521.2
+ },
+ "mark_extent": {
+  "BDF": [
+   -0.36250001192092896,
+   0.36250001192092896,
+   -0.21250000596046448,
+   0.21250000596046448
+  ],
+  "PALA": [
+   -0.36500000953674316,
+   0.36500000953674316,
+   -0.3700000047683716,
+   0.3700000047683716
+  ]
+ }
+}

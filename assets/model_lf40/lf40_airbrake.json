@@ -1,0 +1,216 @@
+{
+ "generator": "blender/lf40/lf40_airbrake.py (core blender/fd32/airbrake1912_fd32.py)",
+ "aircraft": "LF-40",
+ "site": {
+  "y_hinge": -3.58,
+  "y_aft": -4.08,
+  "z_lo": -0.22,
+  "z_hi": 0.14
+ },
+ "proud": 0.0042,
+ "tray": 0.002,
+ "stringer": 0.0032,
+ "seam": 0.005,
+ "depth": 0.012,
+ "max_angle": 55.0,
+ "open_speed": 1.0,
+ "drag_amount": 0.4,
+ "cg_blender": [
+  0.0,
+  0.0535,
+  -0.0877
+ ],
+ "owner": "fus_rear",
+ "frame": "Unity: x right, y up, z forward, origin = LF40_root (CG)",
+ "design_clearances": {
+  "emblem": 0.07000000000000028,
+  "part_split_aft": 0.06299999999999972,
+  "avionics": 0.07000000000000028,
+  "spine_strip": 0.401,
+  "flare_z": 0.3177000000000001
+ },
+ "materials": {
+  "panel": {
+   "cove": "dielectric"
+  },
+  "tray": {
+   "cove": "well"
+  }
+ },
+ "sides": {
+  "L": {
+   "side": "L",
+   "length": 0.5053,
+   "height": 0.36,
+   "area_side_view_m2": 0.18,
+   "front_edge_bow_mm": 40.68,
+   "x_front": 0.3795,
+   "x_aft": 0.3416,
+   "paint_polys": 122,
+   "inner_depth_mm": 76.67,
+   "free_edge_local": [
+    0.0,
+    -0.50143,
+    -0.00115
+   ],
+   "free_edge_open_local": [
+    0.0,
+    -0.28855,
+    0.41008
+   ],
+   "free_edge_outward_m": 0.4112,
+   "tris": {
+    "panel": 654,
+    "tray": 218
+   },
+   "hinge_blender": [
+    -0.38483,
+    -3.5804,
+    -0.04
+   ],
+   "hinge_unity": [
+    -0.38484,
+    0.0477,
+    -3.63391
+   ],
+   "hinge_x_unity": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "forward_unity": [
+    -0.075679,
+    0.0,
+    0.997132
+   ],
+   "outward_unity": [
+    -0.997132,
+    0.0,
+    -0.075679
+   ],
+   "free_edge_closed_blender": [
+    -0.3457,
+    -4.0803,
+    -0.04
+   ],
+   "free_edge_open_blender": [
+    -0.7719,
+    -3.8992,
+    -0.04
+   ],
+   "free_edge_gain_abs_x_m": 0.4262,
+   "free_edge_open_local_unity_xyz": [
+    0.0,
+    0.41009,
+    -0.28855
+   ],
+   "paint_vertices": 108,
+   "paint_uv_box": [
+    0.14135,
+    0.47292,
+    0.18872,
+    0.51447
+   ],
+   "materials": [
+    [
+     "dielectric",
+     "metal_dark",
+     "paint",
+     "structure"
+    ],
+    [
+     "structure",
+     "well"
+    ]
+   ]
+  },
+  "R": {
+   "side": "R",
+   "length": 0.5053,
+   "height": 0.36,
+   "area_side_view_m2": 0.18,
+   "front_edge_bow_mm": 40.64,
+   "x_front": 0.3795,
+   "x_aft": 0.3416,
+   "paint_polys": 123,
+   "inner_depth_mm": 76.53,
+   "free_edge_local": [
+    0.0,
+    -0.50143,
+    -0.00107
+   ],
+   "free_edge_open_local": [
+    0.0,
+    -0.28848,
+    0.41014
+   ],
+   "free_edge_outward_m": 0.4112,
+   "tris": {
+    "panel": 638,
+    "tray": 214
+   },
+   "hinge_blender": [
+    0.38477,
+    -3.5804,
+    -0.04
+   ],
+   "hinge_unity": [
+    0.38477,
+    0.0477,
+    -3.6339
+   ],
+   "hinge_x_unity": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward_unity": [
+    0.075753,
+    0.0,
+    0.997127
+   ],
+   "outward_unity": [
+    0.997127,
+    0.0,
+    -0.075753
+   ],
+   "free_edge_closed_blender": [
+    0.3457,
+    -4.0803,
+    -0.04
+   ],
+   "free_edge_open_blender": [
+    0.7719,
+    -3.8991,
+    -0.04
+   ],
+   "free_edge_gain_abs_x_m": 0.4262,
+   "free_edge_open_local_unity_xyz": [
+    0.0,
+    0.41013,
+    -0.28848
+   ],
+   "paint_vertices": 107,
+   "paint_uv_box": [
+    0.04895,
+    0.47292,
+    0.08426,
+    0.51447
+   ],
+   "materials": [
+    [
+     "dielectric",
+     "metal_dark",
+     "paint",
+     "structure"
+    ],
+    [
+     "structure",
+     "well"
+    ]
+   ]
+  }
+ },
+ "source_model": "lf40.blend",
+ "tris_total": 1724
+}

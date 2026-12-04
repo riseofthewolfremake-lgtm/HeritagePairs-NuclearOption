@@ -68,7 +68,19 @@ namespace B25HTools
         const bool KeepFlareEjector = true;
         const bool StockHUDExtras = true;       // COIN_HUDExtras
         const bool CrashImpactDamage = true;    // own ImpactDamage on every part (airframe-build-lessons)
-        public const bool InvisibleAirbrake = true;   // 1.9.12 rule (memory airbrake-works-on-landing): stock Airbrake on the root, drag only; plugin widens to < 5 %
+        // 1.9.17 (user report on 1.9.16: "the LF-40 air brakes do not open when they should ... throttle can be at 0 and the air brakes still do
+        // not pop out"): up to 1.9.16 the LF-40 carried the A6M2's invisible airbrake (a stock Airbrake on the root, drag only, NO transforms), so
+        // nothing moved outside. Now two real flank panels on fus_rear, the FD-32 1.9.12 way (FD32Build AirbrakePanels1912): their own small FBX
+        // (assets\model_lf40\lf40_airbrake.fbx + lf40_airbrake.json, blender/lf40/run_airbrake_lf40.py; the main model is not rebuilt, the livery atlas
+        // is not re-packed), thin plates 4.2 mm proud of the uncut skin carrying the skin's own atlas texels, front-hinged on a vertical hinge line,
+        // no collider, not parts; ONE stock Airbrake on the root turns both hinges (Airbrake.cs: opens at throttle exactly 0 - the stock rule; the
+        // 1.9.12 - 1.9.16 plugin widening to < 5 % is gone in 1.9.17 - over 1 / openSpeed s, +maxAngle about each hinge's local X, force =
+        // dragAmount x rho x V^2 on the root part). Site: y -3.58 .. -4.08 (Blender), z -0.22 .. +0.14: aft of the fuselage emblem, ahead of the
+        // fus_rear | fus_tail break. Drag 0.4 = the 1.9.16 invisible value (flown in R7 / R8). false = the 1.9.16 invisible airbrake.
+        public const bool AirbrakePanels1917 = true;
+        public const float AirbrakeDrag1917 = 0.4f, AirbrakeMaxAngle1917 = 55f, AirbrakeOpenSpeed1917 = 1.0f, AirbrakeMinEdgeOut1917 = 0.15f;
+        static readonly string[] AirbrakeSides1917 = { "L", "R" };
+        public const bool InvisibleAirbrake = !AirbrakePanels1917;   // 1.9.12 - 1.9.16: stock Airbrake on the root, drag only (memory airbrake-works-on-landing)
         public const float InvisibleAirbrakeDrag = 0.4f, InvisibleAirbrakeOpenSpeed = 1.0f;
         public const int WingSolverIterations = 100;  // memory multipart-wing-joint-solver: every joint OWNED by a wing_* part
         static bool WingSolverOwner(string part) => part.StartsWith("wing_");
@@ -362,6 +374,7 @@ namespace B25HTools
                 BuildMaterials();
                 root = (GameObject)Object.Instantiate(model);
                 root.name = "LF40";
+                AddAirbrakePanels1917();          // 1.9.17: before BuildPrefab (the panels get our meshes / materials and join fus_rear's livery list)
                 BuildPrefab();
                 var prefab = SaveEverything();
                 DestroyTemplates();
@@ -414,7 +427,91 @@ namespace B25HTools
             mi.globalScale = 1f; mi.useFileScale = true; mi.importBlendShapes = false;
             mi.SaveAndReimport();
             L($"model imported {dst} ({new FileInfo(RepoModel).Length} bytes)");
+            airbrakeModel1917 = null; airbrakeJson1917 = null;
+            if (AirbrakePanels1917)
+            {   // 1.9.17 airbrake add-on: same exporter, same import settings as the main model (same frame, CG at the origin)
+                var asrc = Path.Combine(Path.GetDirectoryName(RepoModel), "lf40_airbrake.fbx");
+                var ajs = Path.Combine(Path.GetDirectoryName(RepoModel), "lf40_airbrake.json");
+                if (!File.Exists(asrc) || !File.Exists(ajs)) throw new Exception("AirbrakePanels1917: " + asrc + " / .json missing (python blender/lf40/run_airbrake_lf40.py)");
+                var adst = SrcDir + "/lf40_airbrake.fbx";
+                File.Copy(asrc, adst, true);
+                AssetDatabase.ImportAsset(adst, ImportAssetOptions.ForceUpdate);
+                var ami = (ModelImporter)AssetImporter.GetAtPath(adst);
+                ami.isReadable = true; ami.importAnimation = false; ami.importCameras = false; ami.importLights = false;
+                ami.globalScale = 1f; ami.useFileScale = true; ami.importBlendShapes = false;
+                ami.SaveAndReimport();
+                airbrakeModel1917 = AssetDatabase.LoadAssetAtPath<GameObject>(adst);
+                airbrakeJson1917 = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(ajs));
+                L($"airbrake add-on imported {adst} ({new FileInfo(asrc).Length} bytes) + lf40_airbrake.json");
+            }
             return AssetDatabase.LoadAssetAtPath<GameObject>(dst);
+        }
+
+        // ------------------------------------------------------------------ 1.9.17 airbrake panels (FD32Build 1.9.12 pattern)
+        static GameObject airbrakeModel1917;
+        static Newtonsoft.Json.Linq.JObject airbrakeJson1917;
+        static AeroPart OwningPart1917(Transform t) { for (var x = t; x != null; x = x.parent) { var ap = x.GetComponent<AeroPart>(); if (ap != null) return ap; } return null; }
+        static Vector3 V3Json1917(Newtonsoft.Json.Linq.JToken a) => new Vector3((float)a[0], (float)a[1], (float)a[2]);
+
+        /// how far the panel's free (aft) edge moves away from the aircraft centre line when the hinge is turned by `deg` about its local X
+        /// exactly as the stock Airbrake does (localEulerAngles = base, then Rotate(deg, 0, 0) in Space.Self). The hinge is restored.
+        static float AirbrakeOpenGain1917(Transform hinge, Transform centre, float deg)
+        {
+            var mf = hinge.GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(m => m.name == hinge.name.Replace("_hinge", ""));
+            if (mf == null || mf.sharedMesh == null) return float.NaN;
+            var pts = mf.sharedMesh.vertices.Select(v => hinge.InverseTransformPoint(mf.transform.TransformPoint(v))).ToList();
+            float zmin = pts.Min(p => p.z);
+            var edge = pts.Where(p => p.z < zmin + 0.01f).ToList();
+            var free = new Vector3(edge.Average(p => p.x), edge.Max(p => p.y), zmin);
+            var keep = hinge.localRotation;
+            float shut = Mathf.Abs(centre.InverseTransformPoint(hinge.TransformPoint(free)).x);
+            hinge.Rotate(new Vector3(deg, 0f, 0f), Space.Self);
+            float open = Mathf.Abs(centre.InverseTransformPoint(hinge.TransformPoint(free)).x);
+            hinge.localRotation = keep;
+            return open - shut;
+        }
+
+        /// the panels of lf40_airbrake.fbx under the fus_rear model object, BEFORE BuildPrefab. The hinge frame comes from lf40_airbrake.json
+        /// (the numbers the Blender checks and renders used): position, forward along the skin (Z), outward (Y); X = the vertical hinge line.
+        static void AddAirbrakePanels1917()
+        {
+            if (!AirbrakePanels1917) return;
+            var inst = (GameObject)Object.Instantiate(airbrakeModel1917);
+            inst.transform.SetPositionAndRotation(root.transform.position, root.transform.rotation);
+            var all = inst.GetComponentsInChildren<Transform>(true);
+            Transform Get(string n) => all.FirstOrDefault(t => t.name == n) ?? throw new Exception("lf40_airbrake.fbx: no object " + n);
+            var fusRear = Find("fus_rear");
+            foreach (var s in AirbrakeSides1917)
+            {
+                var srcHinge = Get($"airbrake_{s}_hinge"); var panel = Get($"airbrake_{s}"); var tray = Get($"airbrake_tray_{s}");
+                var js = airbrakeJson1917["sides"][s];
+                var hl = V3Json1917(js["hinge_unity"]); var fwdL = V3Json1917(js["forward_unity"]); var outL = V3Json1917(js["outward_unity"]);
+                var got = root.transform.InverseTransformPoint(srcHinge.position);
+                if ((got - hl).magnitude > 0.001f) throw new Exception($"airbrake_{s}_hinge: FBX position {got.ToString("F4")} != lf40_airbrake.json {hl.ToString("F4")} (FBX and json from different runs?)");
+                if (Mathf.Abs(Vector3.Dot(fwdL, outL)) > 1e-4f || outL.x * Mathf.Sign(hl.x) <= 0f) throw new Exception($"airbrake_{s}: json frame not orthogonal / not outward");
+                var rot = root.transform.rotation * Quaternion.LookRotation(fwdL, outL);
+                var hinge = NewGO($"airbrake_{s}_hinge", fusRear, root.transform.TransformPoint(hl), rot);
+                panel.SetParent(hinge.transform, true);
+                tray.SetParent(fusRear, true);
+                float gain = AirbrakeOpenGain1917(hinge.transform, root.transform, AirbrakeMaxAngle1917);
+                if (!(gain >= AirbrakeMinEdgeOut1917)) throw new Exception($"airbrake_{s}: +{AirbrakeMaxAngle1917} deg about the hinge X moves the free edge {gain:F3} m outward (>= {AirbrakeMinEdgeOut1917} expected): hinge frame wrong");
+                var pmesh = panel.GetComponent<MeshFilter>().sharedMesh;
+                L($"airbrake panel {s}: hinge {hl.ToString("F3")} (root frame), X {(Quaternion.Inverse(root.transform.rotation) * hinge.transform.right).ToString("F3")}, outward {outL.ToString("F3")}, " +
+                  $"panel {pmesh.vertexCount} v / {pmesh.triangles.Length / 3} tris, free edge +{gain:F3} m outward at {AirbrakeMaxAngle1917} deg (Blender: +{(float)js["free_edge_gain_abs_x_m"]:F3})");
+            }
+            Object.DestroyImmediate(inst);
+        }
+
+        /// one stock Airbrake on the root: transforms = the two hinges, drag on the root part (FD32Build.AirbrakeComponent1912 with the LF-40 numbers)
+        static void AirbrakeComponent1917()
+        {
+            if (!AirbrakePanels1917) return;
+            var hinges = AirbrakeSides1917.Select(s => Find($"airbrake_{s}_hinge")).ToArray();
+            var ab = root.AddComponent<global::Airbrake>();
+            S(ab, "transforms", hinges); S(ab, "dragAmount", AirbrakeDrag1917); S(ab, "maxAngle", AirbrakeMaxAngle1917); S(ab, "openSpeed", AirbrakeOpenSpeed1917);
+            S(ab, "part", parts["LF40"]); S(ab, "airbrakeSound", null); S(ab, "constraints", new UnityEngine.Animations.AimConstraint[0]);
+            S(ab, "volumeMultiplier", 0f); S(ab, "aircraft", aircraft);
+            L($"airbrake: stock Airbrake on the root, {hinges.Length} hinges, dragAmount {AirbrakeDrag1917} (rho V^2: {AirbrakeDrag1917 * 1.225f * 80f * 80f / 1000f:F1} kN at 80 m/s SL), maxAngle {AirbrakeMaxAngle1917}, opens at throttle exactly 0 in {1f / AirbrakeOpenSpeed1917:F1} s");
         }
 
         static readonly string[] SkinMaps = { "b", "n", "m", "ao", "dmg_b", "dmg_n" };
@@ -667,7 +764,8 @@ namespace B25HTools
             Cockpit();
             if (R8WingFold) WingFold();
             RootSystems();
-            if (InvisibleAirbrake) AddInvisibleAirbrake(parts["LF40"], InvisibleAirbrakeDrag, InvisibleAirbrakeOpenSpeed);
+            if (AirbrakePanels1917) AirbrakeComponent1917();   // 1.9.17: the panels
+            else if (InvisibleAirbrake) AddInvisibleAirbrake(parts["LF40"], InvisibleAirbrakeDrag, InvisibleAirbrakeOpenSpeed);
             FlyByWire(gears[0]);
 
             int dropped = 0;
@@ -1707,7 +1805,7 @@ namespace B25HTools
             S(ab, "transforms", new Transform[0]); S(ab, "dragAmount", drag); S(ab, "maxAngle", 0f); S(ab, "openSpeed", openSpeed);
             S(ab, "part", rootPart); S(ab, "airbrakeSound", null); S(ab, "constraints", new UnityEngine.Animations.AimConstraint[0]);
             S(ab, "volumeMultiplier", 0f); S(ab, "aircraft", aircraft);
-            L($"invisible airbrake: stock Airbrake on the root, dragAmount {drag}, no transforms (plugin AirBrake1912 widens throttle == 0 to < 5 %)");
+            L($"invisible airbrake: stock Airbrake on the root, dragAmount {drag}, no transforms (opens at throttle exactly 0, stock)");
         }
 
         // ------------------------------------------------------------------ root systems
@@ -2104,8 +2202,15 @@ namespace B25HTools
             var inst = (GameObject)Object.Instantiate(prefab);
             try
             {
-                {
-                    var ag = AtlasGuard1816.Check(inst, mats["paint"], Path.Combine(RepoTextures, "lf40_atlas_manifest.json"), new Dictionary<string, string> { { "wing_fold_L_vis", "wing_fold_L" }, { "wing_fold_R_vis", "wing_fold_R" } });
+                {   // 1.9.17: the airbrake panels are not atlas parts (they borrow fus_rear's texels; own rows below): the guard sees the model without them
+                    var agInst = inst;
+                    if (AirbrakePanels1917)
+                    {
+                        agInst = (GameObject)Object.Instantiate(inst);
+                        foreach (var zt in agInst.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("airbrake_") && (t.name.EndsWith("_hinge") || t.name.StartsWith("airbrake_tray_"))).ToList()) if (zt != null) Object.DestroyImmediate(zt.gameObject);
+                    }
+                    var ag = AtlasGuard1816.Check(agInst, mats["paint"], Path.Combine(RepoTextures, "lf40_atlas_manifest.json"), new Dictionary<string, string> { { "wing_fold_L_vis", "wing_fold_L" }, { "wing_fold_R_vis", "wing_fold_R" } });
+                    if (agInst != inst) Object.DestroyImmediate(agInst);
                     R("livery atlas guard: UV0 of the paint meshes == the LF-40 texture manifest (the A6M2 r8o atlas, mast removed)", ag.Item1, ag.Item2);
                 }
                 var ac = inst.GetComponent<Aircraft>();
@@ -2648,8 +2753,118 @@ namespace B25HTools
                     R("HUD icon on the 30 mm (512 x 256, ours, never stock; R3: drawn from our 30 mm, blender/lf40/make_weapon_icons_lf40.py)", bad.Count == 0 && infos.Count == 1,
                         string.Join(", ", infos.Select(i => $"{i.name}:{i.weaponIcon?.name}")) + (bad.Count > 0 ? " BAD " + string.Join(",", bad) : ""));
                 }
-                string abBad = InvisibleAirbrakeProblems(inst, InvisibleAirbrake, InvisibleAirbrakeDrag, InvisibleAirbrakeOpenSpeed, out string abDet);
-                R($"invisible airbrake (memory airbrake-works-on-landing): one stock Airbrake on the root, drag {InvisibleAirbrakeDrag}, no transforms", abBad == "", abDet + (abBad == "" ? "" : "; WRONG: " + abBad));
+                if (!AirbrakePanels1917)
+                {
+                    string abBad = InvisibleAirbrakeProblems(inst, InvisibleAirbrake, InvisibleAirbrakeDrag, InvisibleAirbrakeOpenSpeed, out string abDet);
+                    R($"invisible airbrake (1.9.16; AirbrakePanels1917 off): one stock Airbrake on the root, drag {InvisibleAirbrakeDrag}, no transforms", abBad == "", abDet + (abBad == "" ? "" : "; WRONG: " + abBad));
+                }
+                else
+                {   // ---- 1.9.17 airbrake panels (replace the 1.9.16 invisible-airbrake row; FD32Build 1.9.12 rows)
+                    var zAbs = inst.GetComponentsInChildren<global::Airbrake>(true);
+                    var zHinges = inst.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("airbrake_") && t.name.EndsWith("_hinge")).OrderBy(t => t.name).ToList();
+                    var zTrays = inst.GetComponentsInChildren<Transform>(true).Where(t => t.name == "airbrake_tray_L" || t.name == "airbrake_tray_R").ToList();
+                    var zAb = zAbs.FirstOrDefault();
+                    var zTr = zAb != null ? ((Transform[])G(zAb, "transforms")).ToList() : new List<Transform>();
+                    var zCon = zAb != null ? (UnityEngine.Animations.AimConstraint[])G(zAb, "constraints") : null;
+                    R($"1.9.17 airbrake (user: 'throttle at 0 and the air brakes do not pop out'): ONE stock Airbrake on the root, part = the root part, dragAmount {AirbrakeDrag1917}, maxAngle {AirbrakeMaxAngle1917}, openSpeed {AirbrakeOpenSpeed1917} (opens at throttle exactly 0 in {1f / AirbrakeOpenSpeed1917:F0} s, stock rule), transforms = airbrake_L_hinge + airbrake_R_hinge, no sound (as GA-25X / FD-32), constraints empty (not null), aircraft set",
+                        zAbs.Length == 1 && zAb.gameObject == inst && (G(zAb, "part") as UnitPart) == inst.GetComponent<AeroPart>() && Mathf.Approximately((float)G(zAb, "dragAmount"), AirbrakeDrag1917)
+                            && Mathf.Approximately((float)G(zAb, "maxAngle"), AirbrakeMaxAngle1917) && Mathf.Approximately((float)G(zAb, "openSpeed"), AirbrakeOpenSpeed1917)
+                            && zTr.Count == 2 && zTr.All(t => t != null) && zTr.Select(t => t.name).OrderBy(n => n).SequenceEqual(new[] { "airbrake_L_hinge", "airbrake_R_hinge" })
+                            && (G(zAb, "airbrakeSound") as AudioSource) == null && zCon != null && zCon.Length == 0 && (G(zAb, "aircraft") as Aircraft) == ac,
+                        zAb == null ? $"{zAbs.Length} Airbrake components" : $"{zAbs.Length} on {zAb.name}: drag {G(zAb, "dragAmount")}, maxAngle {G(zAb, "maxAngle")}, openSpeed {G(zAb, "openSpeed")}, transforms [{string.Join(", ", zTr.Select(t => t ? t.name : "null"))}], part {(G(zAb, "part") as UnitPart)?.name}");
+                    var zBad = new List<string>();
+                    foreach (var zh in zHinges)
+                    {
+                        var zp = zh.Find(zh.name.Replace("_hinge", ""));
+                        var zmr = zp ? zp.GetComponent<MeshRenderer>() : null; var zmf = zp ? zp.GetComponent<MeshFilter>() : null;
+                        if (zmr == null || zmf == null || zmf.sharedMesh == null) { zBad.Add(zh.name + ": no panel mesh child"); continue; }
+                        if (zmr.sharedMaterials.Length == 0 || zmr.sharedMaterials[0] != mats["paint"]) zBad.Add(zp.name + ": paint is not material 0");
+                        if (!AssetDatabase.GetAssetPath(zmf.sharedMesh).StartsWith(Folder)) zBad.Add(zp.name + ": mesh not ours");
+                        if (!zmr.enabled || zp.gameObject.layer != 14 || zh.gameObject.layer != 14 || !zp.gameObject.activeSelf) zBad.Add(zp.name + $": not drawn in the exterior view (enabled {zmr.enabled}, layer {zp.gameObject.layer}, active {zp.gameObject.activeSelf})");
+                        var zOwn = OwningPart1917(zh);
+                        if (zOwn == null || zOwn.name != "fus_rear") zBad.Add(zh.name + ": owning part " + zOwn?.name);
+                        if (zh.GetComponentsInChildren<Collider>(true).Length > 0) zBad.Add(zh.name + ": collider under the hinge");
+                        if (zh.GetComponentsInChildren<UnitPart>(true).Length > 0) zBad.Add(zh.name + ": UnitPart under the hinge");
+                        foreach (var zc in zh.GetComponentsInChildren<Component>(true))
+                            if (zc == null || !(zc is Transform || zc is MeshFilter || zc is MeshRenderer)) zBad.Add(zh.name + ": extra component " + (zc == null ? "missing script" : zc.GetType().Name));
+                        if (Mathf.Abs(Vector3.Dot(zh.right, inst.transform.up)) < 0.9999f) zBad.Add(zh.name + ": hinge line (local X) not vertical");
+                        if (Vector3.Dot(zh.up, inst.transform.right) * Mathf.Sign(inst.transform.InverseTransformPoint(zh.position).x) < 0.99f) zBad.Add(zh.name + ": local Y does not point outboard");
+                        if (zOwn != null && !((IList)G(G(zOwn, "damageMaterial"), "renderers")).Cast<Object>().Contains(zmr)) zBad.Add(zp.name + ": not in fus_rear's livery / damage renderer list");
+                        // seen from outside: the paint triangles face away from the centre line (back faces are culled in the game)
+                        var zm = zmf.sharedMesh; var zv = zm.vertices; var zt0 = zm.GetTriangles(0); int zIn = 0;
+                        for (int i = 0; i + 2 < zt0.Length; i += 3)
+                        {
+                            Vector3 a = inst.transform.InverseTransformPoint(zp.TransformPoint(zv[zt0[i]])), b = inst.transform.InverseTransformPoint(zp.TransformPoint(zv[zt0[i + 1]])), c = inst.transform.InverseTransformPoint(zp.TransformPoint(zv[zt0[i + 2]]));
+                            if (Vector3.Cross(b - a, c - a).x * Mathf.Sign(a.x) <= 0f) zIn++;   // Unity winding is clockwise = front: the left-handed cross product points out of the front face
+                        }
+                        if (zIn > 0) zBad.Add($"{zp.name}: {zIn} of {zt0.Length / 3} paint triangles face inboard");
+                    }
+                    foreach (var zt in zTrays)
+                    {
+                        if (zt.GetComponentsInChildren<Collider>(true).Length > 0) zBad.Add(zt.name + ": collider");
+                        if (zt.GetComponentsInChildren<MeshRenderer>(true).Any(r => r.sharedMaterials.Contains(mats["paint"]))) zBad.Add(zt.name + ": paint on the well");
+                        var zOwnT = OwningPart1917(zt);
+                        if (zOwnT == null || zOwnT.name != "fus_rear" || zt.parent != zOwnT.transform) zBad.Add(zt.name + ": not a direct child of fus_rear");
+                    }
+                    R("1.9.17 airbrake panels visible from outside: two hinges under fus_rear, hinge line (local X) vertical, local Y outboard; each with one panel mesh child (our mesh, paint = material 0 facing outboard, in fus_rear's livery list, renderer on, exterior layer 14), only Transform / MeshFilter / MeshRenderer under a hinge, no collider, no part; two fixed wells under fus_rear without paint or collider",
+                        zHinges.Count == 2 && zTrays.Count == 2 && zBad.Count == 0, zBad.Count == 0 ? string.Join(", ", zHinges.Select(t => t.name).Concat(zTrays.Select(t => t.name))) : string.Join("; ", zBad.Take(8)));
+                    {
+                        var zfr = P("fus_rear"); var zmc = zfr != null ? zfr.GetComponents<MeshCollider>().FirstOrDefault(c => !c.isTrigger) : null; var zfmr = zfr != null ? zfr.GetComponent<MeshFilter>() : null;
+                        var zcb = zmc != null && zmc.sharedMesh != null ? zmc.sharedMesh.bounds : new Bounds(); var zmb = zfmr != null && zfmr.sharedMesh != null ? zfmr.sharedMesh.bounds : new Bounds();
+                        R("1.9.17 airbrake panels leave fus_rear alone: its collider bounds lie inside its own mesh bounds (the panels stand 4 mm proud and open 0.43 m outward: they are not in the hull)",
+                            zmc != null && zfmr != null && zcb.min.x >= zmb.min.x - 0.002f && zcb.max.x <= zmb.max.x + 0.002f && zcb.min.z >= zmb.min.z - 0.002f && zcb.max.z <= zmb.max.z + 0.002f,
+                            zmc != null ? $"collider x {zcb.min.x:F3}..{zcb.max.x:F3}, mesh x {zmb.min.x:F3}..{zmb.max.x:F3}" : "no collider");
+                    }
+                    var zGain = zHinges.Select(zh => AirbrakeOpenGain1917(zh, inst.transform, AirbrakeMaxAngle1917)).ToList();
+                    R($"1.9.17 airbrake panels open: the stock rotation (+{AirbrakeMaxAngle1917} deg about the hinge's local X) moves each free edge outward by >= {AirbrakeMinEdgeOut1917} m, left = right",
+                        zGain.Count == 2 && zGain.All(g => g >= AirbrakeMinEdgeOut1917) && Mathf.Abs(zGain[0] - zGain[1]) < 0.01f, string.Join(" / ", zGain.Select(g => g.ToString("F3") + " m")));
+                    {   // paint texels: every panel paint vertex takes the atlas texel of the fus_rear skin point 3-5 mm under it
+                        var zfm = P("fus_rear").GetComponent<MeshFilter>(); var zsm = zfm.sharedMesh;
+                        var zsv = zsm.vertices.Select(v => zfm.transform.TransformPoint(v)).ToArray(); var zsu = zsm.uv; var zst = zsm.GetTriangles(0);
+                        int zn = 0, zmiss = 0; float zdMin = float.MaxValue, zdMax = 0f;
+                        foreach (var zh in zHinges)
+                        {
+                            var zp = zh.Find(zh.name.Replace("_hinge", "")); if (zp == null) continue;
+                            var zpm = zp.GetComponent<MeshFilter>().sharedMesh; var zpu = zpm.uv; var zpv = zpm.vertices;
+                            foreach (var zi in zpm.GetTriangles(0).Distinct())
+                            {
+                                zn++; var zu = zpu[zi]; var zw = zp.TransformPoint(zpv[zi]); float best = float.MaxValue;
+                                for (int k = 0; k < zst.Length; k += 3)
+                                {
+                                    Vector2 a = zsu[zst[k]], b = zsu[zst[k + 1]], c = zsu[zst[k + 2]];
+                                    float den = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y); if (Mathf.Abs(den) < 1e-12f) continue;
+                                    float l0 = ((b.y - c.y) * (zu.x - c.x) + (c.x - b.x) * (zu.y - c.y)) / den, l1 = ((c.y - a.y) * (zu.x - c.x) + (a.x - c.x) * (zu.y - c.y)) / den, l2 = 1f - l0 - l1;
+                                    if (l0 < -0.02f || l1 < -0.02f || l2 < -0.02f) continue;
+                                    best = Mathf.Min(best, Vector3.Distance(zw, l0 * zsv[zst[k]] + l1 * zsv[zst[k + 1]] + l2 * zsv[zst[k + 2]]));
+                                }
+                                if (best == float.MaxValue) { zmiss++; continue; }
+                                zdMin = Mathf.Min(zdMin, best); zdMax = Mathf.Max(zdMax, best);
+                            }
+                        }
+                        R("1.9.17 airbrake panels carry the livery: every panel paint vertex has the atlas UV0 of the fus_rear skin point 3-5 mm under it (same texels as the skin beneath on every livery; the atlas is not re-packed, the guard row above is checked without the panels)",
+                            zn > 0 && zmiss == 0 && zdMin >= 0.003f && zdMax <= 0.005f, $"{zn} paint vertices, {zmiss} with a UV outside fus_rear's paint triangles, skin point {zdMin * 1000f:F2}..{zdMax * 1000f:F2} mm away");
+                    }
+                    {   // the opening sweep: panels clear of every other renderer of the aircraft (bounds in the aircraft frame) except fus_rear and the wells
+                        Bounds zB(MeshFilter m) { var vs = m.sharedMesh.vertices; var bb = new Bounds(inst.transform.InverseTransformPoint(m.transform.TransformPoint(vs[0])), Vector3.zero); foreach (var v in vs) bb.Encapsulate(inst.transform.InverseTransformPoint(m.transform.TransformPoint(v))); return bb; }
+                        var zOther = inst.GetComponentsInChildren<MeshFilter>(true).Where(m => m.sharedMesh != null && m.gameObject.layer != 3 && !m.name.StartsWith("airbrake_") && (m.name.StartsWith("stab_") || m.name.StartsWith("elevator_") || m.name.StartsWith("slimelight_") || m.name == "fin" || m.name.StartsWith("rudder") || m.name.StartsWith("fus_tail") || m.name.StartsWith("tailhook"))).Select(m => (m.name, zB(m))).ToList();
+                        var zKeep = zHinges.Select(t => t.localRotation).ToList(); var zHit = new List<string>();
+                        try
+                        {
+                            for (int zdeg = 0; zdeg <= (int)AirbrakeMaxAngle1917; zdeg += 5)
+                            {
+                                for (int zi = 0; zi < zHinges.Count; zi++) { zHinges[zi].localRotation = zKeep[zi]; zHinges[zi].Rotate(new Vector3(zdeg, 0f, 0f), Space.Self); }
+                                foreach (var zh in zHinges) foreach (var zmf in zh.GetComponentsInChildren<MeshFilter>(true))
+                                {
+                                    var zb = zB(zmf);
+                                    foreach (var (zon, zob) in zOther) if (zb.Intersects(zob) && !zon.StartsWith("fus_tail")) zHit.Add($"{zmf.name} x {zon} at {zdeg} deg");
+                                }
+                            }
+                        }
+                        finally { for (int zi = 0; zi < zHinges.Count; zi++) zHinges[zi].localRotation = zKeep[zi]; }
+                        R("1.9.17 airbrake panels clear of the tailplane, elevators, fin, rudder, hook and the gear-down strips, shut and at every 5 deg of the opening (bounds in the aircraft frame; the Blender check sweeps the real meshes)",
+                            zOther.Count > 0 && zHit.Count == 0, zHit.Count == 0 ? $"{zOther.Count} objects swept" : string.Join("; ", zHit.Take(4)));
+                    }
+                }
                 // R4: the stock kit (memory kitbash-stock-parts) is referenced, not copied: only the fighter1_joystick / fighter1_throttle / ejectionSeat PLACEHOLDER meshes
                 var stockKit = new HashSet<string> { "fighter1_joystick_PLACEHOLDER", "fighter1_throttle_PLACEHOLDER", "ejectionSeat_PLACEHOLDER" };
                 var kitUsed = inst.GetComponentsInChildren<MeshFilter>(true).Where(m => m.sharedMesh != null && R4Cockpit && (stockKit.Contains(m.sharedMesh.name) || stockKit.Contains(System.IO.Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(m.sharedMesh))))).Select(m => m.name).ToList();
@@ -3322,6 +3537,7 @@ namespace B25HTools
             foreach (var mr in PartRenderers(p.gameObject))
             {
                 if (mr.gameObject.layer == 3) continue;
+                if (mr.name.StartsWith("airbrake_")) continue;   // 1.9.17: the damage diagram and the map icon are drawn from the 1.9.16 meshes only (the panels / wells are 2-5 mm proud plates on fus_rear)
                 var mf = mr.GetComponent<MeshFilter>(); if (mf == null || mf.sharedMesh == null) continue;
                 if (mr.sharedMaterials.Length > 0 && mr.sharedMaterials[0] == mats["propdisc"]) continue;
                 var m = mf.sharedMesh; var v = m.vertices; var tr = mf.transform;

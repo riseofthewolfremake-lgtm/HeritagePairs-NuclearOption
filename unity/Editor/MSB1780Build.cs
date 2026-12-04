@@ -381,7 +381,8 @@ namespace B25HTools
             foreach (var n in want)
             {
                 var src = Path.Combine(RepoTextures, n + ".png");
-                if (n == "msb17_skin_m" && !File.Exists(src)) src = Path.Combine(RepoTextures, "msb17_skin_m_usaaf_od.png");   // per-livery metal maps: the default livery's
+                if (n == "msb17_skin_m" && !File.Exists(src) && Liveries.Count > 0)   // per-livery metal maps: the default (first) livery's.
+                    src = Path.Combine(RepoTextures, "msb17_skin_m_" + Liveries[0].file.Replace("msb17_livery_", "") + ".png");   // 1.9.17: was the B-17G name 'usaaf_od' (no such MSB file -> flat fallback since 1.9.0)
                 var dst = $"{Folder}/Textures/{n}.png";
                 bool real = File.Exists(src);
                 if (real) File.Copy(src, dst, true);

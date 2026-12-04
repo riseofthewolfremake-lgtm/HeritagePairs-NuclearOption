@@ -77,6 +77,11 @@ rep('CS("rudder", "CAS1:rudder_L", 0, 0, -22f, 40f);', 'CS("rudder", "CAS1:rudde
 rep('const float MainK = 1.6e6f, MainC = 1.3e5f, MainMaxComp = 0.45f, TailK = 3.5e5f, TailC = 3.0e4f;',
     'const float MainK = 2.4e6f, MainC = GearDamp193 ? 2.9e5f : 1.95e5f, MainMaxComp = 0.45f, TailK = GearDamp193 ? 6.5e5f : 5.2e5f, TailC = GearDamp193 ? 6.0e4f : 4.5e4f, TailMaxComp = GearDamp193 ? 0.36f : 0.30f;   // 1.9.0 MSB: 1.5 x the B-17G (34-43 t on the same legs); 1.9.3: main damping x1.49 (rebound after the AI touchdown; per-step c dt / m 2.93 on wing_inner, under the B-25H 3.33 that runs smooth), tail 6.5e5 / 6.0e4 / break 0.36 (5 m/s sink 3-point touchdown 0.31 m: tools/flightmodel/msb1780_touchdown.py)')
 rep('maxComp = 0.30f, mass = 80f,', 'maxComp = TailMaxComp, mass = 80f,')
+# 1.9.17: the B-17G's default-livery metal map name came across with only the prefix renamed (msb17_skin_m_usaaf_od.png, no such MSB file),
+# so every MSB-17 since 1.9.0 shipped the flat 8x8 fallback. The MSB takes its own default (first) livery's map.
+rep('if (n == "msb17_skin_m" && !File.Exists(src)) src = Path.Combine(RepoTextures, "msb17_skin_m_usaaf_od.png");   // per-livery metal maps: the default livery\'s',
+    'if (n == "msb17_skin_m" && !File.Exists(src) && Liveries.Count > 0)   // per-livery metal maps: the default (first) livery\'s.\n'
+    '                    src = Path.Combine(RepoTextures, "msb17_skin_m_" + Liveries[0].file.Replace("msb17_livery_", "") + ".png");   // 1.9.17: was the B-17G name \'usaaf_od\' (no such MSB file -> flat fallback since 1.9.0)')
 rep('const float MainFriction = 0.8f, MainBrakeShare = 0.275f;', 'const float MainFriction = 0.8f, MainBrakeShare = 0.35625f;   // 1.9.2 MSB: 0.34 -> 0.356 = BrakeFriction 0.285, the most the nose-over rule allows (tail-up CoM angle 19.4 deg in msb1780_ground.py - atan 0.285 = 3.5 deg). In game 1.9.0 the 3-point stop measured 0.22 g against the 0.272 tail-up figure: 16 % of the weight sits on the unbraked tail wheel (wlog: mains 267 / tail 51 kN), so 3-point braking = 0.285 x 0.84 = 0.24 g (+ the 1.9.2 airbrake at idle)')
 rep('const float BrakeFriction = 0.22f, MainContactArea = 0.09f', 'const float BrakeFriction = 0.285f, MainContactArea = 0.12f')
 # 1.9.2: flaps follow the speed schedule from 72 m/s (fully down at 58; were 63 / 52): more lift at the heavy lift-off (~62 m/s) and drag on final
