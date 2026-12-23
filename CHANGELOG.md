@@ -2,6 +2,30 @@
 
 Heritage Pairs, newest first. Versions before 1.9.10 were private test builds and were never released.
 
+## 1.9.18 (game 0.35.x, tested on 0.35.3)
+
+All eight aircraft work on game 0.35. **1.9.18 needs game 0.35.x and Blueprinter 2.2.0 or newer.** It does not work on game 0.34.6:
+players on 0.34.6 stay on 1.9.17, and 1.9.17 does not work on 0.35.
+
+- **Game 0.35 port of all eight aircraft:** the game's new loadout format, engine power curve, sounds and autopilot settings are filled
+  in, starting from the 0.34.6 values. Measured on 0.35.3: top speed within 4 % of 0.34.6 on all eight; the B-17G climbs about 10 %
+  slower and the LF-40 about 5-15 % faster (the MSB-17's climb was not measured).
+- **Lasers do less damage than before (GA-25X, MSB-17).** They now follow the game's own 0.35 laser: a hit every 0.5 s (before: every
+  0.2 s), no fire below 50 kJ of charge, and a range loss that depends on air density. They still destroy missiles. Game 0.35 itself
+  gives no laser damage on parked vehicles.
+- **Light bombs follow the game's own 0.35 bombs (A6M2, Nimrod Mk I).** The special thin-case armour from 1.9.15 is not used on 0.35;
+  `[Weapons] BombArmor1915On035 = On` brings it back.
+- **Computer-flown B-25H lands again on 0.35.**
+- **MSB-17:** the turret error caused by 0.35 is gone.
+- **Wing joints** of the FD-32, Nimrod Mk I, A6M2 and LF-40 keep the stiffness they had on 0.34.6 (`[Port035] WingSolverPasses = Off`
+  in `b25h.port035.wingsolver.cfg` turns this off).
+- **Blueprinter fixes in the plugin:** saved loadouts keep the game's own weapons on Blueprinter 2.2.0, and the game's "Metal" physics
+  material is found under its new name.
+- Known issues: a computer-flown B-25H can hit hills in combat; an aircraft spawned in a hangar can start with its engines off (press
+  ignition; the game's own EW-25 did it too); the tail hook can drop by itself on low, slow descents (the game's own behaviour); wheel
+  brakes do not hold full throttle.
+- Plugin version 1.9.18.
+
 ## 1.9.17 (released 2026-12-04)
 
 Changes from the owner's report on 1.9.16. The owner tested the 1.9.17 test build in the game and approved it for release.

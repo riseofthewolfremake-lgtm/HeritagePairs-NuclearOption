@@ -20,6 +20,11 @@
             var rb = root.AddComponent<Rigidbody>();
             EditorUtility.CopySerialized(tpl["COIN"].GetComponent<Rigidbody>(), rb);
             CloneComp(tpl["COIN"].GetComponent<Aircraft>(), root);
+#if GAME035
+            // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.3 row 5): the 7 new Aircraft audio sources, cloned from the A-19 (CAS1)
+            // (B-17G, and the MSB-17 through gen_msb1780build.py, which reuses this BuildPrefab)
+            Port035.WireAircraftAudio(root.GetComponent<Aircraft>(), tpl["CAS1"].GetComponent<Aircraft>(), null, null);
+#endif
 
             // 3. structure
             var specs = Parts();

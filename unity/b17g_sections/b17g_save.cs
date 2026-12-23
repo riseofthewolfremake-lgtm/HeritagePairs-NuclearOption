@@ -40,12 +40,19 @@
             prm.liveries = livs;
             // loadouts: one entry per hardpoint set (Bomb Bay, then the gun stations in StationOrder)
             var ammo = stationSets.Select(x => x.ammo).ToList();
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.1): Loadout.weapons -> serialized _mounts (Port035.Lo), loadouts[1] -> DefaultPlayerLoadout
+            NuclearOption.SavedMission.Loadout LO(WeaponMount bay) => Port035.Lo(new[] { bay }.Concat(ammo));
+            Port035.SetPlayerDefault(prm, LO(Mount("bomb_250_internalx8")));
+            defaultKeys035 = Port035.W(Port035.PlayerDefault(prm)).Select(m => m == null ? "-" : m.jsonKey).ToArray();
+#else
             NuclearOption.SavedMission.Loadout LO(WeaponMount bay) => new NuclearOption.SavedMission.Loadout { weapons = new[] { bay }.Concat(ammo).ToList() };
             prm.loadouts = new List<NuclearOption.SavedMission.Loadout>
             {
                 new NuclearOption.SavedMission.Loadout { weapons = Enumerable.Repeat<WeaponMount>(null, 1 + ammo.Count).ToList() },
                 LO(Mount("bomb_250_internalx8")),
             };
+#endif
             prm.StandardLoadouts = new[]
             {
                 new StandardLoadout { Name = "General purpose (8 x PAB-250)", loadout = LO(Mount("bomb_250_internalx8")), FuelRatio = 0.6f },
@@ -84,6 +91,13 @@
             foreach (var u in root.GetComponentsInChildren<Unit>(true)) u.definition = def;
             var rb = root.GetComponent<Rigidbody>(); rb.mass = total;
             if (FireClear1814On && DefensiveTurrets) FireClear1814.Apply(root, L, FireClearJson);   // 1.8.14: after colliders / meshes / guns are final
+#if GAME035
+            {   // 2026-12-18 game 0.35 port (plan 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat power curve, gear angles, ...)
+                var pin035 = new List<string>(); Port035.PinOldBehaviour(root, prm, pin035); EditorUtility.SetDirty(prm);
+                foreach (var x in Port035.Notes.Concat(pin035)) L(x);
+                Port035.Notes.Clear();
+            }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/B17G.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);

@@ -1037,6 +1037,11 @@ namespace B25HTools
             var rb = root.AddComponent<Rigidbody>();
             EditorUtility.CopySerialized(tpl["COIN"].GetComponent<Rigidbody>(), rb);
             CloneComp(tpl["COIN"].GetComponent<Aircraft>(), root);
+#if GAME035
+            // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.3 row 5): the 7 new Aircraft audio sources, cloned from the A-19 (CAS1);
+            // the boost nozzles are not listed (they stay silent)
+            Port035.WireAircraftAudio(root.GetComponent<Aircraft>(), tpl["CAS1"].GetComponent<Aircraft>(), null, null);
+#endif
 
             // 3. structure: aero parts, re-parented so each part's transform parent is its parent part
             var specs = Parts();
@@ -1570,20 +1575,33 @@ namespace B25HTools
             var tj = CloneComp(tjSrc, bg);
             var jn = CloneComp(jnSrc, bg);
             tj.maxThrust = 1f; // ~0 N; non-zero keeps GetThrustRatio finite
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.3 row 6): turbineAudio is gone; two clip-less spool / intake sources, volume 0 (boost stays silent)
+            Port035.WireTurbojetAudio(tj, null, bg, silent: true);
+            S(tj, "nozzles", new[] { jn }); S(tj, "vectoringTransforms", new Transform[0]);
+#else
             S(tj, "turbineAudio", silent); S(tj, "nozzles", new[] { jn }); S(tj, "vectoringTransforms", new Transform[0]);
+#endif
             S(tj, "thrustVectoring", Vector3.zero); S(tj, "splitThrustFactor", 0f);
             S(tj, "fuelConsumptionMin", 0f); S(tj, "fuelConsumptionMax", 0f);
             S(tj, "criticalParts", new UnitPart[] { parts["engine_" + s], parts["prop_" + s] });
             S(tj, "failureMessage", ""); S(tj, "failureMessageAudio", null);
             S(jn, "part", parts["engine_" + s]); S(jn, "turbojet", tj); S(jn, "engine", null);
             S(jn, "thrustTransform", bg.transform); S(jn, "vectorTransforms", new Transform[0]); S(jn, "glow", null);
+#if GAME035
+            S(jn, "IRMin", 0f); S(jn, "IRMax", 0f);   // 2026-12-18 game 0.35 port (plan 3.3 row 7): thrustAudio / thrustMaxVolume are gone
+#else
             S(jn, "thrustAudio", silent); S(jn, "thrustMaxVolume", 0f); S(jn, "IRMin", 0f); S(jn, "IRMax", 0f);
+#endif
             S(jn, "thrustProportion", 1f); S(jn, "pitchThrust", 0f); S(jn, "rollThrust", 0f);
             var abs = (Array)G(jn, "afterburners");
             var ab = abs.Length > 0 ? abs.GetValue(0) : NewElem(jn, "afterburners");
             S(ab, "flameRenderer", fxr); S(ab, "nozzleGlowRenderer", fxr); S(ab, "thrustDirection", bg.transform); S(ab, "source", abSrc);
             S(ab, "throttleStart", 0.9f); S(ab, "throttleEnd", 1f); S(ab, "thrust", BoostThrust); S(ab, "fuelConsumption", BoostFuel);
             S(ab, "flameBrightness", 0f); S(ab, "nozzleGlowBrightness", 0f); S(ab, "temperature", 0f); S(ab, "IRIntensity", BoostIR);
+#if GAME035
+            Port035.WireAfterburnerSilent(ab, bg);   // 2026-12-18 game 0.35 port (plan 3.3 row 7): distantSource (no null check in Afterburner.Run, before the thrust)
+#endif
             var arr = Array.CreateInstance(ab.GetType(), 1); arr.SetValue(ab, 0); S(jn, "afterburners", arr);
             L($"boost {s}: Turbojet+JetNozzle on {bg.name}, afterburner {BoostThrust} N from throttle 0.9, fuel {BoostFuel} kg/s, IR {BoostIR}, failureEffect {(G(jn, "failureEffect") as Object)?.name}");
         }
@@ -2407,6 +2425,10 @@ namespace B25HTools
             }
             if (GunshipAITuning) { var pi = so2.FindProperty("preventInvertedFlight"); if (pi != null) pi.boolValue = true; }
             so2.ApplyModifiedPropertiesWithoutUndo();
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.5): preventInvertedFlight is gone; bankLimit 135 = the old limit (180 = none)
+            Port035.SetBankLimit(ap, GunshipAITuning ? 135f : 180f);
+#endif
         }
 
         // =================================================================== damage diagram + map icon (generated from our model)
@@ -2702,6 +2724,9 @@ namespace B25HTools
         }
 
         // =================================================================== assets
+#if GAME035
+        static string[] defaultKeys035;   // 2026-12-18 game 0.35 port: jsonKey per set of the designed player default (CHECK row "0.35 loadouts")
+#endif
         static GameObject SaveEverything()
         {
             // mesh bank (one asset, our meshes as sub-assets)
@@ -2724,6 +2749,9 @@ namespace B25HTools
 
             if (laserGO != null)
             {
+#if GAME035
+                { var pinL = new List<string>(); Port035.PinOldBehaviour(laserGO, null, pinL); foreach (var x in pinL) L("laser mount: " + x); }   // 2026-12-18 game 0.35 port (plan 3.8): Laser minCharge / nearClip 0
+#endif
                 var lp = PrefabUtility.SaveAsPrefabAsset(laserGO, Folder + "/GA25X_laser_mount.prefab");
                 Object.DestroyImmediate(laserGO); laserGO = null;
                 laserAmmo.prefab = lp; EditorUtility.SetDirty(laserAmmo);
@@ -2732,6 +2760,9 @@ namespace B25HTools
             // own tail-hook mount prefab (needs the mesh bank saved above)
             if (hookGO != null)
             {
+#if GAME035
+                { var pinH = new List<string>(); Port035.PinOldBehaviour(hookGO, null, pinH); foreach (var x in pinH) L("hook mount: " + x); }   // 2026-12-18 game 0.35 port (plan 3.8)
+#endif
                 var hp = PrefabUtility.SaveAsPrefabAsset(hookGO, Folder + "/GA25X_tailhook_mount.prefab");
                 Object.DestroyImmediate(hookGO); hookGO = null;
                 hookMount.prefab = hp; EditorUtility.SetDirty(hookMount);
@@ -2766,6 +2797,13 @@ namespace B25HTools
             // loadout index = hardpoint set index: 0 cannon, 1 20mm, 2 bay, 3 bay racks, 4 inner, 5 outer, 6 hook, 7 laser, 8 root, 9 mid (FourPylonsPerWing)
             WeaponMount M(string n) => Mount(n);
             var setCount = weaponManagerSetCount;
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.1): Loadout.weapons -> serialized _mounts (Port035.Lo), loadouts[1] -> DefaultPlayerLoadout
+            NuclearOption.SavedMission.Loadout LO(params WeaponMount[] w) => Port035.Lo(w.Concat(Enumerable.Repeat<WeaponMount>(null, Math.Max(0, setCount - w.Length))).Take(setCount));
+            var laser = laserAmmo;
+            Port035.SetPlayerDefault(prm, LO(ammoCannon, ammo20, M("bomb_500_internalx2"), null, M("AGM1_triple"), M("Rocket2_4Pod"), null, laser));
+            defaultKeys035 = Port035.W(Port035.PlayerDefault(prm)).Select(m => m == null ? "-" : m.jsonKey).ToArray();
+#else
             NuclearOption.SavedMission.Loadout LO(params WeaponMount[] w) => new NuclearOption.SavedMission.Loadout { weapons = w.Concat(Enumerable.Repeat<WeaponMount>(null, Math.Max(0, setCount - w.Length))).Take(setCount).ToList() };
             var laser = laserAmmo;
             prm.loadouts = new List<NuclearOption.SavedMission.Loadout>
@@ -2773,6 +2811,7 @@ namespace B25HTools
                 LO(),
                 LO(ammoCannon, ammo20, M("bomb_500_internalx2"), null, M("AGM1_triple"), M("Rocket2_4Pod"), null, laser),
             };
+#endif
             prm.StandardLoadouts = new[]
             {
                 new StandardLoadout { Name = "Gunship", loadout = FourPylonsPerWing
@@ -2824,6 +2863,13 @@ namespace B25HTools
 
             foreach (var u in root.GetComponentsInChildren<Unit>(true)) u.definition = def;
             var rb = root.GetComponent<Rigidbody>(); rb.mass = total;
+#if GAME035
+            {   // 2026-12-18 game 0.35 port (plan 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat power curve, gear angles, ...)
+                var pin035 = new List<string>(); Port035.PinOldBehaviour(root, prm, pin035); EditorUtility.SetDirty(prm);
+                foreach (var x in Port035.Notes.Concat(pin035)) L(x);
+                Port035.Notes.Clear();
+            }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/GA25X.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);
@@ -2934,7 +2980,11 @@ namespace B25HTools
                     R("hybrid boost: per engine a ~0 N Turbojet + JetNozzle afterburner on the engine part (flag)", !HybridBoost ? tjs.Length == 0 :
                         tjs.Length == 2 && jns.Length == 2 && jns.All(j => G(j, "part") is UnitPart up && up.name.StartsWith("engine_") && G(j, "failureEffect") != null && ((Array)G(j, "afterburners")).Length == 1
                             && ((Array)G(j, "afterburners")).Cast<object>().All(a => G(a, "flameRenderer") != null && G(a, "nozzleGlowRenderer") != null && G(a, "source") != null))
+#if GAME035
+                        && tjs.All(t => t.maxThrust <= 1f && ((UnitPart[])G(t, "criticalParts")).Length == 2 && G(t, "turbineSpoolAudio") != null && G(t, "turbineIntakeAudio") != null),   // 2026-12-18 game 0.35 port
+#else
                         && tjs.All(t => t.maxThrust <= 1f && ((UnitPart[])G(t, "criticalParts")).Length == 2 && G(t, "turbineAudio") != null),
+#endif
                         string.Join(", ", jns.Select(j => $"{j.name}: part {(G(j, "part") as UnitPart)?.name} ab {string.Join("/", ((Array)G(j, "afterburners")).Cast<object>().Select(a => $"{G(a, "thrust")} N from {G(a, "throttleStart")} fuel {G(a, "fuelConsumption")}"))}")));
                 }
                 R("each prop has its own PropStrikeDetector (trigger, layer 15)", props.All(p => G(p, "propStrikeDetector") is PropStrikeDetector d && d.gameObject.layer == 15 && ((Collider)G(p, "propDiscCollider")).isTrigger), "");
@@ -3305,16 +3355,27 @@ namespace B25HTools
                     foreach (var sl in prm.StandardLoadouts)
                     {
                         float m = allParts.Sum(p => p.mass) + fuelCap * sl.FuelRatio;
+#if GAME035
+                        var slw = Port035.W(sl.loadout);   // 2026-12-18 game 0.35 port: Loadout.weapons -> mounts
+                        for (int i = 0; i < slw.Count; i++)
+                        {
+                            var wmt = slw[i]; if (wmt == null) continue;
+#else
                         for (int i = 0; i < sl.loadout.weapons.Count; i++)
                         {
                             var wmt = sl.loadout.weapons[i]; if (wmt == null) continue;
+#endif
                             if (i >= sets.Length || !sets[i].weaponOptions.Contains(wmt)) badLo.Add($"{sl.Name}[{i}] {wmt.jsonKey}");
                             m += wmt.mass * (i < sets.Length ? sets[i].hardpoints.Count : 1);
                         }
                         masses.Add($"{sl.Name} {m / 1000f:F1} t");
                         if (m > 17500f) badLo.Add($"{sl.Name} {m:F0} kg > MTOW");
                     }
+#if GAME035
+                    R("standard loadouts: valid options per set, take-off mass <= 17.5 t (mount mass x hardpoints + fuel ratio)", badLo.Count == 0 && Port035.W(Port035.PlayerDefault(prm)).Count == sets.Length && prm.StandardLoadouts.All(l => Port035.W(l.loadout).Count == sets.Length), (badLo.Count > 0 ? "BAD " + string.Join("; ", badLo) + " | " : "") + string.Join(", ", masses));
+#else
                     R("standard loadouts: valid options per set, take-off mass <= 17.5 t (mount mass x hardpoints + fuel ratio)", badLo.Count == 0 && prm.loadouts.All(l => l.weapons.Count == sets.Length) && prm.StandardLoadouts.All(l => l.loadout.weapons.Count == sets.Length), (badLo.Count > 0 ? "BAD " + string.Join("; ", badLo) + " | " : "") + string.Join(", ", masses));
+#endif
                 }
                 R("fuel 3,800 kg in the wings", Mathf.Abs(inst.GetComponentsInChildren<FuelTank>(true).Sum(f => (float)G(f, "fuelCapacity")) - FuelKg) < 1f, $"{inst.GetComponentsInChildren<FuelTank>(true).Length} tanks");
                 {   // 1.8.3 (user review item 9): stock internals
@@ -3442,7 +3503,11 @@ namespace B25HTools
                         c76 == null ? "76 mm gun not found" : $"{c76.info.name}: antiSurface {c76.info.effectiveness.antiSurface} antiAir {c76.info.effectiveness.antiAir} maxRange {c76.info.targetRequirements.maxRange}");
                 }
                 R("AI/flight parameters (g 5, 164 m/s, take-off speed / 350 m, floor 300 m / 1.8.1 120 m)", Mathf.Approximately(prm.aircraftGLimit, 5f) && Mathf.Approximately(prm.maxSpeed, 164f) && Mathf.Approximately(prm.takeoffDistance, 350f) && Mathf.Approximately(prm.takeoffSpeed, StolFlaps ? 44f : 47f) && (!GunshipAITuning || prm.minimumRadarAlt >= (AIFloorStock181 ? 120f : 300f)),
+#if GAME035
+                    $"gLimit {prm.aircraftGLimit}, maxSpeed {prm.maxSpeed}, takeoff {prm.takeoffSpeed}/{prm.takeoffDistance}, minRadarAlt {prm.minimumRadarAlt}, turningRadius {prm.turningRadius}, bankLimit {(app ? G(app, "bankLimit") : "-")}");   // 2026-12-18 game 0.35 port
+#else
                     $"gLimit {prm.aircraftGLimit}, maxSpeed {prm.maxSpeed}, takeoff {prm.takeoffSpeed}/{prm.takeoffDistance}, minRadarAlt {prm.minimumRadarAlt}, turningRadius {prm.turningRadius}, preventInverted {(app ? G(app, "preventInvertedFlight") : "-")}");
+#endif
                 {   // 1.8.6 offline F: nose leg on dirt (tools/flightmodel/nose_soft_ground.py)
                     var lgs186 = inst.GetComponentsInChildren<LandingGear>(true).ToList();
                     var nose186 = lgs186.FirstOrDefault(g => g.name == "gear_nose_leg");
@@ -3489,6 +3554,17 @@ namespace B25HTools
                         if (ba.Intersects(bb) && !jointPairs.Contains((allParts[i], allParts[j]))) unjoined.Add($"{allParts[i].name}/{allParts[j].name}");
                     }
                 R("every overlapping hull pair is jointed", unjoined.Count == 0, string.Join(",", unjoined));
+#if GAME035
+                // 2026-12-18 game 0.35 port: the shared 0.35 rows (loadouts, engines, audio, boost turbojet / afterburner audio, joints, bank limit, pins, guns)
+                foreach (var r035 in Port035.Rows(inst, prm, new Port035.Expect { key = "GA25X", bankLimit = GunshipAITuning ? 135f : 180f, audioDonor = "CAS1", boost = HybridBoost, defaultLoadoutKeys = defaultKeys035 }))
+                    R(r035.name, r035.ok, r035.detail);
+                if (LaserAsMountPrefab && laserAmmo != null && laserAmmo.prefab != null)
+                {   // the laser lives in its mount prefab, outside inst: its pinned fields are checked here
+                    var lz = laserAmmo.prefab.GetComponentsInChildren<Laser>(true);
+                    var lzr = Port035.LaserRow("GA25X", lz, PowerMaxCharge);   // 2026-12-23 "Follow 0.35 stock": the live stock Laser_EW1 values (minCharge 50 kJ, nearClip 2, fireDamage 40, tick 0.5 s)
+                    R("GA25X 0.35 laser mount pinned (stock Laser_EW1: minCharge 50 kJ, nearClip 2, fireDamage 40, damageTickRate 0.5)", lzr.Item2, lzr.Item3);
+                }
+#endif
             }
             finally { Object.DestroyImmediate(inst); }
 

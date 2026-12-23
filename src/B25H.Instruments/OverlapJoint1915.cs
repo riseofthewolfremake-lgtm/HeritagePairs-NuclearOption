@@ -26,6 +26,9 @@
 // Multiplayer: joints are simulated by the LocalSim owner (the server for AI, the owning client for a player's aircraft): this runs on every
 // machine, deterministic and idempotent. Real damage still breaks parts: ApplyDamage scales the remaining (primary + grandparent) joints.
 // Config [Physics] OverlapJoint1915 = Auto (on) / On / Off. Any exception switches it off for the session.
+// 2026-12-18 game 0.35 port: UnitPart.AttachInfo became a protected struct whose field is ParentPart (0.35 UnitPart.cs:9-13); the lookup tries   [port035 2026-12-18]
+// parentPart (0.34.6) first, then ParentPart, and logs which one bound. Reading through FieldInfo.GetValue on the boxed struct works; a part   [port035 2026-12-18]
+// without attach info has Valid = false and ParentPart = null in 0.35, so AttachParent1915 still returns null for it.   [port035 2026-12-18]
 //
 // Round 3 (acceptance run of round 2, 2026-11-27 02:42-02:45): 0 parts lost without damage and every B-17G tail stayed on, but 2 GRANDPARENT
 // joints broke at hp 100 with no earlier damage: B-25H fus_nose -> fus_forward F 331,753 > bf 300,000 in taxi at 6.8 m/s while its primary
@@ -227,6 +230,8 @@ namespace B25H.Instruments
             {
                 attachInfoF1915 = HarmonyLib.AccessTools.Field(typeof(UnitPart), "attachInfo");
                 parentPartF1915 = attachInfoF1915 != null ? HarmonyLib.AccessTools.Field(attachInfoF1915.FieldType, "parentPart") : null;
+                if (attachInfoF1915 != null && parentPartF1915 == null) parentPartF1915 = HarmonyLib.AccessTools.Field(attachInfoF1915.FieldType, "ParentPart");   // [port035 2026-12-18] game 0.35: AttachInfo is a struct with the field ParentPart; 0.34.6 binds parentPart on the line above, so nothing changes there
+                if (parentPartF1915 != null) Logger.LogInfo("1.9.15 attach info: " + (parentPartF1915.Name == "parentPart" ? "parentPart (0.34.6)" : "ParentPart (0.35)") + " bound");   // [port035 2026-12-18]
                 var m = HarmonyLib.AccessTools.Method(typeof(Aircraft), "SetComplexPhysics");
                 if (m == null || attachInfoF1915 == null || parentPartF1915 == null) { overlapBroken1915 = true; Logger.LogWarning("1.9.15 overlap joints: disabled (Aircraft.SetComplexPhysics / UnitPart.attachInfo not found)"); return; }
                 H1915.Patch(m, postfix: HM1915(nameof(ComplexPhysicsPostfix1915)));

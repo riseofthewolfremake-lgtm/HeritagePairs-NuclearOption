@@ -38,7 +38,7 @@ of the emblems.
 
 | Tool | Author | Used for | Licence / terms |
 |---|---|---|---|
-| [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) (`com.nikkorap.blueprinter`) 2.1.1 | nikkorap | Loads the `.nobp` pack into the game; its Unity editor package builds the pack. Required at run time, not included. | MIT |
+| [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) (`com.nikkorap.blueprinter`) 2.2.0 or newer (1.9.17 and earlier: 2.1.1) | nikkorap | Loads the `.nobp` pack into the game; its Unity editor package builds the pack. Required at run time, not included. | MIT |
 | [BepInEx](https://github.com/BepInEx/BepInEx) 5 | BepInEx contributors | Plugin loader. Required at run time, not included. | LGPL-2.1 |
 | [Harmony](https://github.com/pardeike/Harmony) (ships with BepInEx) | Andreas Pardeike | Method patches in the plugin. Not included. | MIT |
 | Unity 2022.3 editor, Blender 5.2 | Unity Technologies, Blender Foundation | Build tools only. The pack carries three compiled shaders of Unity's Universal Render Pipeline (Lit and two fallback shaders), as any Unity asset bundle does; nothing else of them is included. | Their own licences |

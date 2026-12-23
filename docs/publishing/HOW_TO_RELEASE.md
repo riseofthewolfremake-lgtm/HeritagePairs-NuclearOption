@@ -24,7 +24,8 @@ For the person who publishes (the repository owner). Every step that uploads som
 
 1. Copy `Heritage Pairs_X.Y.Z.nobp`, `B25H.Instruments.dll` and `meta.json` into a folder that is never changed again
    (`frozen_X.Y.Z`).
-2. Make the release zip: `python tools/make_release_zip.py <frozen_X.Y.Z> <release_X.Y.Z> X.Y.Z`.
+2. Add a new file date for the version to `DATES` in `tools/make_release_zip.py` (BepInEx keeps its old plugin list when an updated
+   DLL has the same date as the one it replaces). Make the release zip: `python tools/make_release_zip.py <frozen_X.Y.Z> <release_X.Y.Z> X.Y.Z`.
    It writes `HeritagePairs_X.Y.Z.zip` and prints its sha256. The zip holds exactly two files at its root, the `.nobp` and
    the DLL, with no folder and no `meta.json`: NOMM unpacks the archive as it is into the mod's folder and writes its own
    `meta.json`. Do not add a readme or licence file to the zip.
@@ -84,7 +85,7 @@ hash differs. Publish a new version instead.
 An aircraft the user has not yet called done never goes into a release. **The A6M2 Zero (jsonKey `A6M2`) was gated from 2026-11-18 and
 was released in 1.9.15** (user approval 2026-11-27, after testing the r8 dev pack). **Its modernised twin, the LF-40 Zero (jsonKey `LF40`),
 was gated from 2026-11-28 and released in 1.9.16** (user approval 2026-12-04, after testing the r7b / r8 dev packs). Any later aircraft is
-gated the same way until the user says that aircraft is done. Since 1.9.16 the gate is a list that is empty again:
+gated the same way until the user says that aircraft is done. The gate is a list, empty when nothing is in work:
 
 - **`unity/Editor/FamilyBuild.cs`:** `ShipGated` lists each unreleased aircraft as `new GatedAircraft(key, folder, generatorType)`.
   The generator is called by name, so the public tree compiles without its source. `ReleasedKeys` lists the definitions every release
@@ -99,6 +100,35 @@ gated the same way until the user says that aircraft is done. Since 1.9.16 the g
 - **Check on the built file:** `tools/pack_asset_report.py` (step 2.3) prints `SHIP GATE: unreleased-aircraft assets in the pack: N`
   for the folder names in its `SHIP_GATED` list (empty since 1.9.15) and exits 1 when N is not 0 (`--allow-dev` for a dev report).
 - **Public tree:** add the aircraft's path patterns to `EXCLUDE` in `tools/make_public_tree.py` while it is gated, and keep its plugin
-  hooks out of shared files (or behind partial methods in its own files), so the public source still builds the released DLL. Since
+  hooks out of shared files (or behind partial methods in its own files), so the public source still builds the released DLL. Lines that
+  end in the gate mark are left out of the public copy of the three scripts that carry them. Since 1.9.18 the release script builds the
+  DLL from that public view (`make_public_tree.py --src`), so the released DLL and the published source agree by construction. Since
   1.9.15 nothing is excluded for the A6M2 and since 1.9.16 nothing for the LF-40 (its `# @gate` lines and the `tools/lf40_devstrip.py`
   public view are gone from `make_public_tree.py`): the public tree is the repository's files as they are, and it builds the released DLL.
+
+## Game 0.35 builds (1.9.18 and later)
+
+Added 2026-12-20, first used for 1.9.18. Since game 0.35 (Unity 6) the release pack is built differently from steps 1.2-1.3 above;
+everything else (freeze, zip, repository, GitHub release, NOMNOM) stays as described.
+
+- **Project:** the 0.35 Blueprinter project `nuclearoption-ref\BlueprinterProject035\Blueprinter-Editor` (Unity 2022.3.62f2, fed the
+  0.35 game assemblies). The 0.34.6 project `nuclearoption-ref\BlueprinterProject` builds only
+  the 0.34.6 view (1.9.17) and is not used for 0.35 releases.
+- **Symbol:** the builders carry the 0.35 code in `#if GAME035` blocks. The build scripts write `Assets/csc.rsp` with `-define:GAME035`
+  and require the log line `[B25H] GAME035 build: game 0.35 data names`. Under the symbol `FamilyBuild` writes `meta.json` with
+  gameVersion 0.35 and Blueprinter 2.2.0.
+- **Dev pack (testing only):** `bash tools/build_dev_pack_035.sh <name> <0.35 project> <Unity.exe>`.
+- **Release pack:** `bash tools/build_release_pack_035.sh X.Y.Z <0.35 project> <Unity.exe>`. It builds the plugin into
+  `build\instruments_X.Y.Z` (the path `FamilyBuild.InstrumentsDll` must name), runs Unity with no dev switch, and stops unless the
+  version is set in all places of step 1.1 and in the two companion plugins (`Port035Blueprinter.cs`, `WingSolver035.cs`), all eight
+  released aircraft report `CHECK ALL PASS`, every aircraft in `FamilyBuild.ShipGated` reports `not built (release: ship gate)`, the pack
+  lists exactly `FamilyBuild.ReleasedKeys`, the `FAMILY PACK` line has no `DEV`, and `meta.json` says gameVersion 0.35. Its evidence goes
+  to `unitylogs\release_pack_X.Y.Z_evidence.txt`.
+- **Plugin:** `tools/build_instruments.sh` compiles against the game install, which must be the game build the README names (0.35.3:
+  Steam build 27560655, `Assembly-CSharp.dll` sha256 `716c1218c0de...`). The DLL carries the 0.35 Blueprinter fixes
+  (`Port035Blueprinter.cs`, own plugin GUID `b25h.port035.blueprinter`); with `Auto` they switch on whenever the game is 0.35, whatever
+  the Blueprinter version (on 2.2.1 the loadout part repeats what Blueprinter already does).
+- **Compile check:** `bash tools/check_035_compile.sh <tag>` must end in `OK` (0.34.6 view byte-identical, 0.35 view 0 errors).
+- **Smoke test:** on the current game build with the Blueprinter version players get from NOMM at that time.
+- **NOMNOM:** a new game version and a new Blueprinter minimum are not copied by NOMNOM's updater (section 5). After the first 0.35
+  release (1.9.18): the game-version issue (0.34.6 -> 0.35.3) and a pull request for `extends` 2.1.1 -> 2.2.0.

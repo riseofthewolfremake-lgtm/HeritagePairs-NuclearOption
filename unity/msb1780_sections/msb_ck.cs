@@ -56,6 +56,11 @@
                 // only); the lamps are in neither cockpitRenderers nor exteriorRenderers (the stock SFB-81 / EW-25 pattern), so only it switches them
                 var cwl = CloneComp(TplComp<global::CockpitWarningLights>("EW1:cockpit_F_int"), Find("cockpit_interior").gameObject);
                 S(cwl, "lightRenderers", warnLamps.ToArray()); S(cwl, "aircraft", aircraft);
+#if GAME035
+                // 2026-12-18 game 0.35 port (plan 3.3 row 8): terrainWarningRenderer is toggled with no null check BEFORE the missile-lamp blink
+                // code; a hidden mesh-less renderer keeps the 1.9.5 deck unchanged (terrainWarningClip stays the EW-25's)
+                S(cwl, "terrainWarningRenderer", Port035.HiddenRenderer(Find("cockpit_interior"), "terrain_warning035", warnLamps[0].gameObject.layer));
+#endif
                 L($"CockpitWarningLights on cockpit_interior: {warnLamps.Count} lamps ({string.Join(", ", warnLamps.Select(r => r.name))})");
             }
 

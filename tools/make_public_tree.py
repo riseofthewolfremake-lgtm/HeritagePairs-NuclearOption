@@ -1,6 +1,8 @@
 """Build the public-repo tree of Heritage Pairs from this (private) repo: only what is needed to read, rebuild and trust the mod.
 
   python tools/make_public_tree.py <out dir>          (the out dir must not exist or must be empty apart from .git)
+  python tools/make_public_tree.py --src <out dir>    only src/B25H.Instruments and tools/build_instruments.sh, no scan: the source the released
+                                                      DLL is built from (tools/build_release_pack_035.sh)
 
 For a later version the public repository already has history: build the tree into an empty scratch folder, then make the repository's
 working copy equal to it (delete what is gone, copy what is new or changed), `git add -A` and add ONE commit on top. Never rewrite or
@@ -28,9 +30,9 @@ INCLUDE = ['README.md', 'LICENSE', 'LICENSE-ASSETS', 'CREDITS.md', 'CHANGELOG.md
            'unity/*',
            'blender/*',
            'assets/*',
-           'tools/build_instruments.sh', 'tools/make_release_zip.py', 'tools/pack_asset_report.py', 'tools/pack_strings199.py', 'tools/atlas_pack_check1816.py',
+           'tools/build_instruments.sh', 'tools/build_release_pack_035.sh', 'tools/make_release_zip.py', 'tools/pack_asset_report.py', 'tools/pack_strings199.py', 'tools/atlas_pack_check1816.py',
            'tools/nomnom_schema_check.py', 'tools/make_public_tree.py', 'tools/paint_out_marks1910.py', 'tools/pack_texture_diff1910.py',
-           'docs/publishing/HeritagePairs.json', 'docs/publishing/pack_asset_report_1.9.17.txt',      # the current release's report only
+           'docs/publishing/HeritagePairs.json', 'docs/publishing/pack_asset_report_1.9.18.txt',      # the current release's report only
            'docs/publishing/RELEASE_NOTES_*.md', 'docs/publishing/HOW_TO_RELEASE.md']
 EXCLUDE = ['*/__pycache__/*', '*.pyc', '*.blend1',
            # ship gate: an aircraft the user has not released yet is listed here by path pattern, one line per pattern group, each line
@@ -51,12 +53,13 @@ EXCLUDE = ['*/__pycache__/*', '*.pyc', '*.blend1',
            'assets/model_b17g/src/fal/remesh/ck_yoke_remesh*']               # first-round yoke model, replaced by ck_yoke2 (its hub carries an insignia-like badge)
 EXTRA = []      # untracked files to take as well (none)
 GATE_MARK = '# @' + 'gate'      # a source line of this file ending in this mark is a ship-gate line: not copied into the public tree
+GATE_FILES = ('tools/make_public_tree.py', 'tools/pack_asset_report.py', 'tools/build_release_pack_035.sh')     # files whose ship-gate lines are dropped
 
 
 def public_copy_text(rel, text):
-    """the text a tracked file gets in the public tree: as it is, except this file, whose ship-gate lines are dropped (an unreleased
+    """the text a tracked file gets in the public tree: as it is, except the GATE_FILES, whose ship-gate lines are dropped (an unreleased
     aircraft's name must not appear in the public tree, not even in the exclusion list)."""
-    if rel != 'tools/make_public_tree.py':
+    if rel not in GATE_FILES:
         return text
     return ''.join(l for l in text.splitlines(True) if not l.rstrip().endswith(GATE_MARK))
 
@@ -143,20 +146,25 @@ def match(path, pats):
 
 
 def main():
-    out = os.path.abspath(sys.argv[1])
+    src_only = sys.argv[1] == '--src'
+    out = os.path.abspath(sys.argv[2 if src_only else 1])
     if os.path.exists(out) and [x for x in os.listdir(out) if x != '.git']:
         print('out dir is not empty:', out); sys.exit(2)
     tracked = [f for f in subprocess.run(['git', '-C', REPO, 'ls-files'], capture_output=True, text=True).stdout.split('\n') if f]
     take = [f for f in select(tracked + EXTRA) if os.path.exists(os.path.join(REPO, f))]
+    if src_only:
+        take = [f for f in take if f.startswith('src/B25H.Instruments/') or f == 'tools/build_instruments.sh']
     # 1.9.15 / 1.9.16: every file goes out as it is in the repository (the dev strips of the two Zeros are no longer applied: the released
     # DLL is built from exactly this source)
     for f in take:
         dst = os.path.join(out, f)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        if f == 'tools/make_public_tree.py':
+        if f in GATE_FILES:
             open(dst, 'w', encoding='utf-8', newline='').write(public_copy_text(f, open(os.path.join(REPO, f), encoding='utf-8', newline='').read()))
         else:
             shutil.copyfile(os.path.join(REPO, f), dst)
+    if src_only:
+        print(f'PUBLIC SOURCE {out}: {len(take)} files'); return
     open(os.path.join(out, '.gitignore'), 'w', newline='\n').write(GITIGNORE)
     open(os.path.join(out, '.gitattributes'), 'w', newline='\n').write(GITATTRIBUTES)
     # ---------------- scan the copy

@@ -123,6 +123,26 @@ namespace B25HTools
         // 254 m AGL with the gear UP (only a detached nacelle_R does that, LandingGear.OnPartDetached) 9 s before impact. false = 1.8.5.
         const bool AITerrain186F = true;
         const float AIGLimit186F = 9f, AIFloor186F = 250f;
+#if GAME035
+        // 2026-12-20 game 0.35.2 AI landing (user: retune the AI landing). In game (study\game0352_test, 4 of 4 AI B-25Hs lost, stock COIN landed):
+        // turningRadius 2000 sets the landing pattern (AIPilotLandingState: glideslope aim point 3 x radius out, circuit up to ~8 km from the
+        // runway). The game re-picks the nearest airbase every 10 s while joining the pattern, so the wide circuit handed the B-25H over
+        // to the K92 Highway Strip, runway 05 reversed, whose stock glide path (fixed slope, ignoreCollisions, no terrain following) runs
+        // 9-33 m into a ridge 3.5-4.0 km out; every loss was 4.1-4.3 km out at ralt 3-6 m in Stabilized Approach (entered ~2.7 x radius out).
+        // true = 1000, the stock COIN / CAS1 value: the circuit stays near the chosen runway and the final starts ~2.7 km out like the
+        // stock aircraft that share that strip. Also halves the combat stand-off (2 x radius = 2 km, the COIN's). false = 2000.
+        const bool AIPattern0352 = true;
+        // 2026-12-20 second step (035f in game: 4 of 4 Maris landings, but every touchdown ~450 m short of the touchdown point, and the forced
+        // K92 strip approach sank into the valley 333 m short). The last km of every final: stick full back (inP -1.00), body alpha 13.6-13.7 deg
+        // = the StallLimiter187F stop, glideslope error -20..-40 m, throttle 0.10-0.13: the game sets landing throttle from speed only
+        // (target sqrt(m/mMax) x landingSpeed + 0.015 x (d - 500) = 46-50 m/s), so at 51-53 m/s it keeps idle while the B-25H mushes at its
+        // alpha limit. true = landingSpeed 62 (target ~55 m/s at 12.6 t: ~4 deg alpha margin). In 0.35 (decompile) landingSpeed also sets, in
+        // combat: targetHeight eased to 100 m below 2 x landingSpeed (AIPilotCombatModes.FixedUpdateState), fly-around-terrain below 2 x
+        // landingSpeed on slopes > 0.1 and a nose-up bias below landingSpeed (AutopilotPlane.AutoAim); the AutoAim height scaling by
+        // landingSpeed applies only with engine damage in 0.35. 035g in game: 6 of 6 landings (2 forced K92 strip), 1 combat loss on a
+        // rising slope at 57 m/s (A/B against 52 in study\game0352_test). false = 52.
+        const bool AILandSpeed0352 = true;
+#endif
         // 1.8.6 offline F (in game 1.8.4: an AI B-25H broke its nose leg taxiing at K92, 9.9 m/s, compression 0.134 of 0.40). Off tarmac
         // LandingGear.FixedUpdate sinks a wheel by pressure = load / (contactArea x 1e4) and breaks the leg when the dirt drag
         // 2.5 depth^2 |v| pressure^2 exceeds springRate; the AI taxis off the paved surface (stayOnRoad false) with bang-bang full braking,
@@ -930,6 +950,10 @@ namespace B25HTools
             var rb = root.AddComponent<Rigidbody>();
             EditorUtility.CopySerialized(tpl["COIN"].GetComponent<Rigidbody>(), rb);
             CloneComp(tpl["COIN"].GetComponent<Aircraft>(), root);
+#if GAME035
+            // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.3 row 5): the 7 new Aircraft audio sources, cloned from the A-19 (CAS1)
+            Port035.WireAircraftAudio(root.GetComponent<Aircraft>(), tpl["CAS1"].GetComponent<Aircraft>(), null, null);
+#endif
 
             // 3. structure: aero parts, re-parented so each part's transform parent is its parent part
             var specs = Parts();
@@ -2207,6 +2231,10 @@ namespace B25HTools
                 // AoA limiter (AI pitch effort): COIN 8/12 kept; our wing stalls at 16 deg
             }
             so2.ApplyModifiedPropertiesWithoutUndo();
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.5): preventInvertedFlight is gone; bankLimit 135 = the old limit (180 = none)
+            Port035.SetBankLimit(ap, BomberAITuning ? 135f : 180f);
+#endif
         }
 
         // =================================================================== damage diagram + map icon (generated from our model)
@@ -2501,6 +2529,9 @@ namespace B25HTools
         }
 
         // =================================================================== assets
+#if GAME035
+        static string[] defaultKeys035;   // 2026-12-18 game 0.35 port: jsonKey per set of the designed player default (CHECK row "0.35 loadouts")
+#endif
         static GameObject SaveEverything()
         {
             // mesh bank (one asset, our meshes as sub-assets)
@@ -2551,12 +2582,19 @@ namespace B25HTools
             prm.liveries = livs;
             var bombs = Mount("bomb_500_internalx2"); var pods = Mount("RocketPod1_single"); var rack250 = Mount("bomb_250_single");
             // one entry per hardpoint set; the turret set (if built) is last so 1.0 loadout indices are unchanged
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.1): Loadout.weapons -> serialized _mounts (Port035.Lo), loadouts[1] -> DefaultPlayerLoadout
+            NuclearOption.SavedMission.Loadout LO(params WeaponMount[] w) => Port035.Lo(ammoTurrets != null ? w.Concat(new[] { ammoTurrets }) : w);
+            Port035.SetPlayerDefault(prm, LO(ammoCannon, ammo50, bombs, null, pods));
+            defaultKeys035 = Port035.W(Port035.PlayerDefault(prm)).Select(m => m == null ? "-" : m.jsonKey).ToArray();
+#else
             NuclearOption.SavedMission.Loadout LO(params WeaponMount[] w) => new NuclearOption.SavedMission.Loadout { weapons = (ammoTurrets != null ? w.Concat(new[] { ammoTurrets }) : w).ToList() };
             prm.loadouts = new List<NuclearOption.SavedMission.Loadout>
             {
                 new NuclearOption.SavedMission.Loadout { weapons = Enumerable.Repeat<WeaponMount>(null, ammoTurrets != null ? 6 : 5).ToList() },
                 LO(ammoCannon, ammo50, bombs, null, pods),
             };
+#endif
             prm.StandardLoadouts = new[]
             {
                 new StandardLoadout { Name = "Gunship", loadout = LO(ammoCannon, ammo50, null, null, pods), FuelRatio = 0.6f },
@@ -2589,6 +2627,10 @@ namespace B25HTools
                 // 1.8.6F: the 3.5 look-ahead above was the cause of the low legs (the AI flies alpha x look-ahead below its hold; see
                 // AITerrain186F). Look-ahead 600 m (aircraftGLimit 9, terrain look-ahead only) and floor 250; landingSpeed stays 52.
                 if (AITerrain186F) { prm.aircraftGLimit = AIGLimit186F; prm.minimumRadarAlt = AIFloor186F; }
+#if GAME035
+                if (AIPattern0352) prm.turningRadius = 1000f;   // see AIPattern0352
+                if (AILandSpeed0352) prm.landingSpeed = 62f;   // see AILandSpeed0352
+#endif
             }
             AssetDatabase.CreateAsset(prm, Folder + "/B25H_Parameters.asset");
 
@@ -2615,6 +2657,13 @@ namespace B25HTools
             foreach (var u in root.GetComponentsInChildren<Unit>(true)) u.definition = def;
             var rb = root.GetComponent<Rigidbody>(); rb.mass = total;
             if (FireClear1814On && DefensiveTurrets) FireClear1814.Apply(root, L, FireClearJson);   // 1.8.14: after colliders / meshes / guns are final
+#if GAME035
+            {   // 2026-12-18 game 0.35 port (plan 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat power curve, gear angles, ...)
+                var pin035 = new List<string>(); Port035.PinOldBehaviour(root, prm, pin035); EditorUtility.SetDirty(prm);
+                foreach (var x in Port035.Notes.Concat(pin035)) L(x);
+                Port035.Notes.Clear();
+            }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/B25H.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);
@@ -3012,14 +3061,26 @@ namespace B25HTools
                         !CockpitBrighten || (eff.Count == 4 && eff.All(e => e.v >= 0.10f && e.v <= 0.16f) && mats["bk_black"].GetColor("_BaseColor").r >= 0.06f),
                         string.Join(", ", eff.Select(e => $"{e.Item1} {e.v:F3}")) + $", bk_black {mats["bk_black"].GetColor("_BaseColor").r:F2}");
                 }
+#if GAME035
+                // 2026-12-18 game 0.35 port (plan 3.5): preventInvertedFlight -> bankLimit 135
+                R("bomber AI tuning (minimumRadarAlt 450 / 1.8.1 150 / 1.8.6F 250, turningRadius 2000 / 0.35.2 1000, look-ahead g 3.5 / 1.8.6F 9, bankLimit 135)", !BomberAITuning || (prm.minimumRadarAlt >= (AIFloorStock181 ? 150f : 450f) && prm.turningRadius >= (AIPattern0352 ? 1000f : 2000f) && Mathf.Approximately(prm.aircraftGLimit, AITerrain186F ? AIGLimit186F : 3.5f) && app != null && Mathf.Approximately((float)G(app, "bankLimit"), 135f)),
+                    $"minRadarAlt {prm.minimumRadarAlt}, turningRadius {prm.turningRadius}, cornerSpeed {prm.cornerSpeed}, gLimit {prm.aircraftGLimit}, cruiseThrottle {prm.cruiseThrottle}, bankLimit {(app ? G(app, "bankLimit") : "-")}");
+#else
                 R("bomber AI tuning (minimumRadarAlt 450 / 1.8.1 150 / 1.8.6F 250, turningRadius 2000, look-ahead g 3.5 / 1.8.6F 9, preventInvertedFlight)", !BomberAITuning || (prm.minimumRadarAlt >= (AIFloorStock181 ? 150f : 450f) && prm.turningRadius >= 2000f && Mathf.Approximately(prm.aircraftGLimit, AITerrain186F ? AIGLimit186F : 3.5f) && app != null && (bool)G(app, "preventInvertedFlight")),
                     $"minRadarAlt {prm.minimumRadarAlt}, turningRadius {prm.turningRadius}, cornerSpeed {prm.cornerSpeed}, gLimit {prm.aircraftGLimit}, cruiseThrottle {prm.cruiseThrottle}, preventInverted {(app ? G(app, "preventInvertedFlight") : "-")}");
+#endif
                 {   // 1.8.6 offline F: AI terrain look-ahead / floor (tools/flightmodel/ai_terrain.py) and the nose leg on dirt (nose_soft_ground.py)
                     var cf186 = inst.GetComponentInChildren<ControlsFilter>(true);
                     float fbwG = cf186 == null ? -1f : new SerializedObject(cf186).FindProperty("flyByWire.gLimitPositive").floatValue;
+#if GAME035   // 2026-12-20 AILandSpeed0352
+                    R("1.8.6F AI terrain following: aircraftGLimit (terrain look-ahead only) 9 -> 600 m, minimumRadarAlt 250, landingSpeed 52 kept / 0.35.2 62; airframe pull limit flyByWire.gLimitPositive 3.5 unchanged",
+                        !AITerrain186F || (Mathf.Approximately(prm.aircraftGLimit, AIGLimit186F) && Mathf.Approximately(prm.minimumRadarAlt, AIFloor186F) && Mathf.Approximately(prm.landingSpeed, AILandSpeed0352 ? 62f : 52f) && Mathf.Approximately(fbwG, 3.5f)),
+                        $"aircraftGLimit {prm.aircraftGLimit} (look-ahead {600f * 9f / prm.aircraftGLimit:F0} m at <= 100 m/s), minRadarAlt {prm.minimumRadarAlt}, landingSpeed {prm.landingSpeed}, FBW gLimitPositive {fbwG}");
+#else
                     R("1.8.6F AI terrain following: aircraftGLimit (terrain look-ahead only) 9 -> 600 m, minimumRadarAlt 250, landingSpeed 52 kept; airframe pull limit flyByWire.gLimitPositive 3.5 unchanged",
                         !AITerrain186F || (Mathf.Approximately(prm.aircraftGLimit, AIGLimit186F) && Mathf.Approximately(prm.minimumRadarAlt, AIFloor186F) && Mathf.Approximately(prm.landingSpeed, 52f) && Mathf.Approximately(fbwG, 3.5f)),
                         $"aircraftGLimit {prm.aircraftGLimit} (look-ahead {600f * 9f / prm.aircraftGLimit:F0} m at <= 100 m/s), minRadarAlt {prm.minimumRadarAlt}, landingSpeed {prm.landingSpeed}, FBW gLimitPositive {fbwG}");
+#endif
                     float fbwA = cf186 == null ? -1f : new SerializedObject(cf186).FindProperty("flyByWire.alphaLimiter").floatValue;
                     float fbwS = cf186 == null ? -1f : new SerializedObject(cf186).FindProperty("flyByWire.alphaLimiterStrength").floatValue;
                     R("1.8.7F FBW stall stop: alphaLimiter 10 x 0.25 (zero pitch command at 14 deg body alpha = the wing's CL peak; GA-25X values), gLimitPositive 3.5 / cornerSpeed 110 / takeoffSpeed 55 kept",
@@ -3079,6 +3140,11 @@ namespace B25HTools
                     string abName = InvisibleAirbrake1912 ? $"exactly one stock Airbrake, on the root object, part = the root part, dragAmount {InvisibleAirbrakeDrag}, openSpeed {InvisibleAirbrakeOpenSpeed}, maxAngle 0, no transforms (drag only, no parts), no sound, constraints not null, aircraft set" : "flag off, no Airbrake in the prefab";
                     R("1.9.12 invisible airbrake: " + abName, abBad == "", abDet + (abBad == "" ? "" : "; WRONG: " + abBad));
                 }
+#if GAME035
+                // 2026-12-18 game 0.35 port: the shared 0.35 rows (loadouts, engines, audio, joints, bank limit, pins, guns)
+                foreach (var r035 in Port035.Rows(inst, prm, new Port035.Expect { key = "B25H", bankLimit = BomberAITuning ? 135f : 180f, audioDonor = "CAS1", defaultLoadoutKeys = defaultKeys035 }))
+                    R(r035.name, r035.ok, r035.detail);
+#endif
             }
             finally { Object.DestroyImmediate(inst); }
 

@@ -17,6 +17,11 @@
 // Unchanged: warhead, blast yield, pierce on impact, interception priority, the owner check (a bomb is never hurt by its own aircraft's
 // explosions: Missile.TakeDamage skips dealerID == ownerID), every stock bomb. Damage is resolved on the server; the values are the same on
 // every machine. Config [Weapons] BombArmor1915 = Auto (on) / On / Off. Any exception switches it off for the session.
+// 1.9.18 (game 0.35, user decision 2026-12-23 "Follow 0.35 stock"): game 0.35 halved the stock bomb fire armour (bomb_125_1 3.5 / 0.3 -> 1.75 / 0.15),   // [port035 2026-12-24]
+// so a laser can burst stock bombs and ours alike. On game 0.35 the armour values above are NOT written: our bombs keep the stock values of   // [port035 2026-12-24]
+// their donor (bomb_125_1 1.75 / 0.15, blast armour 150). The fizzle stand-in is unchanged. Game 0.35 = PartJoint has the field "initialized"   // [port035 2026-12-24]
+// (the same test as WingSolver035). Config [Weapons] BombArmor1915On035 = Off (default: stock armour on 0.35) / On (the 1.9.15 values on 0.35 too).   // [port035 2026-12-24]
+// Game 0.34.6: nothing changes (these lines are left out of the 0.34.6 view).   // [port035 2026-12-24]
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -40,6 +45,13 @@ namespace B25H.Instruments
         }
     }
 
+    /// 1.9.18: the game-0.35 gate of BombArmor1915 (user decision 2026-12-23 "Follow 0.35 stock")   // [port035 2026-12-24]
+    public static class BombArmor035Math   // [port035 2026-12-24]
+    {   // [port035 2026-12-24]
+        /// true = leave the bomb armour at the stock values (write back what the bomb already has): game 0.35 unless [Weapons] BombArmor1915On035 = On   // [port035 2026-12-24]
+        public static bool KeepStock(bool game035, string on035) => game035 && on035 != "On";   // [port035 2026-12-24]
+    }   // [port035 2026-12-24]
+   // [port035 2026-12-24]
     public partial class Plugin
     {
         const bool BombArmorDefault1915 = true;
@@ -51,6 +63,9 @@ namespace B25H.Instruments
         static Dictionary<string, Vector3> bombArmor1915;
         static readonly HashSet<int> bombDone1915 = new HashSet<int>();
         static readonly HashSet<string> bombLogged1915 = new HashSet<string>();
+        static bool bombArmorGame035;   // [port035 2026-12-24]
+        static BepInEx.Configuration.ConfigEntry<string> bombArmorOn035;   // [port035 2026-12-24]
+        static bool BombArmorKeepStock035 => BombArmor035Math.KeepStock(bombArmorGame035, bombArmorOn035 != null ? bombArmorOn035.Value : "Off");   // [port035 2026-12-24]
 
         partial void RegisterDevBombArmor1915();
 
@@ -61,6 +76,9 @@ namespace B25H.Instruments
             bombArmorMode1915 = Config.Bind("Weapons", "BombArmor1915", "Auto", "1.9.15: the Heritage Pairs light bombs (Cooper) are thin-cased: lasers and interceptor blasts can destroy them in the air (as clones of the stock 125 kg bomb they could not be hurt by a laser), and a bomb killed before it arms shows a small fizzle. Stock bombs are unchanged. Auto = build default (on), On, Off.");
             bombArmor1915 = new Dictionary<string, Vector3> { [BombArmorMath1915.CooperKey] = new Vector3(BombArmorMath1915.CooperFire, BombArmorMath1915.CooperFireTol, BombArmorMath1915.CooperBlast) };
             RegisterDevBombArmor1915();
+            bombArmorOn035 = Config.Bind("Weapons", "BombArmor1915On035", "Off", "1.9.18, game 0.35 only: Off (default) = the Heritage Pairs light bombs keep the game's own 0.35 armour (the 0.35 stock bombs can already be burst by a laser); On = use the 1.9.15 thin-case values on 0.35 too. Game 0.34.6 ignores this.");   // [port035 2026-12-24]
+            try { bombArmorGame035 = HarmonyLib.AccessTools.Field(typeof(PartJoint), "initialized") != null; } catch (Exception) { bombArmorGame035 = false; }   // [port035 2026-12-24]
+            Logger.LogInfo($"1.9.15 bomb armour: game {(bombArmorGame035 ? "0.35" : "0.34.6")}, armour {(BombArmorKeepStock035 ? "left at the stock values (config [Weapons] BombArmor1915On035 = " + bombArmorOn035.Value + ")" : "1.9.15 values")}");   // [port035 2026-12-24]
             if (!BombArmorOn1915) { Logger.LogInfo("1.9.15 bomb armour: off (config [Weapons] BombArmor1915)"); return; }
             try
             {
@@ -95,6 +113,7 @@ namespace B25H.Instruments
                 var ar = armorF1915.GetValue(m) as ArmorProperties;
                 if (ar == null) return;
                 float f0 = ar.fireArmor, t0 = ar.fireTolerance, b0 = ar.blastArmor;
+                if (BombArmorKeepStock035) v = new Vector3(f0, t0, b0);   // [port035 2026-12-24]
                 ar.fireArmor = v.x; ar.fireTolerance = v.y; ar.blastArmor = v.z;
                 string fz = "kept";
                 if (fizzleF1915 != null)

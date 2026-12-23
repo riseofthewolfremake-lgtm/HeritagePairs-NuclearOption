@@ -484,6 +484,12 @@
                     }
                     R("meshes arrive whole: Unity triangles per object = the Blender export table (no import split / loss; props are rebuilt by the prop code)", bad.Count == 0 && cmp >= want.Count - 30, $"{cmp} of {want.Count} compared; mismatches {string.Join(", ", bad.Take(8))}");
                 }
+#if GAME035
+                // 2026-12-18 game 0.35 port: the shared 0.35 rows (loadouts, engines, audio, joints, bank limit, pins, guns). This block is in the
+                // stray / mesh lines that msb1780_sections/compose_check.py copies into the MSB-17 check (there: cwl = WarnLamps195).
+                foreach (var r035 in Port035.Rows(inst, prm, new Port035.Expect { key = JsonKey, bankLimit = BomberAITuning ? 135f : 180f, audioDonor = "CAS1", cwl = false, defaultLoadoutKeys = defaultKeys035 }))
+                    R(r035.name, r035.ok, r035.detail);
+#endif
             }
             finally { Object.DestroyImmediate(inst); }
             int w = rows.Max(r => r.name.Length);

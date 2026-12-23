@@ -895,6 +895,11 @@ namespace B25HTools
             var rb = root.AddComponent<Rigidbody>();
             EditorUtility.CopySerialized(tpl["COIN"].GetComponent<Rigidbody>(), rb);
             CloneComp(tpl["COIN"].GetComponent<Aircraft>(), root);
+#if GAME035
+            // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.3 row 5): the 7 new Aircraft audio sources, cloned from the A-19 (CAS1)
+            // (B-17G, and the MSB-17 through gen_msb1780build.py, which reuses this BuildPrefab)
+            Port035.WireAircraftAudio(root.GetComponent<Aircraft>(), tpl["CAS1"].GetComponent<Aircraft>(), null, null);
+#endif
 
             // 3. structure
             var specs = Parts();
@@ -2227,6 +2232,9 @@ namespace B25HTools
                 sp.vector3Value = AiRollPID;
             }
             so2.ApplyModifiedPropertiesWithoutUndo();
+#if GAME035
+            Port035.SetBankLimit(ap, BomberAITuning ? 135f : 180f);   // 2026-12-18 game 0.35 port (plan 3.5): preventInvertedFlight is gone; 135 = the old limit
+#endif
             L($"FBW: g 3.0, corner 95, roll 35, alpha limiter {AlphaLimiter} + incidence {WingIncidence} = CLmax angle {WingCLmaxDeg}; roll trim {FbwRollTrimLimit}/{FbwRollTrimRate}; AI roll PID {AiRollPID}");
         }
 
@@ -2522,6 +2530,9 @@ namespace B25HTools
         }
 
         // =================================================================== assets
+#if GAME035
+        static string[] defaultKeys035;   // 2026-12-18 game 0.35 port: jsonKey per set of the designed player default (CHECK row "0.35 loadouts")
+#endif
         static GameObject SaveEverything()
         {
             var bank = Folder + "/Generated/B17G_meshes.asset";
@@ -2564,12 +2575,19 @@ namespace B25HTools
             prm.liveries = livs;
             // loadouts: one entry per hardpoint set (Bomb Bay, then the gun stations in StationOrder)
             var ammo = stationSets.Select(x => x.ammo).ToList();
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.1): Loadout.weapons -> serialized _mounts (Port035.Lo), loadouts[1] -> DefaultPlayerLoadout
+            NuclearOption.SavedMission.Loadout LO(WeaponMount bay) => Port035.Lo(new[] { bay }.Concat(ammo));
+            Port035.SetPlayerDefault(prm, LO(Mount("bomb_250_internalx8")));
+            defaultKeys035 = Port035.W(Port035.PlayerDefault(prm)).Select(m => m == null ? "-" : m.jsonKey).ToArray();
+#else
             NuclearOption.SavedMission.Loadout LO(WeaponMount bay) => new NuclearOption.SavedMission.Loadout { weapons = new[] { bay }.Concat(ammo).ToList() };
             prm.loadouts = new List<NuclearOption.SavedMission.Loadout>
             {
                 new NuclearOption.SavedMission.Loadout { weapons = Enumerable.Repeat<WeaponMount>(null, 1 + ammo.Count).ToList() },
                 LO(Mount("bomb_250_internalx8")),
             };
+#endif
             prm.StandardLoadouts = new[]
             {
                 new StandardLoadout { Name = "General purpose (8 x PAB-250)", loadout = LO(Mount("bomb_250_internalx8")), FuelRatio = 0.6f },
@@ -2608,6 +2626,13 @@ namespace B25HTools
             foreach (var u in root.GetComponentsInChildren<Unit>(true)) u.definition = def;
             var rb = root.GetComponent<Rigidbody>(); rb.mass = total;
             if (FireClear1814On && DefensiveTurrets) FireClear1814.Apply(root, L, FireClearJson);   // 1.8.14: after colliders / meshes / guns are final
+#if GAME035
+            {   // 2026-12-18 game 0.35 port (plan 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat power curve, gear angles, ...)
+                var pin035 = new List<string>(); Port035.PinOldBehaviour(root, prm, pin035); EditorUtility.SetDirty(prm);
+                foreach (var x in Port035.Notes.Concat(pin035)) L(x);
+                Port035.Notes.Clear();
+            }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/B17G.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);
@@ -3185,6 +3210,12 @@ namespace B25HTools
                     }
                     R("meshes arrive whole: Unity triangles per object = the Blender export table (no import split / loss; props are rebuilt by the prop code)", bad.Count == 0 && cmp >= want.Count - 30, $"{cmp} of {want.Count} compared; mismatches {string.Join(", ", bad.Take(8))}");
                 }
+#if GAME035
+                // 2026-12-18 game 0.35 port: the shared 0.35 rows (loadouts, engines, audio, joints, bank limit, pins, guns). This block is in the
+                // stray / mesh lines that msb1780_sections/compose_check.py copies into the MSB-17 check (there: cwl = WarnLamps195).
+                foreach (var r035 in Port035.Rows(inst, prm, new Port035.Expect { key = JsonKey, bankLimit = BomberAITuning ? 135f : 180f, audioDonor = "CAS1", cwl = false, defaultLoadoutKeys = defaultKeys035 }))
+                    R(r035.name, r035.ok, r035.detail);
+#endif
             }
             finally { Object.DestroyImmediate(inst); }
             int w = rows.Max(r => r.name.Length);

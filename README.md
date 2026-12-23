@@ -1,7 +1,8 @@
 # Heritage Pairs
 
 Eight new flyable aircraft for [Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/): four pairs of a
-historical aircraft and its rebuild with the game's 2080s technology.
+historical aircraft and its rebuild with the game's 2080s technology. Version 1.9.18 and later need game 0.35.x (tested on 0.35.3); on
+game 0.34.6 use 1.9.17.
 
 > This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Original Nuclear Option assets, vehicle designs, audio, and code are Copyright (c) 2026 Shockfront Studios Pty Ltd. All rights reserved. Nuclear Option and Shockfront Studios are trademarks or registered trademarks of Shockfront Studios Pty Ltd. Original mod content and all other trademarks belong to their respective owners.
 
@@ -53,14 +54,20 @@ mod from stock parts.
 
 ## Requirements
 
-- Nuclear Option 0.34.6. This release was built against game 0.34.6, and its test builds were tried in the game on 0.34.6. The manifest inside the pack, which the
-  Blueprinter editor project writes, says 0.34.3 (the game version that project was set up with); Blueprinter compares only the
-  first two numbers, so it raises no warning on 0.34.6.
+- **Nuclear Option 0.35.x** (1.9.18 was tested on 0.35.3, Steam build 27560655). 1.9.18 does not work on 0.34.6; players on 0.34.6
+  keep 1.9.17. 1.9.17 does not work on 0.35 (no engine power, empty loadouts, a flood of errors).
+- Measured on 0.35.3 with a test build: all eight aircraft spawn with the game's own weapons and no errors from the mod; top speed is
+  within 4 % of 0.34.6 on all eight; climb was compared on seven (not the MSB-17): the B-17G climbs about 10 % slower and the LF-40
+  about 5-15 % faster than on 0.34.6. Ejection was checked on all eight on 0.35.2 or 0.35.3.
 - [BepInEx 5](https://github.com/BepInEx/BepInEx) (5.4.x, Windows x64; tested with 5.4.23.5)
-- [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) 2.1.1 by nikkorap (`com.nikkorap.blueprinter`); 1.9.15, the
-  1.9.16 release and the 1.9.17 test build were tried in the game with Blueprinter 2.1.2.
+- [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) 2.2.0 or newer by nikkorap (`com.nikkorap.blueprinter`); a
+  test build was flown with 2.2.2. The companion plugin carries a fix for a Blueprinter 2.2.0 loader fault on 0.35 (the game's own weapons missing from
+  the saved loadouts of Blueprinter aircraft; Blueprinter 2.2.1 fixes it itself) and lets Blueprinter find the game's "Metal" physics
+  material, which Unity 6 renamed. With the setting `Auto` both switch on whenever the game is 0.35 (they look at the game, not at
+  the Blueprinter version), so on Blueprinter 2.2.1 and newer the loadout part repeats what Blueprinter already does, with no effect on the
+  result in our test. Settings in `BepInEx\config\b25h.port035.blueprinter.cfg` (`Auto` / `On` / `Off`).
 
-The download is about 284 MB.
+The download is about 300 MB.
 
 ## Install
 
@@ -69,7 +76,7 @@ The download is about 284 MB.
 
 **By hand:**
 
-1. Install BepInEx 5 and Blueprinter 2.1.1.
+1. Install BepInEx 5 and Blueprinter 2.2.0 or newer.
 2. Download `HeritagePairs_<version>.zip` from the
    [Releases page](https://github.com/riseofthewolfremake-lgtm/HeritagePairs-NuclearOption/releases).
 3. Unpack it into `Nuclear Option\BepInEx\plugins\com.nikkorap.blueprinter\addons\HeritagePairs\`, so that the folder holds
@@ -91,7 +98,9 @@ no progress or is stuck against another aircraft is re-routed, sent on to take o
 or is damaged on the ground bails out. Player-flown aircraft are never touched. The taxi fixes for circling apply to every
 computer-flown aircraft, the game's own included (the circling is a bug of the game). The settings are in `[Ground]`
 (`AiGroundWatch1915`, `AiGroundWatchScope`, `AiTaxiDeadEnd1915`, `AiLineUp1915`, `DeckAircraft1915`), `[Physics]` (`OverlapJoint1915`,
-`NoseJoint1915`, `GrandJoint1915`) and `[Weapons]` (`BombArmor1915`); `Off` gives the 1.9.14 behaviour of each piece.
+`NoseJoint1915`, `GrandJoint1915`) and `[Weapons]` (`BombArmor1915`); `Off` gives the 1.9.14 behaviour of each piece. On game 0.35
+`BombArmor1915` no longer changes the armour of the No. 6 and Cooper bombs (they keep the game's own 0.35 values);
+`[Weapons] BombArmor1915On035 = On` brings the 1.9.15 values back on 0.35.
 
 ## Multiplayer
 
@@ -103,6 +112,25 @@ same lobby: the aircraft and weapons exist for everyone who has the mod.
 ## Known issues
 
 - **Not tested:** multiplayer; placing these aircraft in the mission editor; NOMM's own install of the zip.
+- 1.9.18 (game 0.35): **a computer-flown B-25H can hit hills**: in combat it can fly into rising ground when it turns uphill at full
+  throttle and slows to 50-70 m/s; the game's terrain warning reacts only in the last seconds. (Its landings were fixed for 0.35: in the
+  test it landed at Maris and on the K92 highway strip every time.)
+- 1.9.18: **an aircraft spawned in a hangar can start with its engines off**; press ignition. In our tests this happened to the GA-25X
+  and to the game's own EW-25, so it looks like the game's own spawn behaviour.
+- 1.9.18: game 0.35 changed how loadouts are saved, so loadouts saved for these aircraft before 0.35 are expected to be reset (not
+  checked in the game).
+- 1.9.18: **the GA-25X and MSB-17 lasers do less damage than before.** They now use the values of the game's own 0.35 laser: a hit
+  every 0.5 s (before: every 0.2 s), no fire when the aircraft's charge is below 50 kJ, and a range loss that depends on air density.
+  In our 0.35.3 test a driving truck took about 25 % less damage than with a test build that hit every 0.2 s; 1.9.17 was not measured
+  against the same target. They still destroy incoming missiles and damage moving ground vehicles. Two rules of game 0.35 apply to
+  every laser in the game: **no damage to parked vehicles** and other units that the game's physics does not move, and against
+  anything that is not a missile the strength drops twice as fast with range. The GA-25X laser keeps one setting of its own: it turns
+  at most 1 degree off its mount, so the beam cannot sweep across its own aircraft (since 1.9.7).
+- 1.9.18: the light bombs of the A6M2 and the Nimrod Mk I and the A6M2's charge have the armour of the game's own 0.35 bombs. The
+  special thin-case armour from 1.9.15 is not used on 0.35; `[Weapons] BombArmor1915On035 = On` brings it back.
+- 1.9.18: **the tail hook can drop by itself** on a low, slow descent (below about 120 m and 100 m/s); this is the game's own hook
+  behaviour, on every aircraft that has one.
+- 1.9.18: **wheel brakes do not hold full throttle** (as on 0.34.6); the Nimrod Mk I can lift off while braked at full throttle.
 - 1.9.17 air brakes: **computer-flown aircraft open and shut their air brakes several times on the final approach**, because the
   game's own pilot moves the throttle on and off 0 there and the air brake follows the throttle. The game's own FS-12 Revoker does
   the same; landings still complete. The `[Airbrake]` entries of 1.9.12 - 1.9.16 are no longer read: if they are still in
@@ -201,18 +229,21 @@ You need your own copy of the game; no game file is in this repository.
    the supported build. The `B25H.Instruments.csproj` beside the source is a convenience for IDEs; it has not been built with
    a .NET SDK and is not expected to give the same bytes.
    The build is deterministic: the same source, compiler and reference DLLs give the same DLL bytes. The released
-   `B25H.Instruments.dll` 1.9.17 has sha256 `8608667de0dde9bf329279ea472724b8c5a2d308c11b6ee9cfa701da81b6527e` and was built with:
-   - Nuclear Option 0.34.6, Steam build id 26327221 (`Assembly-CSharp.dll` sha256 `babdd626bbab...813c2bce`);
+   `B25H.Instruments.dll` 1.9.18 has sha256 `95f466383cd64423a5e7e73993966e7f971e723798635cbbe23a1be6e4b5ac5d` and was built with:
+   - Nuclear Option 0.35, Steam build id 27560655 (`Assembly-CSharp.dll` sha256 `716c1218c0de...90eb73f6`);
    - BepInEx 5.4.23.5 (`BepInEx.dll` sha256 `8255b2890288...ef14ce70`, `0Harmony.dll` sha256 `1a21cc03424f...285c1031`);
    - Unity 2022.3.62f2: its Roslyn `csc.dll` 4.3.1-3.22526.13 (41a5af9d), run by its bundled .NET runtime 6.0.21.
 
-   With another game build, BepInEx version or compiler the DLL works the same but its hash differs.
+   With another game build, BepInEx version or compiler the DLL works the same but its hash differs. (1.9.17, for game 0.34.6:
+   sha256 `8608667de0dde9bf329279ea472724b8c5a2d308c11b6ee9cfa701da81b6527e`, built against Steam build 26327221.)
 2. **Models and textures:** the `blender/` scripts build each aircraft in Blender 5.2 (`build_*.py`, `build_textures_*.py`,
    `export_*.py`, `check_*_model.py`). The built models and textures are in `assets/`.
 3. **Pack:** set up the Blueprinter editor project (Unity 2022.3.62f2, Blueprinter editor package, your game's assemblies
    imported by Blueprinter's setup window), copy `unity/Editor/*.cs` into its `Assets/Editor`, and run
-   `Unity -batchmode -executeMethod B25HTools.FamilyBuild.BuildAll`. It builds the eight aircraft, runs their checks and writes the
-   `.nobp`.
+   `Unity -batchmode -executeMethod B25HTools.FamilyBuild.BuildAll`. It builds the aircraft, runs their checks and writes the
+   `.nobp`. For game 0.35 (1.9.18 and later) the project is fed the 0.35 game assemblies and compiles the builders with the symbol
+   `GAME035` (`Assets/csc.rsp` with `-define:GAME035`); `tools/build_release_pack_035.sh` does this and checks the result. Without
+   the symbol the builders produce the 0.34.6 build of 1.9.17.
 4. **Tests:** the plugin's offline tests are `src/B25H.Instruments/stub_test.py`, `nimrod_stub_test.py`, `fd32_stub_test.py`,
    `fd32tac_stub_test.py` and `b17g_stub_test.py` (run each with `python`). Rows that compare against earlier private builds
    are skipped when that history is not on your PC.
@@ -242,7 +273,7 @@ working name). Some comments mention design notes and study folders that are pri
   Shockfront allows for custom liveries (the same way Steam Workshop liveries use them). You may use and share these liveries
   freely with the emblems on them; the emblem designs themselves remain Shockfront's, so our CC0 dedication covers our
   paintwork, not ownership of the emblems. In the same way, the national insignia of real air forces on the historical
-  liveries (RAF roundel and fin flash, US star-and-bar, the Japanese hinomaru) remain their owners'; our dedication covers our paintwork.
+  liveries (for example the RAF roundel and fin flash, the US star-and-bar and the Japanese hinomaru) remain their owners'; our dedication covers our paintwork.
 
   The pack refers to the game's own parts (stock weapons, seats, displays, materials, sounds) by name and the game supplies
   them at load; they are not contained in it.

@@ -207,7 +207,7 @@ def main():
     # SHIP GATE (memory new-aircraft-ship-gate): an aircraft the user has not released yet stays out of a release. Any container path or object
     # name with a SHIP_GATED name in a release pack fails the report (FamilyBuild.Pack refuses it too; this is the check on the built file).
     gated = sorted({p_ for p_ in path_of.values() for g in SHIP_GATED if g in str(p_).lower()} | {r[1] for r in rows for g in SHIP_GATED if g in str(r[1]).lower()})
-    L.append(f'SHIP GATE: unreleased-aircraft assets in the pack (must be 0 for a release): {len(gated)} (gated: {", ".join(SHIP_GATED) or "none"})')
+    L.append(f'SHIP GATE: unreleased-aircraft assets in the pack (must be 0 for a release): {len(gated)} (gated names checked: {len(SHIP_GATED) or "none"})')
     for u in gated[:50]:
         L.append(f'  {u}')
     L.append(f'Placeholders with a real payload (> {PLACEHOLDER_MAX} bytes): {len(fat_placeholder)}')

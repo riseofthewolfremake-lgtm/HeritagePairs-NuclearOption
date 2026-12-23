@@ -211,7 +211,13 @@ namespace B25HTools
         // 1.2 mm, no light line on the hex livery but a thin light hairline still seen on the green livery (SeamCove1913 below); 100 -> 0.00 deg / 0 mm.
         // Frame time: no difference measurable with one aircraft (10 s windows, noise 0.1-0.7 ms); a mission with many FD-32 / Mk I was not measured.
         // Velocity iterations stay at the default 1 (not tried other than 1). Round 4 (final): 100.
+#if GAME035
+        // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.4 row 10): AeroPart.CreateJoints builds a sprung HingeJoint at >= 20 iterations;
+        // 19 is the largest count that keeps the rigid FixedJoint (with the 0.35 local-anchor fix). Probes O1 / G7 measure the wing flex.
+        public const int WingSolverIterations1913 = 19;
+#else
         public const int WingSolverIterations1913 = 100;
+#endif
         static bool WingSolverOwner1913(string part) => part.StartsWith("wing_");
         // 1.9.13 final (seam cosmetics, SeamCove1913.cs): (A) wing_upper_C/L/R_struct triangles at the break planes x = +-0.80 (end faces
         // within 1 mm of the plane; round 5: also the break-seam stringer stubs that cross the cut, 0.4-3.3 mm under the skin, and their end caps)
@@ -617,6 +623,10 @@ namespace B25HTools
             var rb = root.AddComponent<Rigidbody>();
             EditorUtility.CopySerialized(tpl["COIN"].GetComponent<Rigidbody>(), rb);
             CloneComp(tpl["COIN"].GetComponent<Aircraft>(), root);
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.3 row 5): the 7 new Aircraft audio sources, cloned from the A-19 (CAS1); the boost nozzle stays silent
+            Port035.WireAircraftAudio(root.GetComponent<Aircraft>(), tpl["CAS1"].GetComponent<Aircraft>(), null, null);
+#endif
 
             var specs = Parts();
             foreach (var s in specs) MakePartObject(s);
@@ -1084,20 +1094,33 @@ namespace B25HTools
             var tj = CloneComp(tjSrc, bg);
             var jn = CloneComp(jnSrc, bg);
             tj.maxThrust = 1f;
+#if GAME035
+            // 2026-12-18 game 0.35 port (plan 3.3 row 6): turbineAudio is gone; two clip-less spool / intake sources, volume 0 (boost stays silent)
+            Port035.WireTurbojetAudio(tj, null, bg, silent: true);
+            S(tj, "nozzles", new[] { jn }); S(tj, "vectoringTransforms", new Transform[0]);
+#else
             S(tj, "turbineAudio", silent); S(tj, "nozzles", new[] { jn }); S(tj, "vectoringTransforms", new Transform[0]);
+#endif
             S(tj, "thrustVectoring", Vector3.zero); S(tj, "splitThrustFactor", 0f);
             S(tj, "fuelConsumptionMin", 0f); S(tj, "fuelConsumptionMax", 0f);
             S(tj, "criticalParts", new UnitPart[] { parts["fus_engine"], parts["prop"] });
             S(tj, "failureMessage", ""); S(tj, "failureMessageAudio", null);
             S(jn, "part", parts["fus_engine"]); S(jn, "turbojet", tj); S(jn, "engine", null);
             S(jn, "thrustTransform", bg.transform); S(jn, "vectorTransforms", new Transform[0]); S(jn, "glow", null);
+#if GAME035
+            S(jn, "IRMin", 0f); S(jn, "IRMax", 0f);   // 2026-12-18 game 0.35 port (plan 3.3 row 7): thrustAudio / thrustMaxVolume are gone
+#else
             S(jn, "thrustAudio", silent); S(jn, "thrustMaxVolume", 0f); S(jn, "IRMin", 0f); S(jn, "IRMax", 0f);
+#endif
             S(jn, "thrustProportion", 1f); S(jn, "pitchThrust", 0f); S(jn, "rollThrust", 0f);
             var abs = (Array)G(jn, "afterburners");
             var ab = abs.Length > 0 ? abs.GetValue(0) : NewElem(jn, "afterburners");
             S(ab, "flameRenderer", fxr); S(ab, "nozzleGlowRenderer", fxr); S(ab, "thrustDirection", bg.transform); S(ab, "source", abSrc);
             S(ab, "throttleStart", 0.9f); S(ab, "throttleEnd", 1f); S(ab, "thrust", BoostThrust); S(ab, "fuelConsumption", BoostFuel);
             S(ab, "flameBrightness", 0f); S(ab, "nozzleGlowBrightness", 0f); S(ab, "temperature", 0f); S(ab, "IRIntensity", BoostIR);
+#if GAME035
+            Port035.WireAfterburnerSilent(ab, bg);   // 2026-12-18 game 0.35 port (plan 3.3 row 7): distantSource (no null check in Afterburner.Run, before the thrust)
+#endif
             var arr = Array.CreateInstance(ab.GetType(), 1); arr.SetValue(ab, 0); S(jn, "afterburners", arr);
             L($"boost: Turbojet+JetNozzle on {bg.name}, afterburner {BoostThrust} N from throttle 0.9, fuel {BoostFuel} kg/s, IR {BoostIR}");
         }
@@ -1608,6 +1631,9 @@ namespace B25HTools
             var rs = so2.FindProperty("forwardFlightController.referenceAirspeed"); if (rs != null) rs.floatValue = 70f;
             var pi = so2.FindProperty("preventInvertedFlight"); if (pi != null) pi.boolValue = false;
             so2.ApplyModifiedPropertiesWithoutUndo();
+#if GAME035
+            Port035.SetBankLimit(ap, 180f);   // 2026-12-18 game 0.35 port (plan 3.5): preventInvertedFlight false = no bank limit = 180
+#endif
             L($"FBW: g {FBWgLimit}, corner {FBWCorner}, alpha limiter {AlphaLimiter}, takeoff 26; noseGear refs -> {mainGear.name} ({n})");
         }
 
@@ -1633,6 +1659,9 @@ namespace B25HTools
             return c;
         }
 
+#if GAME035
+        static string[] defaultKeys035;   // 2026-12-18 game 0.35 port: jsonKey per set of the designed player default (CHECK row "0.35 loadouts")
+#endif
         static GameObject SaveEverything()
         {
             var bank = Folder + "/Generated/FD32_meshes.asset";
@@ -1640,6 +1669,9 @@ namespace B25HTools
             foreach (var m in generatedMeshes.Skip(1)) AssetDatabase.AddObjectToAsset(m, bank);
             if (hookGO != null)
             {
+#if GAME035
+                { var pinH = new List<string>(); Port035.PinOldBehaviour(hookGO, null, pinH); foreach (var x in pinH) L("hook mount: " + x); }   // 2026-12-18 game 0.35 port (plan 3.8)
+#endif
                 var hp = PrefabUtility.SaveAsPrefabAsset(hookGO, Folder + "/FD32_tailhook_mount.prefab");
                 Object.DestroyImmediate(hookGO); hookGO = null;
                 hookMount.prefab = hp; EditorUtility.SetDirty(hookMount);
@@ -1687,9 +1719,16 @@ namespace B25HTools
             {
                 var w = new List<WeaponMount>();
                 foreach (var s in sets) w.Add(s.name == "Guns" ? ammoVickers : s.name == "Tail Hook" ? hookMount : s.name == "Inner Pylons" ? (inner != null ? Mount(inner) : null) : s.name == "Outer Pylons" ? (outer != null ? Mount(outer) : null) : null);
+#if GAME035
+                return Port035.Lo(w);   // 2026-12-18 game 0.35 port (plan 3.1): Loadout.weapons -> serialized _mounts
+            }
+            Port035.SetPlayerDefault(prm, LO("IRMS1_single", "IRMS1_double"));   // the old loadouts[1]
+            defaultKeys035 = Port035.W(Port035.PlayerDefault(prm)).Select(m => m == null ? "-" : m.jsonKey).ToArray();
+#else
                 return new NuclearOption.SavedMission.Loadout { weapons = w };
             }
             prm.loadouts = new List<NuclearOption.SavedMission.Loadout> { new NuclearOption.SavedMission.Loadout { weapons = Enumerable.Repeat<WeaponMount>(null, nSets).ToList() }, LO("IRMS1_single", "IRMS1_double") };
+#endif
             prm.StandardLoadouts = new[] {
                 new StandardLoadout { Name = "Fleet defence (IRM-S2 x2, IRM-S1 x4)", loadout = LO("AAM3_single", "IRMS1_double"), FuelRatio = 0.8f },
                 new StandardLoadout { Name = "Helicopter hunter (IRM-S1 x4, AGR-18 x14)", loadout = LO("RocketPod1_single", "IRMS1_double"), FuelRatio = 0.8f },
@@ -1721,6 +1760,13 @@ namespace B25HTools
             AssetDatabase.CreateAsset(def, Folder + "/FD32.asset");
             foreach (var u in root.GetComponentsInChildren<Unit>(true)) u.definition = def;
             root.GetComponent<Rigidbody>().mass = total;
+#if GAME035
+            {   // 2026-12-18 game 0.35 port (plan 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat power curve, gear angles, ...)
+                var pin035 = new List<string>(); Port035.PinOldBehaviour(root, prm, pin035); EditorUtility.SetDirty(prm);
+                foreach (var x in Port035.Notes.Concat(pin035)) L(x);
+                Port035.Notes.Clear();
+            }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/FD32.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);
@@ -2306,6 +2352,11 @@ namespace B25HTools
                 R($"FBW: gLimit {FBWgLimit} (HUD ~9 g), corner {FBWCorner}, alpha limiter {AlphaLimiter} (+ incidence 1.5 = wing CLmax 17.0 deg)", Mathf.Abs(cfso.FindProperty("flyByWire.gLimitPositive").floatValue - FBWgLimit) < 0.01f
                     && Mathf.Abs(cfso.FindProperty("flyByWire.alphaLimiter").floatValue - AlphaLimiter) < 0.01f && Mathf.Abs(AlphaLimiter + WingIncidence - 17.0f) < 0.11f, "");
                 R("jsonKeys: FD32 / FD32_* only (no clash with B25H*, GA25X*, NIMROD1*)", AssetDatabase.FindAssets("t:WeaponMount", new[] { Folder }).Select(g => AssetDatabase.LoadAssetAtPath<WeaponMount>(AssetDatabase.GUIDToAssetPath(g))).All(m => m.jsonKey.StartsWith("FD32_")), "");
+#if GAME035
+                // 2026-12-18 game 0.35 port: the shared 0.35 rows (loadouts, engines, audio, boost turbojet / afterburner audio, joints <= 19, bank limit, pins, guns)
+                foreach (var r035 in Port035.Rows(inst, prm, new Port035.Expect { key = "FD32", bankLimit = 180f, audioDonor = "CAS1", boost = HybridBoost, jointMax = WingSolverIterations1913, defaultLoadoutKeys = defaultKeys035 }))
+                    R(r035.name, r035.ok, r035.detail);
+#endif
             }
             finally { Object.DestroyImmediate(inst); }
             bool all = rows.All(r => r.ok);

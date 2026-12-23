@@ -923,6 +923,11 @@ namespace B25HTools
             var rb = root.AddComponent<Rigidbody>();
             EditorUtility.CopySerialized(tpl["COIN"].GetComponent<Rigidbody>(), rb);
             CloneComp(tpl["COIN"].GetComponent<Aircraft>(), root);
+#if GAME035
+            // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.3 row 5): the 7 new Aircraft audio sources, cloned from the A-19 (CAS1)
+            // (B-17G, and the MSB-17 through gen_msb1780build.py, which reuses this BuildPrefab)
+            Port035.WireAircraftAudio(root.GetComponent<Aircraft>(), tpl["CAS1"].GetComponent<Aircraft>(), null, null);
+#endif
 
             // 3. structure
             var specs = Parts();
@@ -1680,6 +1685,11 @@ namespace B25HTools
                 // only); the lamps are in neither cockpitRenderers nor exteriorRenderers (the stock SFB-81 / EW-25 pattern), so only it switches them
                 var cwl = CloneComp(TplComp<global::CockpitWarningLights>("EW1:cockpit_F_int"), Find("cockpit_interior").gameObject);
                 S(cwl, "lightRenderers", warnLamps.ToArray()); S(cwl, "aircraft", aircraft);
+#if GAME035
+                // 2026-12-18 game 0.35 port (plan 3.3 row 8): terrainWarningRenderer is toggled with no null check BEFORE the missile-lamp blink
+                // code; a hidden mesh-less renderer keeps the 1.9.5 deck unchanged (terrainWarningClip stays the EW-25's)
+                S(cwl, "terrainWarningRenderer", Port035.HiddenRenderer(Find("cockpit_interior"), "terrain_warning035", warnLamps[0].gameObject.layer));
+#endif
                 L($"CockpitWarningLights on cockpit_interior: {warnLamps.Count} lamps ({string.Join(", ", warnLamps.Select(r => r.name))})");
             }
 
@@ -2519,6 +2529,9 @@ namespace B25HTools
                 sp.vector3Value = AiRollPID;
             }
             so2.ApplyModifiedPropertiesWithoutUndo();
+#if GAME035
+            Port035.SetBankLimit(ap, BomberAITuning ? 135f : 180f);   // 2026-12-18 game 0.35 port (plan 3.5): preventInvertedFlight is gone; 135 = the old limit
+#endif
             L($"FBW: g 4.5, corner 150, roll 50, alpha limiter {AlphaLimiter} + incidence {WingIncidence} = CLmax angle {WingCLmaxDeg}; roll trim {FbwRollTrimLimit}/{FbwRollTrimRate}; yaw weathervaning {FbwYawWeathervaning}, tightness {FbwYawTightness}; AI roll PID {AiRollPID}");
         }
 
@@ -2814,6 +2827,9 @@ namespace B25HTools
         }
 
         // =================================================================== assets
+#if GAME035
+        static string[] defaultKeys035;   // 2026-12-18 game 0.35 port: jsonKey per set of the designed player default (CHECK row "0.35 loadouts")
+#endif
         static GameObject SaveEverything()
         {
             var bank = Folder + "/Generated/MSB17_meshes.asset";
@@ -2857,6 +2873,15 @@ namespace B25HTools
             {
                 var w = new List<WeaponMount> { bay != null ? Mt(bay) : null, tandem != null ? Mt(tandem) : null, racks != null ? Mt(racks) : null, def != null ? Mt(def) : null,
                                                  inner != null ? Mt(inner) : null, outer != null ? Mt(outer) : null };
+#if GAME035
+                // 2026-12-18 game 0.35 port (plan 3.1): Loadout.weapons -> serialized _mounts (Port035.Lo), loadouts[1] -> DefaultPlayerLoadout
+                w.AddRange(builtIn);
+                return Port035.Lo(w);
+            }
+            var strike = LO(bay: "bomb_500_internalx8", inner: "AGM_heavy_triple", outer: "AGM1_triple");
+            Port035.SetPlayerDefault(prm, strike);
+            defaultKeys035 = Port035.W(Port035.PlayerDefault(prm)).Select(m => m == null ? "-" : m.jsonKey).ToArray();
+#else
                 w.AddRange(builtIn);
                 return new NuclearOption.SavedMission.Loadout { weapons = w };
             }
@@ -2866,6 +2891,7 @@ namespace B25HTools
                 new NuclearOption.SavedMission.Loadout { weapons = Enumerable.Repeat<WeaponMount>(null, 6).Concat(builtIn).ToList() },
                 strike,
             };
+#endif
             prm.StandardLoadouts = new[]
             {
                 new StandardLoadout { Name = "Strike (8 x GPO-500, 6 x AGM-68, 6 x AGM-48, 4 x MMR-S3)", loadout = strike, FuelRatio = 0.6f },
@@ -2907,6 +2933,9 @@ namespace B25HTools
             // laser mount prefabs (GA-25X pattern): one per laser station, spawned on its aperture hardpoint
             foreach (var t in turrets.Where(t => t.laser && t.laserGO != null))
             {
+#if GAME035
+                { var pinL = new List<string>(); Port035.PinOldBehaviour(t.laserGO, null, pinL); foreach (var x in pinL) L(t.laserGO.name + ": " + x); }   // 2026-12-18 game 0.35 port (plan 3.8): Laser minCharge / nearClip 0
+#endif
                 var lp = PrefabUtility.SaveAsPrefabAsset(t.laserGO, Folder + "/" + t.laserGO.name + ".prefab");
                 Object.DestroyImmediate(t.laserGO); t.laserGO = null;
                 var ss = stationSets.First(x => x.station == t.station);
@@ -2918,6 +2947,13 @@ namespace B25HTools
                 FireClear1814.MuzzleOverride = tr => { var ap = tr.transform.parent != null ? tr.transform.parent.GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name.EndsWith("_aperture")) : null; return ap != null ? new[] { ap } : null; };
                 try { FireClear1814.Apply(root, L, FireClearJson); } finally { FireClear1814.MuzzleOverride = null; }
             }
+#if GAME035
+            {   // 2026-12-18 game 0.35 port (plan 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat power curve, gear angles, ...)
+                var pin035 = new List<string>(); Port035.PinOldBehaviour(root, prm, pin035); EditorUtility.SetDirty(prm);
+                foreach (var x in Port035.Notes.Concat(pin035)) L(x);
+                Port035.Notes.Clear();
+            }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/MSB17.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);
@@ -3667,7 +3703,11 @@ namespace B25HTools
                 var liv = prm.liveries;
                 R("liveries: 2 per faction (BDF Matte Gray / Temperate, PALA Desert / Matte Black), none shared", liv.Count == 4 && liv.Where(l => l.name.StartsWith("BDF")).All(l => l.faction == liv[0].faction) && liv.Where(l => l.name.StartsWith("PALA")).All(l => l.faction != liv[0].faction) && liv.Count(l => l.name.StartsWith("BDF")) == 2,
                     string.Join(", ", liv.Select(l => l.name + "/" + (l.faction == liv[0].faction ? "BDF" : "PALA"))));
+#if GAME035
+                R("standard loadouts: 8 (strike, precision, SEAD, anti-ship, nuclear, stand-off, bunker, air defence), each one entry per hardpoint set", prm.StandardLoadouts.Length == 8 && prm.StandardLoadouts.All(s => Port035.W(s.loadout).Count == wm.hardpointSets.Length), string.Join(" | ", prm.StandardLoadouts.Select(s => s.Name)));   // 2026-12-18 game 0.35 port
+#else
                 R("standard loadouts: 8 (strike, precision, SEAD, anti-ship, nuclear, stand-off, bunker, air defence), each one entry per hardpoint set", prm.StandardLoadouts.Length == 8 && prm.StandardLoadouts.All(s => s.loadout.weapons.Count == wm.hardpointSets.Length), string.Join(" | ", prm.StandardLoadouts.Select(s => s.Name)));
+#endif
                 // references
                 var stray = new List<string>();
                 foreach (var c in inst.GetComponentsInChildren<Component>(true))
@@ -3701,6 +3741,12 @@ namespace B25HTools
                     }
                     R("meshes arrive whole: Unity triangles per object = the Blender export table (no import split / loss; props are rebuilt by the prop code)", bad.Count == 0 && cmp >= want.Count - 30, $"{cmp} of {want.Count} compared; mismatches {string.Join(", ", bad.Take(8))}");
                 }
+#if GAME035
+                // 2026-12-18 game 0.35 port: the shared 0.35 rows (loadouts, engines, audio, joints, bank limit, pins, guns). This block is in the
+                // stray / mesh lines that msb1780_sections/compose_check.py copies into the MSB-17 check (there: cwl = WarnLamps195).
+                foreach (var r035 in Port035.Rows(inst, prm, new Port035.Expect { key = JsonKey, bankLimit = BomberAITuning ? 135f : 180f, audioDonor = "CAS1", cwl = WarnLamps195, defaultLoadoutKeys = defaultKeys035 }))
+                    R(r035.name, r035.ok, r035.detail);
+#endif
             }
             finally { Object.DestroyImmediate(inst); }
             int w = rows.Max(r => r.name.Length);

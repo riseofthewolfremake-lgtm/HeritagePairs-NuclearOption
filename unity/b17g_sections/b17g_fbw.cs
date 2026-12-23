@@ -15,6 +15,9 @@
                 sp.vector3Value = AiRollPID;
             }
             so2.ApplyModifiedPropertiesWithoutUndo();
+#if GAME035
+            Port035.SetBankLimit(ap, BomberAITuning ? 135f : 180f);   // 2026-12-18 game 0.35 port (plan 3.5): preventInvertedFlight is gone; 135 = the old limit
+#endif
             L($"FBW: g 3.0, corner 95, roll 35, alpha limiter {AlphaLimiter} + incidence {WingIncidence} = CLmax angle {WingCLmaxDeg}; roll trim {FbwRollTrimLimit}/{FbwRollTrimRate}; AI roll PID {AiRollPID}");
         }
 

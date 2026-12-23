@@ -511,5 +511,9 @@
                 var liv = prm.liveries;
                 R("liveries: 2 per faction (BDF Matte Gray / Temperate, PALA Desert / Matte Black), none shared", liv.Count == 4 && liv.Where(l => l.name.StartsWith("BDF")).All(l => l.faction == liv[0].faction) && liv.Where(l => l.name.StartsWith("PALA")).All(l => l.faction != liv[0].faction) && liv.Count(l => l.name.StartsWith("BDF")) == 2,
                     string.Join(", ", liv.Select(l => l.name + "/" + (l.faction == liv[0].faction ? "BDF" : "PALA"))));
+#if GAME035
+                R("standard loadouts: 8 (strike, precision, SEAD, anti-ship, nuclear, stand-off, bunker, air defence), each one entry per hardpoint set", prm.StandardLoadouts.Length == 8 && prm.StandardLoadouts.All(s => Port035.W(s.loadout).Count == wm.hardpointSets.Length), string.Join(" | ", prm.StandardLoadouts.Select(s => s.Name)));   // 2026-12-18 game 0.35 port
+#else
                 R("standard loadouts: 8 (strike, precision, SEAD, anti-ship, nuclear, stand-off, bunker, air defence), each one entry per hardpoint set", prm.StandardLoadouts.Length == 8 && prm.StandardLoadouts.All(s => s.loadout.weapons.Count == wm.hardpointSets.Length), string.Join(" | ", prm.StandardLoadouts.Select(s => s.Name)));
+#endif
                 // @@STRAY_MESH@@

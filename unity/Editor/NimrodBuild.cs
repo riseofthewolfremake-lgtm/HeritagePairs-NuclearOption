@@ -153,7 +153,11 @@ namespace B25HTools
         // 0.50 deg / lower 0.74 deg on 1.9.12 -> under 0.05 deg / 1-2 mm at 20); it was NOT flown at 60 or 100. The pass count follows the FD-32 sweep
         // (FD-32 only, one aircraft, runtime setting on the 20-pass test build): 20 -> 0.41 deg / 18 mm, 60 -> under ~0.04 deg / 1.2 mm, 100 -> 0.00 deg / 0 mm;
         // no frame cost measurable with one aircraft, many aircraft not measured. Velocity iterations stay 1. Round 4 (final): 100.
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.4): 19 = the largest count that keeps AeroPart.CreateJoints on the rigid FixedJoint path (>= 20 = sprung HingeJoint)
+        public const int WingSolverIterations1913 = 19;
+#else
         public const int WingSolverIterations1913 = 100;
+#endif
         static bool WingSolverOwner1913(string part) => part.StartsWith("wing_");
         // 1.9.13 final (seam cosmetics, SeamCove1913.cs; same double-skin construction as the FD-32, break planes x = +-0.80 measured on the built
         // prefab): (A) wing_upper_C/L/R_struct triangles at the break planes x = +-0.80 (end faces
@@ -488,6 +492,10 @@ namespace B25HTools
             weaponManager = CloneComp(TplComp<WeaponManager>("COIN:cockpit_F"), cockpitGO);
             CloneComp(TplComp<AutopilotPlane>("COIN:cockpit_F"), cockpitGO);
             Remap(aircraft); Remap(controlsFilter); Remap(weaponManager);
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.3): the new Aircraft flight-audio sources, cloned from the A-19 (CAS1, our engine donor); no nozzles
+            Port035.WireAircraftAudio(aircraft, tpl["CAS1"].GetComponent<Aircraft>(), null, null);
+            foreach (var x in Port035.Notes) L(x); Port035.Notes.Clear();
+#endif
 
             ControlSurfaces();
             var gears = Gear();
@@ -1256,6 +1264,9 @@ namespace B25HTools
             var rs = so2.FindProperty("forwardFlightController.referenceAirspeed"); if (rs != null) rs.floatValue = 60f;
             var pi = so2.FindProperty("preventInvertedFlight"); if (pi != null) pi.boolValue = false;
             so2.ApplyModifiedPropertiesWithoutUndo();
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.5): bankLimit replaces preventInvertedFlight (false = 180 = no limit)
+            Port035.SetBankLimit(ap, 180f);
+#endif
             L($"FBW: g 6.0, corner 60, alpha limiter {AlphaLimiter}, takeoff 27; noseGear refs -> {mainGear.name} ({n})");
         }
 
@@ -1288,12 +1299,18 @@ namespace B25HTools
             foreach (var m in generatedMeshes.Skip(1)) AssetDatabase.AddObjectToAsset(m, bank);
             if (hookGO != null)
             {
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.8): pin the new stock fields before each weapon prefab save
+                { var pl = new List<string>(); Port035.PinOldBehaviour(hookGO, null, pl); foreach (var x in pl) L("hook mount " + x); }
+#endif
                 var hp = PrefabUtility.SaveAsPrefabAsset(hookGO, Folder + "/NIMROD1_tailhook_mount.prefab");
                 Object.DestroyImmediate(hookGO); hookGO = null;
                 hookMount.prefab = hp; EditorUtility.SetDirty(hookMount);
             }
             if (bombGO != null)
             {
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.6): the Cooper bomb Missile: proxyFuse off until a seeker arms it (0.34.6: null fuse)
+                { var pl = new List<string>(); Port035.PinOldBehaviour(bombGO, null, pl); Port035.PinOldBehaviour(mountGO, null, pl); foreach (var x in pl) L("Cooper " + x); }
+#endif
                 var bp = PrefabUtility.SaveAsPrefabAsset(bombGO, Folder + "/NIMROD1_cooper_bomb.prefab");
                 Object.DestroyImmediate(bombGO); bombGO = null;
                 cooperDef.unitPrefab = bp; EditorUtility.SetDirty(cooperDef);
@@ -1343,9 +1360,17 @@ namespace B25HTools
             {
                 var w = new List<WeaponMount>();
                 foreach (var s in sets) w.Add(s.name == "Vickers Guns" ? ammoVickers : s.name == "Tail Hook" ? hookMount : s.name == "Bomb Racks" ? (bombs ? cooperMount : null) : null);
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.1): Loadout keeps its mounts in _mounts (Port035.Lo copies them into the saved list)
+                return Port035.Lo(w);
+#else
                 return new NuclearOption.SavedMission.Loadout { weapons = w };
+#endif
             }
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.1): DefaultPlayerLoadout replaces loadouts[1] (the game read only index 1)
+            Port035.SetPlayerDefault(prm, LO(false));
+#else
             prm.loadouts = new List<NuclearOption.SavedMission.Loadout> { new NuclearOption.SavedMission.Loadout { weapons = Enumerable.Repeat<WeaponMount>(null, nSets).ToList() }, LO(false) };
+#endif
             var std = new List<StandardLoadout> { new StandardLoadout { Name = "Fighter", loadout = LO(false), FuelRatio = 0.8f } };
             if (CooperBombs) std.Add(new StandardLoadout { Name = "Light bombing (Cooper x4)", loadout = LO(true), FuelRatio = 0.8f });
             prm.StandardLoadouts = std.ToArray();
@@ -1375,6 +1400,9 @@ namespace B25HTools
             AssetDatabase.CreateAsset(def, Folder + "/NIMROD1.asset");
             foreach (var u in root.GetComponentsInChildren<Unit>(true)) u.definition = def;
             root.GetComponent<Rigidbody>().mass = total;
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat engine power curve, gear, flaps, airbrake, guns, loadout, HUD)
+            { var pl = new List<string>(); Port035.PinOldBehaviour(root, prm, pl); EditorUtility.SetDirty(prm); foreach (var x in pl) L(x); }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/NIMROD1.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);
@@ -1707,6 +1735,15 @@ namespace B25HTools
                     op != null ? string.Join("; ", op.hangars.Select(h => h.hangarUnitJsonKey + ":" + string.Join(",", h.hangarNames))) : "missing");
                 R($"FBW: g 6, corner 60, alpha limiter {AlphaLimiter}", Mathf.Abs(new SerializedObject(inst.GetComponentInChildren<ControlsFilter>(true)).FindProperty("flyByWire.gLimitPositive").floatValue - 6f) < 0.01f
                     && Mathf.Abs(new SerializedObject(inst.GetComponentInChildren<ControlsFilter>(true)).FindProperty("flyByWire.alphaLimiter").floatValue - AlphaLimiter) < 0.01f, "");
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.1-3.8): the 0.35 rows (0.35 builds only; the 0.34.6 row count is unchanged)
+                foreach (var r in Port035.Rows(inst, prm, new Port035.Expect { key = JsonKey, bankLimit = 180f, audioDonor = "CAS1", jointMax = 19,
+                    defaultLoadoutKeys = CooperBombs ? new[] { "NIMROD1_ammo_vickers", "-", "NIMROD1_tailhook" } : new[] { "NIMROD1_ammo_vickers", "NIMROD1_tailhook" } })) R(r.name, r.ok, r.detail);
+                {
+                    var wp = new List<GameObject> { AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "/NIMROD1_tailhook_mount.prefab") };
+                    if (CooperBombs) { wp.Add(AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "/NIMROD1_cooper_bomb.prefab")); wp.Add(AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "/NIMROD1_cooper_x2.prefab")); }
+                    foreach (var r in Port035.WeaponRows(JsonKey, wp)) R(r.name, r.ok, r.detail);
+                }
+#endif
             }
             finally { Object.DestroyImmediate(inst); }
             bool all = rows.All(r => r.ok);

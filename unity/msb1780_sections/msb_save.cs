@@ -41,6 +41,15 @@
             {
                 var w = new List<WeaponMount> { bay != null ? Mt(bay) : null, tandem != null ? Mt(tandem) : null, racks != null ? Mt(racks) : null, def != null ? Mt(def) : null,
                                                  inner != null ? Mt(inner) : null, outer != null ? Mt(outer) : null };
+#if GAME035
+                // 2026-12-18 game 0.35 port (plan 3.1): Loadout.weapons -> serialized _mounts (Port035.Lo), loadouts[1] -> DefaultPlayerLoadout
+                w.AddRange(builtIn);
+                return Port035.Lo(w);
+            }
+            var strike = LO(bay: "bomb_500_internalx8", inner: "AGM_heavy_triple", outer: "AGM1_triple");
+            Port035.SetPlayerDefault(prm, strike);
+            defaultKeys035 = Port035.W(Port035.PlayerDefault(prm)).Select(m => m == null ? "-" : m.jsonKey).ToArray();
+#else
                 w.AddRange(builtIn);
                 return new NuclearOption.SavedMission.Loadout { weapons = w };
             }
@@ -50,6 +59,7 @@
                 new NuclearOption.SavedMission.Loadout { weapons = Enumerable.Repeat<WeaponMount>(null, 6).Concat(builtIn).ToList() },
                 strike,
             };
+#endif
             prm.StandardLoadouts = new[]
             {
                 new StandardLoadout { Name = "Strike (8 x GPO-500, 6 x AGM-68, 6 x AGM-48, 4 x MMR-S3)", loadout = strike, FuelRatio = 0.6f },
@@ -91,6 +101,9 @@
             // laser mount prefabs (GA-25X pattern): one per laser station, spawned on its aperture hardpoint
             foreach (var t in turrets.Where(t => t.laser && t.laserGO != null))
             {
+#if GAME035
+                { var pinL = new List<string>(); Port035.PinOldBehaviour(t.laserGO, null, pinL); foreach (var x in pinL) L(t.laserGO.name + ": " + x); }   // 2026-12-18 game 0.35 port (plan 3.8): Laser minCharge / nearClip 0
+#endif
                 var lp = PrefabUtility.SaveAsPrefabAsset(t.laserGO, Folder + "/" + t.laserGO.name + ".prefab");
                 Object.DestroyImmediate(t.laserGO); t.laserGO = null;
                 var ss = stationSets.First(x => x.station == t.station);
@@ -102,6 +115,13 @@
                 FireClear1814.MuzzleOverride = tr => { var ap = tr.transform.parent != null ? tr.transform.parent.GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name.EndsWith("_aperture")) : null; return ap != null ? new[] { ap } : null; };
                 try { FireClear1814.Apply(root, L, FireClearJson); } finally { FireClear1814.MuzzleOverride = null; }
             }
+#if GAME035
+            {   // 2026-12-18 game 0.35 port (plan 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat power curve, gear angles, ...)
+                var pin035 = new List<string>(); Port035.PinOldBehaviour(root, prm, pin035); EditorUtility.SetDirty(prm);
+                foreach (var x in Port035.Notes.Concat(pin035)) L(x);
+                Port035.Notes.Clear();
+            }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/MSB17.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);

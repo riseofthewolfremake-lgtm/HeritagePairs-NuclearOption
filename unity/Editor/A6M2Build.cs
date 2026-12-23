@@ -50,7 +50,11 @@ namespace B25HTools
         const bool CrashImpactDamage = true;    // own ImpactDamage on every part (airframe-build-lessons)
         public const bool InvisibleAirbrake = true;   // 1.9.12 rule (memory airbrake-works-on-landing): stock Airbrake on the root, drag only; plugin widens to < 5 %
         public const float InvisibleAirbrakeDrag = 0.4f, InvisibleAirbrakeOpenSpeed = 1.0f;
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.4): 19 = the largest count that keeps AeroPart.CreateJoints on the rigid FixedJoint path (>= 20 = sprung HingeJoint)
+        public const int WingSolverIterations = 19;
+#else
         public const int WingSolverIterations = 100;  // memory multipart-wing-joint-solver: every joint OWNED by a wing_* part
+#endif
         static bool WingSolverOwner(string part) => part.StartsWith("wing_");
         const bool RetractingMains = true;      // inward retraction about the measured axis (design 0.1 #7); false = fixed mains (0.5 deg)
         static readonly float[] WellAotakeDark = { 0.085f, 0.22f, 0.235f };   // r8l: the well ceiling panels (Blender 'well_dark')
@@ -491,6 +495,10 @@ namespace B25HTools
             weaponManager = CloneComp(TplComp<WeaponManager>("COIN:cockpit_F"), cockpitGO);
             CloneComp(TplComp<AutopilotPlane>("COIN:cockpit_F"), cockpitGO);
             Remap(aircraft); Remap(controlsFilter); Remap(weaponManager);
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.3): the new Aircraft flight-audio sources, cloned from the A-19 (CAS1, our engine donor); no nozzles
+            Port035.WireAircraftAudio(aircraft, tpl["CAS1"].GetComponent<Aircraft>(), null, null);
+            foreach (var x in Port035.Notes) L(x); Port035.Notes.Clear();
+#endif
 
             ControlSurfaces();
             if (SplitFlaps) Flaps();
@@ -1183,6 +1191,9 @@ namespace B25HTools
             foreach (var (go, def, info) in new[] { (no6BombGO, no6Def, no6Info), (tokkoBombGO, tokkoDef, tokkoInfo) })
             {
                 if (go == null) continue;
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.6): the No.6 / charge Missile: proxyFuse off until a seeker arms it (0.34.6: null fuse)
+                { var pl = new List<string>(); Port035.PinOldBehaviour(go, null, pl); foreach (var x in pl) L(go.name + " " + x); }
+#endif
                 var bp = PrefabUtility.SaveAsPrefabAsset(go, $"{Folder}/{go.name}_bomb.prefab");
                 Object.DestroyImmediate(go);
                 def.unitPrefab = bp; EditorUtility.SetDirty(def);
@@ -1192,6 +1203,9 @@ namespace B25HTools
             foreach (var (go, mount) in new[] { (no6MountGO, no6Mount), (tokkoMountGO, tokkoMount) })
             {
                 if (go == null) continue;
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.8)
+                { var pl = new List<string>(); Port035.PinOldBehaviour(go, null, pl); foreach (var x in pl) L(go.name + " " + x); }
+#endif
                 var mp = PrefabUtility.SaveAsPrefabAsset(go, $"{Folder}/{go.name}.prefab");
                 Object.DestroyImmediate(go);
                 mount.prefab = mp; EditorUtility.SetDirty(mount);
@@ -1464,6 +1478,9 @@ namespace B25HTools
             var rs = so2.FindProperty("forwardFlightController.referenceAirspeed"); if (rs != null) rs.floatValue = 88f;
             var pi = so2.FindProperty("preventInvertedFlight"); if (pi != null) pi.boolValue = false;
             so2.ApplyModifiedPropertiesWithoutUndo();
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.5): bankLimit replaces preventInvertedFlight (false = 180 = no limit)
+            Port035.SetBankLimit(ap, 180f);
+#endif
             L($"FBW: g 7.0, corner 88, maxRollSpeed {FbwMaxRollSpeed}, maxRollAngularVel {FbwMaxRollAngVel}, rollTightness {FbwRollTightness}, alpha limiter {AlphaLimiter}, takeoff {FbwTakeoffSpeed}; noseGear refs -> {mainGear.name} ({n})");
         }
 
@@ -1502,6 +1519,9 @@ namespace B25HTools
             foreach (var m in generatedMeshes.Skip(1)) AssetDatabase.AddObjectToAsset(m, bank);
             if (hookGO != null)
             {
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.8): pin the new stock fields before each weapon prefab save
+                { var pl = new List<string>(); Port035.PinOldBehaviour(hookGO, null, pl); foreach (var x in pl) L("hook mount " + x); }
+#endif
                 var hp = PrefabUtility.SaveAsPrefabAsset(hookGO, Folder + "/A6M2_tailhook_mount.prefab");
                 Object.DestroyImmediate(hookGO); hookGO = null;
                 hookMount.prefab = hp; EditorUtility.SetDirty(hookMount);
@@ -1543,10 +1563,18 @@ namespace B25HTools
                 var w = new List<WeaponMount>();
                 foreach (var s in sets) w.Add(s.name.StartsWith("Type 97") ? ammo97 : s.name.StartsWith("Type 99") ? ammo99 : s.name == "Tail Hook" ? (hook ? hookMount : null)
                     : s.name == "Bombs" ? (bombs ? no6Mount : null) : null);
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.1): Loadout keeps its mounts in _mounts (Port035.Lo copies them into the saved list)
+                return Port035.Lo(w);
+#else
                 return new NuclearOption.SavedMission.Loadout { weapons = w };
+#endif
             }
             // design 3.2: loadouts[1] is read unvetted as the fallback / first default: guns + hook. Never anything event-content.
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.1): DefaultPlayerLoadout replaces loadouts[1] (same content: guns + hook)
+            Port035.SetPlayerDefault(prm, LO(true));
+#else
             prm.loadouts = new List<NuclearOption.SavedMission.Loadout> { new NuclearOption.SavedMission.Loadout { weapons = Enumerable.Repeat<WeaponMount>(null, nSets).ToList() }, LO(true) };
+#endif
             prm.StandardLoadouts = Round2Stores
                 ? new[] { new StandardLoadout { Name = "Fighter", loadout = LO(true), FuelRatio = 0.8f }, new StandardLoadout { Name = "Fighter-bomber", loadout = LO(true, true), FuelRatio = 0.8f } }
                 : new[] { new StandardLoadout { Name = "Fighter", loadout = LO(true), FuelRatio = 0.8f } };
@@ -1592,6 +1620,9 @@ namespace B25HTools
                 }
                 L($"r8e livery renderers: {added.Count} paint renderers added to their part's damageMaterial list: {string.Join(", ", added)}");
             }
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.2, 3.8): new stock fields back to the 0.34.6 behaviour (flat engine power curve, gear, flaps, airbrake, guns, loadout, HUD)
+            { var pl = new List<string>(); Port035.PinOldBehaviour(root, prm, pl); EditorUtility.SetDirty(prm); foreach (var x in pl) L(x); }
+#endif
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, Folder + "/A6M2.prefab");
             def.unitPrefab = prefab;
             EditorUtility.SetDirty(def);
@@ -1885,8 +1916,13 @@ namespace B25HTools
                     R("liveries (round 5): 8 rows, 4 per faction, IJN Grey-White first on both, design 9.2 names and order", got.SequenceEqual(want)
                         && facs.Take(4).Distinct().Count() == 1 && facs.Skip(4).Distinct().Count() == 1 && facs[0] != facs[4], string.Join(", ", got));
                 }
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.1): DefaultPlayerLoadout replaces loadouts[1]
+                R("loadouts: DefaultPlayerLoadout = guns + hook (0.35 name of the old loadouts[1], design 3.2); StandardLoadouts[0] 'Fighter'",
+                    Port035.PlayerDefault(prm) != null && Port035.W(Port035.PlayerDefault(prm)).Count(w => w != null) == 3 && prm.StandardLoadouts.Length >= 1, $"default {Port035.W(Port035.PlayerDefault(prm)).Count(w => w != null)} mounts, {prm.StandardLoadouts.Length} standard");
+#else
                 R("loadouts: loadouts[0] empty, loadouts[1] = guns + hook (read unvetted as the fallback, design 3.2); StandardLoadouts[0] 'Fighter'",
                     prm.loadouts.Count >= 2 && prm.loadouts[1].weapons.Count(w => w != null) == 3 && prm.StandardLoadouts.Length >= 1, $"{prm.loadouts.Count} loadouts, {prm.StandardLoadouts.Length} standard");
+#endif
                 // ---- round 2 / 3 stores (design 2.2-2.4, 3.2-3.4, build plan rounds 2-3)
                 if (Round2Stores)
                 {
@@ -1927,11 +1963,19 @@ namespace B25HTools
                         && tbp.GetComponent<CapsuleCollider>() != null && tbp.GetComponent<CapsuleCollider>().center.magnitude < 0.02f,
                         $"{tbp?.name}: yield {(tmis != null ? G(tmis, "blastYield") : "-")}, seeker {tseek?.GetType().Name} timeFuse {(tseek != null ? G(tseek, "timeFuse") : "-")}");
                     var refs = new List<string>();
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.1): the same rule on DefaultPlayerLoadout + StandardLoadouts (read through Port035.W)
+                    if (Port035.W(Port035.PlayerDefault(prm)).Any(w => w != null && w.jsonKey == "A6M2_tokko_x1")) refs.Add("DefaultPlayerLoadout");
+                    foreach (var sl in prm.StandardLoadouts) if (Port035.W(sl.loadout).Any(w => w != null && w.jsonKey == "A6M2_tokko_x1")) refs.Add("StandardLoadout " + sl.Name);
+                    R("design 3.2: NO default loadout and NO StandardLoadout references the charge; DefaultPlayerLoadout set; StandardLoadouts exist (the editor seeds from [0])",
+                        refs.Count == 0 && Port035.PlayerDefault(prm) != null && prm.StandardLoadouts.Length >= 1 && Port035.W(Port035.PlayerDefault(prm)).Count == wm.hardpointSets.Length && prm.StandardLoadouts.All(l => Port035.W(l.loadout).Count == wm.hardpointSets.Length),
+                        refs.Count == 0 ? $"default + standard [{string.Join(", ", prm.StandardLoadouts.Select(l => l.Name))}]" : "REFERENCED: " + string.Join(", ", refs));
+#else
                     for (int i = 0; i < prm.loadouts.Count; i++) if (prm.loadouts[i].weapons.Any(w => w != null && w.jsonKey == "A6M2_tokko_x1")) refs.Add($"loadouts[{i}]");
                     foreach (var sl in prm.StandardLoadouts) if (sl.loadout.weapons.Any(w => w != null && w.jsonKey == "A6M2_tokko_x1")) refs.Add("StandardLoadout " + sl.Name);
                     R("design 3.2: NO loadouts entry and NO StandardLoadout references the charge; loadouts.Count >= 2; StandardLoadouts exist (the editor seeds from [0])",
                         refs.Count == 0 && prm.loadouts.Count >= 2 && prm.StandardLoadouts.Length >= 1 && prm.loadouts.All(l => l.weapons.Count == wm.hardpointSets.Length) && prm.StandardLoadouts.All(l => l.loadout.weapons.Count == wm.hardpointSets.Length),
                         refs.Count == 0 ? $"{prm.loadouts.Count} loadouts, standard [{string.Join(", ", prm.StandardLoadouts.Select(l => l.Name))}]" : "REFERENCED: " + string.Join(", ", refs));
+#endif
                 }
                 if (OwnWeaponIcons)
                 {
@@ -2182,6 +2226,13 @@ namespace B25HTools
                         !R8WingFold || wf, string.Join("; ", wdet));
                 }
                 R("released 1.9.15: the A6M2 is not ship-gated (FamilyBuild.ShipGated has no A6M2 entry; every pack builds it)", !FamilyBuild.ShipGated.Any(ga => ga.Key.StartsWith("A6M2")), $"gated: {FamilyBuild.ShipGated.Length}");
+#if GAME035   // 2026-12-18 game 0.35 port (docs/game035_port_plan.md 3.1-3.8): the 0.35 rows (0.35 builds only; the 0.34.6 row count is unchanged)
+                foreach (var r in Port035.Rows(inst, prm, new Port035.Expect { key = "A6M2", bankLimit = 180f, audioDonor = "CAS1", jointMax = 19,
+                    defaultLoadoutKeys = wm.hardpointSets.Select(s => s.name.StartsWith("Type 97") ? "A6M2_ammo_type97" : s.name.StartsWith("Type 99") ? "A6M2_ammo_type99" : s.name == "Tail Hook" ? "A6M2_tailhook" : "-").ToArray() }))
+                    R(r.name, r.ok, r.detail);
+                foreach (var r in Port035.WeaponRows("A6M2", new[] { "A6M2_tailhook_mount", "A6M2_no6_bomb", "A6M2_no6_x1", "A6M2_tokko_charge_bomb", "A6M2_tokko_x1" }
+                    .Select(n => AssetDatabase.LoadAssetAtPath<GameObject>($"{Folder}/{n}.prefab")))) R(r.name, r.ok, r.detail);
+#endif
             }
             finally { Object.DestroyImmediate(inst); }
             bool all = rows.All(r => r.ok);

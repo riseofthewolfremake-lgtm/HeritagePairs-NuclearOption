@@ -7,6 +7,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def compose():
     src = open(os.path.join(HERE, '..', 'b17g_sections', 'b17g_check.cs'), encoding='utf-8').read().splitlines()
+    # game 0.35 port: b17g_check.cs carries one GAME035 rows block; the line-number blocks below read the file without it (its 0.34.6 view)   # [port035 2026-12-18]
+    _i035 = [i for i, l in enumerate(src) if l.strip().startswith('#if GAME035')]   # [port035 2026-12-18]
+    assert len(_i035) <= 1, 'b17g_check.cs: more than one GAME035 block'   # [port035 2026-12-18]
+    _e035 = [i for i, l in enumerate(src) if i > _i035[0] and l.strip().startswith('#endif')][0] if _i035 else None   # [port035 2026-12-18]
+    _blk035 = '\n'.join(src[_i035[0]:_e035 + 1]) + '\n' if _i035 else ''   # [port035 2026-12-18]
+    src = src[:_i035[0]] + src[_e035 + 1:] if _i035 else src   # [port035 2026-12-18]
 
     def block(a, b, first, last):
         t = src[a - 1:b]
@@ -38,6 +44,10 @@ def compose():
     crew_hull = crew_hull.replace(old_r, 'bool r1 = Physics.Raycast(p, right, out _, 4f, mask), r2 = Physics.Raycast(p, -right, out _, 4f, mask);   // 1.9.5: closest-hit overload (compose_check.py)')
     crew_hull = crew_hull.replace(old_u, 'bool u1 = Physics.Raycast(p, upv, out _, 4f, mask), hd = Physics.Raycast(p, -upv, out _, 4f, mask);')
     stray_mesh = stray_mesh.replace('"b17g_parts.json"', '"msb1780_parts.json"').replace('(string)r["name"] == "B17G" ? "fus_center"', '(string)r["name"] == "MSB17" ? "fus_center"')
+    # game 0.35 port: the B-17G GAME035 rows block goes back in front of the end of the try, with the MSB cockpit warning lights checked   # [port035 2026-12-18]
+    _anc035 = '            }\n            finally { Object.DestroyImmediate(inst); }\n'   # [port035 2026-12-18]
+    assert not _blk035 or (stray_mesh.count(_anc035) == 1 and _blk035.count('cwl = false,') == 1), 'GAME035 rows block / anchor'   # [port035 2026-12-18]
+    stray_mesh = stray_mesh.replace(_anc035, _blk035.replace('cwl = false,', 'cwl = WarnLamps195,') + _anc035) if _blk035 else stray_mesh   # [port035 2026-12-18]
     rows = open(os.path.join(HERE, 'msb_check_rows.cs'), encoding='utf-8').read()
     head, rest = rows.split('                // @@GEAR@@\n')
     mid, rest = rest.split('                // @@CREW_HULL@@\n')
