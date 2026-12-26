@@ -10,14 +10,15 @@ over 1.9.17 loaded only the plugin 1.9.17 had, without an error (measured 2026-1
 import sys, os, zipfile, hashlib
 
 OLD = (2026, 11, 13, 0, 0, 0)    # every zip up to 1.9.17
-DATES = {'1.9.18': (2026, 12, 24, 0, 0, 0), '2.0.0': (2026, 12, 26, 0, 0, 0)}
+DATES = {'1.9.18': (2026, 12, 24, 0, 0, 0), '2.0.0': (2026, 12, 26, 0, 0, 0), '2.0.1': (2026, 12, 27, 0, 0, 0)}
 
 fz, out, ver = sys.argv[1], sys.argv[2], sys.argv[3]
 if ver not in DATES:
     sys.exit(f'{ver} has no file date: add a new one to DATES in {__file__}')
 if len({OLD, *DATES.values()}) != len(DATES) + 1:
     sys.exit('two releases share a file date in DATES')
-names = ['B25H.Instruments.dll', f'Heritage Pairs_{ver}.nobp']
+PACK = {'2.0.1': '2.0.0'}    # plugin-only releases: the pack of this version goes in unchanged (lobbies match on the pack version)
+names = ['B25H.Instruments.dll', f'Heritage Pairs_{PACK.get(ver, ver)}.nobp']
 os.makedirs(out, exist_ok=True)
 zp = os.path.join(out, f'HeritagePairs_{ver}.zip')
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:

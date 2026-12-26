@@ -36,7 +36,7 @@ namespace B25H.Instruments
         public static string EnginePart(string engineName) => engineName == "engine_L" ? "nacelle_L" : engineName == "engine_R" ? "nacelle_R" : null;
     }
 
-    [BepInPlugin("b25h.fi44.cockpit", "Heritage Pairs FI-44 cockpit", "2.0.0")]
+    [BepInPlugin("b25h.fi44.cockpit", "Heritage Pairs FI-44 cockpit", "2.0.1")]
     public class FI44CockpitPlugin : BaseUnityPlugin
     {
         const BindingFlags BF = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;

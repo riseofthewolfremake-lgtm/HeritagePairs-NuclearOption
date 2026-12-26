@@ -2,6 +2,18 @@
 
 Heritage Pairs, newest first. Versions before 1.9.10 were private test builds and were never released.
 
+## 2.0.1 (game 0.35.x, tested on 0.35.4)
+
+Fixes an "error flood" in multiplayer. Only the companion plugin changed; the aircraft pack is the one of 2.0.0, so players on 2.0.0 and
+2.0.1 are expected to be able to play together.
+
+- **A player who joined a game and used the B-17G's "Flexible Guns" from the cockpit got several errors every frame** ("Error flood
+  detected"), until the game was left. Its five guns each reported their direction to the host, together more than the game allows one player
+  to send. The station now sends one direction for all of its guns.
+- Hits from sustained fire of many guns are kept under the game's limit as well (it would have refused them with an error each).
+- Nothing changes in single player or for the host. New setting `[Network] RateGuard201` (`Auto` / `On` / `Off`).
+- The Me 262, the FI-44 and the other aircraft are unchanged.
+
 ## 2.0.0 (game 0.35.x, tested on 0.35.4)
 
 Two new aircraft, the fifth pair and the mod's first jets. Needs game 0.35.x and Blueprinter 2.2.0 or newer, like 1.9.18.

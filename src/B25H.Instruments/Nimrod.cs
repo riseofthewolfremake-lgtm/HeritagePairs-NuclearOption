@@ -102,6 +102,7 @@ namespace B25H.Instruments
             PatchHookDeploy();
             Patch1915();             // 1.9.15: the bug list of 2026-11-26 (Bugs1915.cs: overlap joints, AI ground watch / taxi dead end / line-up, deck filter, bomb armour)
             PatchLaserGuard();       // 1.9.7: GA-25X / MSB lasers never fire through their own aircraft (LaserGuard197.cs)
+            PatchRateGuard201();     // 2.0.1: a joined player's turret and hit reports stay inside the network limits (RateGuard201.cs)
             PatchKamikazeFuze();     // A6M2 round 3: crash / shoot-down fuze for the Event Content charge (A6M2KamikazeFuze.cs)
             PatchEventRowHide();     // A6M2 round 3: Special row hidden when the mission has no Event Content (A6M2EventRowHide.cs)
             PatchA6M2AiTaxi();       // A6M2 r6: AI taxi speed cap for the taildragger (A6M2AiTaxi.cs)

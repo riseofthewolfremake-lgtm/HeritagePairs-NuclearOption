@@ -90,7 +90,7 @@ stock parts.
 
 ## Requirements
 
-- **Nuclear Option 0.35.x** (2.0.0 was tested on 0.35.4, Steam build 27635720). 2.0.0 does not work on 0.34.6; players on 0.34.6
+- **Nuclear Option 0.35.x** (2.0.0 and 2.0.1 were tested on 0.35.4, Steam build 27635720). They do not work on 0.34.6; players on 0.34.6
   keep 1.9.17. 1.9.17 does not work on 0.35 (no engine power, empty loadouts, a flood of errors).
 - All ten aircraft spawn in game 0.35.4 with no errors from the mod. Measured on 0.35.3: top speed is within 4 % of game 0.34.6 on all ten;
   climb was compared on nine (not the MSB-17): the B-17G climbs about 10 % slower and the LF-40 about 5-15 % faster than on 0.34.6.
@@ -116,7 +116,7 @@ The download is about 340 MB.
 2. Download `HeritagePairs_<version>.zip` from the
    [Releases page](https://github.com/riseofthewolfremake-lgtm/HeritagePairs-NuclearOption/releases).
 3. Unpack it into `Nuclear Option\BepInEx\plugins\com.nikkorap.blueprinter\addons\HeritagePairs\`, so that the folder holds
-   `Heritage Pairs_<version>.nobp` and `B25H.Instruments.dll`. Remove the files of an older version from that folder first.
+   `Heritage Pairs_<version>.nobp` (2.0.1 carries the unchanged `Heritage Pairs_2.0.0.nobp`) and `B25H.Instruments.dll`. Remove the files of an older version from that folder first.
 4. Start the game. The aircraft appear in the aircraft selection of airbases, shelters and carriers.
 
 To remove the mod, delete that folder. Settings are in `BepInEx\config\b25h.instruments.cfg` and, for some pieces, in the
@@ -140,14 +140,21 @@ computer-flown aircraft, the game's own included (the circling is a bug of the g
 
 ## Multiplayer
 
-**Multiplayer has not been tested with this mod.** What follows is the expected behaviour of Blueprinter aircraft mods, not a
-test result: every player in a lobby and the host need the same version of the mod, and a player without it is not expected to
-be able to join or see a game that uses these aircraft correctly. The mod is not meant to give an advantage over players of the
-same lobby: the aircraft and weapons exist for everyone who has the mod.
+**Multiplayer has been tested only lightly:** on 2026-12-27 a host and one joined player on the same PC (game 0.35.4) flew the aircraft of
+the mod together. It has not been tested over the internet, on a dedicated server or with more players. Every player in a lobby and the
+host need the mod with the same aircraft pack: 2.0.0 and 2.0.1 share one and are expected to work together, all other versions differ. A
+player without it is not expected to be able to join. The mod is not meant to give an advantage over players of the same lobby: the
+aircraft and weapons exist for everyone who has the mod.
+
+2.0.1 fixes an error flood in multiplayer: with 2.0.0 a player who had joined a game and used the B-17G's "Flexible Guns" from the cockpit
+sent more gun reports than the game allows, and the game then logged several errors every frame ("Error flood detected"). The setting is
+`[Network] RateGuard201` (`Auto` / `On` / `Off`) in `BepInEx\config\b25h.instruments.cfg`; it changes nothing in single player or for the
+host.
 
 ## Known issues
 
-- **Not tested:** multiplayer; placing these aircraft in the mission editor; NOMM's own install of the zip.
+- **Not tested:** multiplayer over the internet or on a dedicated server; placing these aircraft in the mission editor; NOMM's own install of the zip.
+- Multiplayer: a hard crash as a joined player can log a short burst of errors (the crew's injuries, worst in the B-17G); it stops by itself.
 - 2.0.0 Me 262: **the cockpit is dark at night**: the dials have no lighting of their own (only the gear lamps and the gun sight light
   up). Use night vision to read them.
 - 2.0.0 Me 262: **rockets that miss blow up in mid-air** once they slow below 80 m/s. Fired in level flight, the Panzerblitz 2 does so
@@ -280,7 +287,7 @@ You need your own copy of the game; no game file is in this repository.
    the supported build. The `B25H.Instruments.csproj` beside the source is a convenience for IDEs; it has not been built with
    a .NET SDK and is not expected to give the same bytes.
    The build is deterministic: the same source, compiler and reference DLLs give the same DLL bytes. The released
-   `B25H.Instruments.dll` 2.0.0 has sha256 `19f6ba9842faccc0956579e469dce16eff4f9123ddd30b7a555e02438dea694c` and was built with:
+   `B25H.Instruments.dll` 2.0.1 has sha256 `f801627e3c8203e306677bf4044f74aa419767392d349488925c10d4699f0aaf` and was built with:
    - Nuclear Option 0.35, Steam build id 27635720 (`Assembly-CSharp.dll` sha256 `675e0dc4bcfb...3468e55c`);
    - BepInEx 5.4.23.5 (`BepInEx.dll` sha256 `8255b2890288...ef14ce70`, `0Harmony.dll` sha256 `1a21cc03424f...285c1031`);
    - Unity 2022.3.62f2: its Roslyn `csc.dll` 4.3.1-3.22526.13 (41a5af9d), run by its bundled .NET runtime 6.0.21.

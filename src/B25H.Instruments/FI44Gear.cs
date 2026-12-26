@@ -37,7 +37,7 @@ namespace B25H.Instruments
         }
     }
 
-    [BepInPlugin("b25h.fi44.gear", "Heritage Pairs FI-44 gear", "2.0.0")]
+    [BepInPlugin("b25h.fi44.gear", "Heritage Pairs FI-44 gear", "2.0.1")]
     public class FI44GearPlugin : BaseUnityPlugin
     {
         static BepInEx.Configuration.ConfigEntry<string> mode;

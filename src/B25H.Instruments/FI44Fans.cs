@@ -66,7 +66,7 @@ namespace B25H.Instruments
         }
     }
 
-    [BepInPlugin("b25h.fi44.fans", "Heritage Pairs FI-44 fans", "2.0.0")]
+    [BepInPlugin("b25h.fi44.fans", "Heritage Pairs FI-44 fans", "2.0.1")]
     public class FI44FansPlugin : BaseUnityPlugin
     {
         class Layer
