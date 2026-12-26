@@ -95,7 +95,7 @@ namespace B25H.Instruments
                 case 3: FD32TacPanels(); break;
                 case 4: ScanB17G(); break;          // 1.6.0: B-17G (B17G.cs, jsonKey B17G only)
                 case 5: ScanExtras(); break;        // 1.8.4: B-25H extra dials + GA-25X standby cards (Dials184.cs); 1.8.9 grip registration
-                case 6: ScanA6M2(); break;          // A6M2 round 4 dials (A6M2Cockpit.cs; partial method, dropped from the public build)
+                case 6: ScanA6M2(); ScanME262(); break;          // A6M2 round 4 dials (A6M2Cockpit.cs; partial method, dropped from the public build)   // ME262 (dev, ship-gated: tools/me262_devstrip.py)
                 default: break;
             }
             scanStep++;

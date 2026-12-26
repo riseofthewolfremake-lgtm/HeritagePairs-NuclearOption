@@ -1,0 +1,242 @@
+{
+ "pala_desertsplinter": {
+  "texture": "fi44_livery_pala_desertsplinter.png",
+  "name": "PALA Desert Splinter",
+  "label": "PALA Desert Splinter",
+  "faction": "PALA",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#707070FF",
+    "count": 793599
+   },
+   {
+    "color": "#908070FF",
+    "count": 428538
+   },
+   {
+    "color": "#504030FF",
+    "count": 237365
+   },
+   {
+    "color": "#606060FF",
+    "count": 148189
+   },
+   {
+    "color": "#604030FF",
+    "count": 95562
+   }
+  ]
+ },
+ "pala_desertdigital": {
+  "texture": "fi44_livery_pala_desertdigital.png",
+  "name": "PALA Desert Digital",
+  "label": "PALA Desert Digital",
+  "faction": "PALA",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#707070FF",
+    "count": 794210
+   },
+   {
+    "color": "#908070FF",
+    "count": 273413
+   },
+   {
+    "color": "#807060FF",
+    "count": 195395
+   },
+   {
+    "color": "#806060FF",
+    "count": 144001
+   },
+   {
+    "color": "#907060FF",
+    "count": 98878
+   }
+  ]
+ },
+ "pala_matteblack": {
+  "texture": "fi44_livery_pala_matteblack.png",
+  "name": "PALA Matte Black",
+  "label": "PALA Matte Black",
+  "faction": "PALA",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#202020FF",
+    "count": 1819821
+   },
+   {
+    "color": "#101010FF",
+    "count": 41601
+   },
+   {
+    "color": "#303030FF",
+    "count": 6686
+   },
+   {
+    "color": "#800000FF",
+    "count": 3825
+   },
+   {
+    "color": "#900000FF",
+    "count": 3008
+   }
+  ]
+ },
+ "pala_navysplinter": {
+  "texture": "fi44_livery_pala_navysplinter.png",
+  "name": "PALA Navy Splinter",
+  "label": "PALA Navy Splinter",
+  "faction": "PALA",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#505050FF",
+    "count": 646199
+   },
+   {
+    "color": "#304040FF",
+    "count": 575724
+   },
+   {
+    "color": "#808080FF",
+    "count": 575430
+   },
+   {
+    "color": "#202020FF",
+    "count": 17188
+   },
+   {
+    "color": "#707070FF",
+    "count": 12557
+   }
+  ]
+ },
+ "bdf_graycamo": {
+  "texture": "fi44_livery_bdf_graycamo.png",
+  "name": "BDF Gray Camo",
+  "label": "BDF Gray Camo",
+  "faction": "BDF",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#707070FF",
+    "count": 719362
+   },
+   {
+    "color": "#606060FF",
+    "count": 404675
+   },
+   {
+    "color": "#303030FF",
+    "count": 248006
+   },
+   {
+    "color": "#405050FF",
+    "count": 222480
+   },
+   {
+    "color": "#505050FF",
+    "count": 91202
+   }
+  ]
+ },
+ "bdf_mattegray": {
+  "texture": "fi44_livery_bdf_mattegray.png",
+  "name": "BDF Matte Gray",
+  "label": "BDF Matte Gray",
+  "faction": "BDF",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#707070FF",
+    "count": 1813724
+   },
+   {
+    "color": "#606060FF",
+    "count": 24551
+   },
+   {
+    "color": "#303030FF",
+    "count": 17377
+   },
+   {
+    "color": "#505050FF",
+    "count": 7197
+   },
+   {
+    "color": "#706060FF",
+    "count": 3068
+   }
+  ]
+ },
+ "bdf_temperate": {
+  "texture": "fi44_livery_bdf_temperate.png",
+  "name": "BDF Temperate Camo",
+  "label": "BDF Temperate Camo",
+  "faction": "BDF",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#708080FF",
+    "count": 941896
+   },
+   {
+    "color": "#304030FF",
+    "count": 674322
+   },
+   {
+    "color": "#708070FF",
+    "count": 72274
+   },
+   {
+    "color": "#707070FF",
+    "count": 45106
+   },
+   {
+    "color": "#808080FF",
+    "count": 25289
+   }
+  ]
+ },
+ "bdf_navygray": {
+  "texture": "fi44_livery_bdf_navygray.png",
+  "name": "BDF Navy Gray",
+  "label": "BDF Navy Gray",
+  "faction": "BDF",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#606060FF",
+    "count": 1107192
+   },
+   {
+    "color": "#807070FF",
+    "count": 317776
+   },
+   {
+    "color": "#707070FF",
+    "count": 272277
+   },
+   {
+    "color": "#808070FF",
+    "count": 72879
+   },
+   {
+    "color": "#808080FF",
+    "count": 41222
+   }
+  ]
+ }
+}

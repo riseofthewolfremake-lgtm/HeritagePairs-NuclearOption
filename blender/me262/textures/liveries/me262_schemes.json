@@ -1,0 +1,69 @@
+{
+ "_doc": "Me 262 R6 livery data (design 7). Read by blender/me262/me262_liveries.py and tools/stub_tests_me262_r6.py. Colours are display sRGB hex. Positions are PRE-SCALE metres in the me262_spec frame (x right, y forward, z up; left wing x < 0). Nothing here is a UV pixel: every mark and pattern is placed by 3D position / part, so a re-bake after a geometry change lands it on the same spot of the aircraft.",
+ "order": ["lw_jg7", "bdf_temperate", "bdf_mattegrey", "bdf_navy", "pala_desert", "pala_matteblack", "pala_navy"],
+ "menu": [
+  ["BDF", "lw_jg7"], ["BDF", "bdf_temperate"], ["BDF", "bdf_mattegrey"], ["BDF", "bdf_navy"],
+  ["PALA", "lw_jg7"], ["PALA", "pala_desert"], ["PALA", "pala_matteblack"], ["PALA", "pala_navy"]
+ ],
+ "schemes": {
+  "lw_jg7": {
+   "name": "Luftwaffe JG 7 (1945)", "faction": "BDF", "both": true, "gloss": 0.2,
+   "pattern": "jg7",
+   "rlm81": "#6A5C47", "rlm82": "#637C45", "rlm76": "#B2C2C0",
+   "band_blue": "#2B4C8C", "band_red": "#A0201C", "number": "#D8A928", "keyline": "#151515",
+   "mark_white": "#E4E4E2", "mark_black": "#141414", "bare_metal": "#A3A7A8",
+   "werknummer": "110956", "number_text": "7", "lip_wear": 0.45, "root_wear": 0.0,
+   "mottle": {"_doc": "liv2 sprayed mottle (user review 1 U4): separate soft dots of 81/82 on 76 under a soft wavy line, 82 overspray; heights are 0..1 of the local body / nacelle height; r5r6f (art review): finer dots (spacing 0.065), band twice as deep (depth 0.85, nacelles depth_nac 0.75), 82 haze 0.28, tail cone carries the fin density + haze to tail_floor; r5r6i (user review 2 of U4, 8 photos of the real scheme: the pale RLM 76 ground must SHOW between distinct green / brown spots): no 82 haze anywhere (haze, haze_fin, haze_tail 0), tail-cone dots 12-20 cm (spacing 0.1, r 0.6-1.0; r_hi x (1 + rough) must stay < 1.1 or spot_field clips the spots on its cell grid), fin mostly green (share81_fin 0.15) and denser toward the top (fin_lo 0.3), rounder softer, opaque dots (soft 0.6, warp 0.2, rough 0.05, a_lo 0.85, alpha 0.95), tail-cone density 0.75 down to tail_floor 0.2; RLM hexes re-picked from the photos (81 #6A5C47, 82 #637C45, 76 #B2C2C0); r5r6k: fin brown share 0.03 (photos 9 / 10 / 11: green mottle only on 76), wing-root fairing blend (fillet), no walkway chips on the inner wing tops (root_wear 0 on the row) and none on the fairing nose; side.match_top 0.75: side spot colour follows the upper colour above it", "line_fus": 0.6, "line_nac": 0.62, "line_wave": 0.07, "depth": 0.85, "dens_top": 0.85, "dens_fin": 1.0, "spacing": 0.1, "r_lo": 0.55, "r_hi": 0.85, "soft": 0.6, "warp": 0.42, "rough": 0.15, "a_lo": 0.85, "alpha": 0.95, "share81": 0.55, "haze": 0.0, "haze_fin": 0.0, "fin_root": 0.2, "line_soft": 0.04, "splinter_soft": 0.05, "depth_nac": 0.75, "fade_exp": 1.0, "y_tail0": -3.55, "y_tail1": -4.1, "line_tail": 0.7, "tail_floor": 0.2, "dens_tail": 0.75, "haze_tail": 0.0, "fin_lo": 0.6, "share81_fin": 0.03, "fillet": {"_doc": "r5r6k (art review of r5r6j: pale 76 pinholes and a pixel-stepped edge on the wing-root fairing): upper colour weight on the root part / body ramps in over |x| ax (+- wob x line wobble, thresholds raised by ax_front toward y_front = the fairing nose), fades out only where the fairing turns under (nz); root part blended like the body, no hard group / normal switch", "ax": [0.66, 0.80], "wob": 0.03, "nz": [-0.45, -0.15], "y_front": [1.0, 1.45], "ax_front": 0.14}, "stretch": [0.877, 1.14, 0.877], "tail_cut": [-4.2, -4.4], "fin_spots": {"_doc": "r5r6i: own spot field for the fin / rudder / fin root (larger, opaque; density = dens_fin x (fin_lo .. 1) root to tip)", "spacing": 0.1, "r_lo": 0.82, "r_hi": 0.9, "soft": 0.45, "warp": 0.35, "rough": 0.12, "a_lo": 0.85, "alpha": 0.95, "r_top": 1.08},
+    "side": {"_doc": "r5r6g (checker of ur1_a: nose, lower sides and pods still read white in sun): own larger, softer mottle for the body and nacelle sides ahead of the tail cone; density fades out only where the skin turns under (normal z n1 -> n0), so clean 76 is the true underside; 82 overspray 'haze' and large soft 81 'cloud' patches make the ground between the spots mid-tone. Fin / rudder / tail cone keep the r5r6f dots above. r5r6i REPLACES that mid-tone side (the user rejected the dark-green look; the photos show pale 76 between the spots): distinct 12-20 cm soft-edged round 81 / 82 spots (spacing 0.1, r 0.6-1.0, soft 0.6) on clean 76, dense just under the soft wavy line and thinning out over 0.55 of the side height (dens_low 0), faded by the normal so the belly is plain 76; no 82 overspray (haze 0), no 81 cloud (cloud 0)", "spacing": 0.11, "r_lo": 0.6, "r_hi": 0.85, "soft": 0.6, "warp": 0.42, "rough": 0.15, "a_lo": 0.85, "alpha": 0.95, "dens": 1.0, "dens_low": 0.0, "depth": 0.55, "n0": -0.72, "n1": -0.4, "haze": 0.0, "share81": 0.5, "cloud": 0.0, "cloud_freq": 2.2, "cloud_cover": 0.5, "stretch": [0.877, 1.14, 0.877], "r_top": 1.06, "top_band": 0.08, "match_top": 0.75}}
+  },
+  "bdf_temperate": {
+   "name": "BDF Temperate Camo", "faction": "BDF", "both": false, "gloss": 0.0,
+   "pattern": "blotch", "base": "#7E8381", "camo": "#374530", "accent": "#2E3829",
+   "cover_top": 0.45, "cover_under": 0.0, "freq": 0.95, "seed": 31, "octaves": 2,
+   "mark": "BDF", "serial": "2620", "ink": "#101010"
+  },
+  "bdf_mattegrey": {
+   "name": "BDF Matte Gray", "faction": "BDF", "both": false, "gloss": 0.0,
+   "pattern": "plain", "base": "#6C6B6B", "accent": "#3C3D3F", "panel_tone": 0.015,
+   "mark": "BDF", "serial": "2620", "ink": "#101010"
+  },
+  "bdf_navy": {
+   "name": "BDF Navy Gray", "faction": "BDF", "both": false, "gloss": 0.0,
+   "pattern": "twotone", "base": "#4C606A", "under": "#859395", "accent": "#1E252B", "panel_tone": 0.015,
+   "mark": "BDF", "serial": "2620", "ink": "#101010"
+  },
+  "pala_desert": {
+   "name": "PALA Desert Camo", "faction": "PALA", "both": false, "gloss": 0.0,
+   "pattern": "voronoi", "shards": [["#9B8B7C", 0.38], ["#AF968B", 0.28], ["#5D433A", 0.34]],
+   "cell": 0.55, "stretch": [1.0, 1.0, 1.0], "rot_deg": 23.0, "yaw_deg": 31.0, "seed": 1945,
+   "under": "#707775", "accent": "#3A2C2E",
+   "mark": "PALA", "serial": "6202", "ink": "#241E1C"
+  },
+  "pala_matteblack": {
+   "name": "PALA Matte Black", "faction": "PALA", "both": false, "gloss": 0.0,
+   "pattern": "plain", "base": "#2A2928", "accent": "#181818", "lip": "#181818", "panel_tone": 0.04,
+   "mark": "PALA", "serial": "6202", "ink": "#8F8986"
+  },
+  "pala_navy": {
+   "name": "PALA Navy Splinter", "faction": "PALA", "both": false, "gloss": 0.0,
+   "pattern": "voronoi", "shards": [["#30464A", 0.35], ["#8E8E8E", 0.30], ["#5A5A5A", 0.22], ["#4E4F4F", 0.13]],
+   "cell": 0.80, "stretch": [1.0, 1.0, 0.55], "rot_deg": 40.0, "seed": 4511,
+   "accent": "#1A1A1A", "door": "#8E8E8E",
+   "mark": "PALA", "serial": "6202", "ink": "#C8C2BC"
+  }
+ },
+ "marks": {
+  "_doc": "pre-scale metres; fus = fuselage sides, wing = |x| and chord fraction, fin = height band",
+  "fus_emblem": {"y": -2.55, "width": 0.72},
+  "fus_cross": {"y": -2.55, "width": 0.74},
+  "band": {"y_fwd": -3.05, "y_mid": -3.27, "y_aft": -3.49},
+  "nose_number": {"y": 2.30, "z": 0.02, "height": 0.42, "stroke": 0.075, "keyline": 0.022},
+  "hound": {"y": 1.50, "z": 0.24, "length": 0.42},
+  "wing_mark": {"x": 4.35, "chord": 0.47, "emblem_chord": 0.78, "cross_width": 1.00},
+  "fin_serial": {"z": 1.00, "height": 0.17, "stroke": 0.022, "box": 0.018, "margin": 0.05},
+  "werknummer": {"z": 1.42, "height": 0.075, "stroke": 0.011},
+  "no_step": {"height": 0.07, "stroke": 0.010, "dy_from_te": 0.24},
+  "chevrons": {"enabled": false, "count": 8, "d0": 0.10, "width": 0.035, "depth": 0.10},
+  "antiglare": {"y0": 0.58, "y1": 2.05, "half_width": 0.26}
+ }
+}

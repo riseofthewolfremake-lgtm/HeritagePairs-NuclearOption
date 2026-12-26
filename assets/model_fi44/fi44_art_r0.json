@@ -1,0 +1,2768 @@
+{
+ "meta": {
+  "generator": "blender/fi44/build_fi44.py",
+  "aircraft": "FI-44 Schwalbe",
+  "jsonKey": "FI44",
+  "round": "R0 art start",
+  "source": {
+   "blend": "assets/model_me262/me262.blend",
+   "sha256": "08cc84975ccbe9808ab6b4c694b131551817aef0447331011e24d1fa0131d1cc"
+  },
+  "frame": "Blender x right, y nose, z up; Unity = (x, z, y); positions WORLD of the blend (origin = Me 262 spawn CoM = FI44_root)"
+ },
+ "stab": {
+  "L": {
+   "pivot": [
+    -0.1266,
+    -5.2659,
+    0.84
+   ],
+   "y_piv": -5.2659,
+   "z_piv": 0.84,
+   "mac": 1.0707,
+   "mac_x": 0.8534,
+   "area_half": 1.7513,
+   "root_cut_abs_x": 0.1266,
+   "boss_face_abs_x": 0.1186,
+   "root_section_pts": 48,
+   "cap_faces": 2,
+   "visible": "stab_L_visible",
+   "boss": "stab_boss_L",
+   "part": "stab_L",
+   "parent_of_visible": "stab_L",
+   "boss_parent": "fus_tail"
+  },
+  "R": {
+   "pivot": [
+    0.1266,
+    -5.2659,
+    0.84
+   ],
+   "y_piv": -5.2659,
+   "z_piv": 0.84,
+   "mac": 1.0707,
+   "mac_x": 0.8534,
+   "area_half": 1.7513,
+   "root_cut_abs_x": 0.1266,
+   "boss_face_abs_x": 0.1186,
+   "root_section_pts": 48,
+   "cap_faces": 2,
+   "visible": "stab_R_visible",
+   "boss": "stab_boss_R",
+   "part": "stab_R",
+   "parent_of_visible": "stab_R",
+   "boss_parent": "fus_tail"
+  }
+ },
+ "removed": [
+  "starter_handle_L",
+  "starter_L",
+  "starter_handle_R",
+  "starter_R",
+  "compressor_L",
+  "compressor_R",
+  "oil_ring_L",
+  "oil_ring_R",
+  "exhaust_cone_L",
+  "exhaust_cone_R",
+  "fug16_mast",
+  "fug16_wire",
+  "fug25_rod",
+  "elevator_L",
+  "elevator_R",
+  "shroud_elevator_L",
+  "shroud_elevator_R",
+  "seam_stab_L_root",
+  "seam_stab_R_root",
+  "r4m_rail_L_01",
+  "r4m_rail_L_02",
+  "r4m_rail_L_03",
+  "r4m_rail_L_04",
+  "r4m_rail_L_05",
+  "r4m_rail_L_06",
+  "r4m_rail_L_07",
+  "r4m_rail_L_08",
+  "r4m_rail_L_09",
+  "r4m_rail_L_10",
+  "r4m_rail_L_11",
+  "r4m_rail_L_12",
+  "r4m_rail_R_01",
+  "r4m_rail_R_02",
+  "r4m_rail_R_03",
+  "r4m_rail_R_04",
+  "r4m_rail_R_05",
+  "r4m_rail_R_06",
+  "r4m_rail_R_07",
+  "r4m_rail_R_08",
+  "r4m_rail_R_09",
+  "r4m_rail_R_10",
+  "r4m_rail_R_11",
+  "r4m_rail_R_12"
+ ],
+ "renamed": {
+  "r4m_hardpoint_L": "wing_hardpoint_L",
+  "r4m_hardpoint_R": "wing_hardpoint_R",
+  "ME262_root": "FI44_root",
+  "collection ME262": "FI44"
+ },
+ "nacelle": {
+  "L": {
+   "object": "nacelle_L",
+   "inner": "nacelle_inner_L",
+   "vertices_moved": 128,
+   "rings": {
+    "1.6": [
+     1.8,
+     0.232
+    ],
+    "1.95": [
+     1.95,
+     0.236
+    ],
+    "2.024": [
+     2.024,
+     0.239
+    ],
+    "2.04": [
+     2.036,
+     0.245
+    ]
+   },
+   "fan": "fan_face_L",
+   "vanes": null,
+   "nozzle": "nozzle_L",
+   "nozzle_exit": [
+    -2.2089,
+    -1.8875,
+    -0.7171
+   ],
+   "old_thrust_point": [
+    -2.2435,
+    -1.7909,
+    -0.718
+   ],
+   "intake": [
+    -2.2089,
+    2.0625,
+    -0.7559
+   ]
+  },
+  "R": {
+   "object": "nacelle_R",
+   "inner": "nacelle_inner_R",
+   "vertices_moved": 128,
+   "rings": {
+    "1.6": [
+     1.8,
+     0.232
+    ],
+    "1.95": [
+     1.95,
+     0.236
+    ],
+    "2.024": [
+     2.024,
+     0.239
+    ],
+    "2.04": [
+     2.036,
+     0.245
+    ]
+   },
+   "fan": "fan_face_R",
+   "vanes": null,
+   "nozzle": "nozzle_R",
+   "nozzle_exit": [
+    2.2089,
+    -1.8875,
+    -0.7171
+   ],
+   "old_thrust_point": [
+    2.2435,
+    -1.7909,
+    -0.718
+   ],
+   "intake": [
+    2.2089,
+    2.0625,
+    -0.7559
+   ]
+  }
+ },
+ "sensor": {
+  "centre": [
+   0.0,
+   4.026847839355469,
+   -0.09588116407394409
+  ],
+  "normal": [
+   0.045805323868989944,
+   0.5140085220336914,
+   -0.8565611839294434
+  ],
+  "window_dir": [
+   0.0,
+   0.9403761625289917,
+   -0.3401360809803009
+  ],
+  "window": "sensor_window",
+  "empties": {
+   "sensor_tip": [
+    0.0,
+    4.008,
+    -0.0891
+   ],
+   "sensor_cam": [
+    0.0,
+    4.0513,
+    -0.1047
+   ],
+   "sensor_laser": [
+    0.0,
+    4.0513,
+    -0.1167
+   ]
+  },
+  "parent": "fus_nose"
+ },
+ "rack": {
+  "L": {
+   "columns_abs_x": [
+    2.9043,
+    3.0543,
+    3.2043,
+    3.3543,
+    3.5043,
+    3.6543
+   ],
+   "missile_origin_y": 0.1123,
+   "tail_y": -0.68,
+   "nose_y": 0.7814,
+   "wing_low_fit": {
+    "z_at_inner": -0.2431,
+    "z_at_outer": -0.1199,
+    "slope_per_m": 0.1296
+   },
+   "upper_axis_z": [
+    -0.3551,
+    -0.3357,
+    -0.3162,
+    -0.2968,
+    -0.2773,
+    -0.2579
+   ],
+   "lower_axis_z": [
+    -0.5551,
+    -0.5357,
+    -0.5162,
+    -0.4968,
+    -0.4773,
+    -0.4579
+   ],
+   "rails_world": [
+    [
+     -3.6543,
+     0.1123,
+     -0.2579
+    ],
+    [
+     -3.5043,
+     0.1123,
+     -0.2773
+    ],
+    [
+     -3.3543,
+     0.1123,
+     -0.2968
+    ],
+    [
+     -3.2043,
+     0.1123,
+     -0.3162
+    ],
+    [
+     -3.0543,
+     0.1123,
+     -0.3357
+    ],
+    [
+     -2.9043,
+     0.1123,
+     -0.3551
+    ],
+    [
+     -3.6543,
+     0.1123,
+     -0.4579
+    ],
+    [
+     -3.5043,
+     0.1123,
+     -0.4773
+    ],
+    [
+     -3.3543,
+     0.1123,
+     -0.4968
+    ],
+    [
+     -3.2043,
+     0.1123,
+     -0.5162
+    ],
+    [
+     -3.0543,
+     0.1123,
+     -0.5357
+    ],
+    [
+     -2.9043,
+     0.1123,
+     -0.5551
+    ]
+   ],
+   "rails_hp_local_blender": [
+    [
+     -0.375,
+     0.2994,
+     -0.0756
+    ],
+    [
+     -0.225,
+     0.2994,
+     -0.095
+    ],
+    [
+     -0.075,
+     0.2994,
+     -0.1145
+    ],
+    [
+     0.075,
+     0.2994,
+     -0.1339
+    ],
+    [
+     0.225,
+     0.2994,
+     -0.1534
+    ],
+    [
+     0.375,
+     0.2994,
+     -0.1728
+    ],
+    [
+     -0.375,
+     0.2994,
+     -0.2756
+    ],
+    [
+     -0.225,
+     0.2994,
+     -0.295
+    ],
+    [
+     -0.075,
+     0.2994,
+     -0.3145
+    ],
+    [
+     0.075,
+     0.2994,
+     -0.3339
+    ],
+    [
+     0.225,
+     0.2994,
+     -0.3534
+    ],
+    [
+     0.375,
+     0.2994,
+     -0.3728
+    ]
+   ],
+   "mesh": "irm_rack_L",
+   "hardpoint": "wing_hardpoint_L",
+   "part": "wing_outer_L",
+   "rails": [
+    "irm_rail_L_01",
+    "irm_rail_L_02",
+    "irm_rail_L_03",
+    "irm_rail_L_04",
+    "irm_rail_L_05",
+    "irm_rail_L_06",
+    "irm_rail_L_07",
+    "irm_rail_L_08",
+    "irm_rail_L_09",
+    "irm_rail_L_10",
+    "irm_rail_L_11",
+    "irm_rail_L_12"
+   ]
+  },
+  "R": {
+   "columns_abs_x": [
+    2.9043,
+    3.0543,
+    3.2043,
+    3.3543,
+    3.5043,
+    3.6543
+   ],
+   "missile_origin_y": 0.1123,
+   "tail_y": -0.68,
+   "nose_y": 0.7814,
+   "wing_low_fit": {
+    "z_at_inner": -0.2431,
+    "z_at_outer": -0.1199,
+    "slope_per_m": 0.1296
+   },
+   "upper_axis_z": [
+    -0.3551,
+    -0.3357,
+    -0.3162,
+    -0.2968,
+    -0.2773,
+    -0.2579
+   ],
+   "lower_axis_z": [
+    -0.5551,
+    -0.5357,
+    -0.5162,
+    -0.4968,
+    -0.4773,
+    -0.4579
+   ],
+   "rails_world": [
+    [
+     3.6543,
+     0.1123,
+     -0.2579
+    ],
+    [
+     3.5043,
+     0.1123,
+     -0.2773
+    ],
+    [
+     3.3543,
+     0.1123,
+     -0.2968
+    ],
+    [
+     3.2043,
+     0.1123,
+     -0.3162
+    ],
+    [
+     3.0543,
+     0.1123,
+     -0.3357
+    ],
+    [
+     2.9043,
+     0.1123,
+     -0.3551
+    ],
+    [
+     3.6543,
+     0.1123,
+     -0.4579
+    ],
+    [
+     3.5043,
+     0.1123,
+     -0.4773
+    ],
+    [
+     3.3543,
+     0.1123,
+     -0.4968
+    ],
+    [
+     3.2043,
+     0.1123,
+     -0.5162
+    ],
+    [
+     3.0543,
+     0.1123,
+     -0.5357
+    ],
+    [
+     2.9043,
+     0.1123,
+     -0.5551
+    ]
+   ],
+   "rails_hp_local_blender": [
+    [
+     0.375,
+     0.2994,
+     -0.0756
+    ],
+    [
+     0.225,
+     0.2994,
+     -0.095
+    ],
+    [
+     0.075,
+     0.2994,
+     -0.1145
+    ],
+    [
+     -0.075,
+     0.2994,
+     -0.1339
+    ],
+    [
+     -0.225,
+     0.2994,
+     -0.1534
+    ],
+    [
+     -0.375,
+     0.2994,
+     -0.1728
+    ],
+    [
+     0.375,
+     0.2994,
+     -0.2756
+    ],
+    [
+     0.225,
+     0.2994,
+     -0.295
+    ],
+    [
+     0.075,
+     0.2994,
+     -0.3145
+    ],
+    [
+     -0.075,
+     0.2994,
+     -0.3339
+    ],
+    [
+     -0.225,
+     0.2994,
+     -0.3534
+    ],
+    [
+     -0.375,
+     0.2994,
+     -0.3728
+    ]
+   ],
+   "mesh": "irm_rack_R",
+   "hardpoint": "wing_hardpoint_R",
+   "part": "wing_outer_R",
+   "rails": [
+    "irm_rail_R_01",
+    "irm_rail_R_02",
+    "irm_rail_R_03",
+    "irm_rail_R_04",
+    "irm_rail_R_05",
+    "irm_rail_R_06",
+    "irm_rail_R_07",
+    "irm_rail_R_08",
+    "irm_rail_R_09",
+    "irm_rail_R_10",
+    "irm_rail_R_11",
+    "irm_rail_R_12"
+   ]
+  }
+ },
+ "gunpack": {
+  "port_UL": {
+   "muzzle": [
+    -0.1668,
+    3.0337,
+    0.3458
+   ],
+   "port_radius": 0.0376
+  },
+  "port_UR": {
+   "muzzle": [
+    0.1668,
+    3.0337,
+    0.3458
+   ],
+   "port_radius": 0.0376
+  },
+  "port_LL": {
+   "muzzle": [
+    -0.3356,
+    3.0337,
+    0.1831
+   ],
+   "port_radius": 0.0376
+  },
+  "port_LR": {
+   "muzzle": [
+    0.3356,
+    3.0337,
+    0.1831
+   ],
+   "port_radius": 0.0376
+  },
+  "p57": {
+   "axis_z": 0.42,
+   "skin_exit_y": 2.9217,
+   "exit_pod_y": 2.42,
+   "recoil_origin": [
+    0.0,
+    0.5017,
+    1.351
+   ],
+   "muzzle": [
+    0.0,
+    3.907,
+    0.3391
+   ],
+   "muzzle_ahead_of_nose_tip": -0.17,
+   "searched": true
+  },
+  "hp_local": {
+   "muzzle30_UL": [
+    -0.1668,
+    0.5837,
+    0.0858
+   ],
+   "muzzle30_UR": [
+    0.1668,
+    0.5837,
+    0.0858
+   ],
+   "muzzle30_LL": [
+    -0.3356,
+    0.5837,
+    -0.0769
+   ],
+   "muzzle30_LR": [
+    0.3356,
+    0.5837,
+    -0.0769
+   ],
+   "pack57_recoil": [
+    0.0,
+    -2.0483,
+    1.091
+   ],
+   "muzzle57": [
+    0.0,
+    1.357,
+    0.0791
+   ]
+  },
+  "meshes": [
+   "pack30_barrels",
+   "port_plugs",
+   "pack57_collar"
+  ],
+  "empties": [
+   "muzzle30_UL",
+   "muzzle30_UR",
+   "muzzle30_LL",
+   "muzzle30_LR",
+   "pack57_recoil",
+   "muzzle57",
+   "gunpack_hardpoint"
+  ],
+  "hardpoint": "gunpack_hardpoint",
+  "part": "fus_nose",
+  "hardpoint_pos": [
+   0.0,
+   2.55,
+   0.26
+  ]
+ },
+ "objects": {
+  "FI44_root": {
+   "parent": null,
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.0,
+    -0.1012,
+    -0.2
+   ]
+  },
+  "aileron_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "control",
+   "pos": [
+    -3.8636,
+    -0.921,
+    -0.0339
+   ]
+  },
+  "aileron_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "control",
+   "pos": [
+    3.8636,
+    -0.921,
+    -0.0339
+   ]
+  },
+  "canopy_hood": {
+   "parent": "hoodHinge",
+   "type": "MESH",
+   "kind": "canopy",
+   "pos": [
+    0.3437,
+    -0.3112,
+    0.4709
+   ]
+  },
+  "canopy_rear": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "canopy",
+   "pos": [
+    0.0,
+    -1.0892,
+    0.773
+   ]
+  },
+  "canopy_windscreen": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "canopy",
+   "pos": [
+    0.0,
+    0.3924,
+    0.7565
+   ]
+  },
+  "case_chute_L": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    -0.5431,
+    2.2944,
+    -0.4292
+   ]
+  },
+  "case_chute_R": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.5278,
+    2.2944,
+    -0.4292
+   ]
+  },
+  "chutes": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    0.0,
+    2.2944,
+    -0.4186
+   ]
+  },
+  "ck_armour_frame": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0,
+    0.3093,
+    0.8025
+   ]
+  },
+  "ck_armour_glass": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0,
+    0.31,
+    0.8033
+   ]
+  },
+  "ck_revi": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0798,
+    0.2126,
+    0.7677
+   ]
+  },
+  "ck_revi_glass": {
+   "parent": "ck_revi",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0742,
+    0.1815,
+    0.814
+   ]
+  },
+  "ck_revi_reticle": {
+   "parent": "ck_revi",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0742,
+    0.1797,
+    0.8123
+   ]
+  },
+  "ck_seat": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0,
+    -0.6966,
+    0.3788
+   ]
+  },
+  "ck_stick": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0,
+    -0.0163,
+    -0.0407
+   ]
+  },
+  "ck_stick_base": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0,
+    -0.0163,
+    -0.0178
+   ]
+  },
+  "ck_throttles": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.3229,
+    -0.2644,
+    0.2187
+   ]
+  },
+  "ck_tub": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0,
+    -0.1861,
+    0.3188
+   ]
+  },
+  "door_main_L": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "door",
+   "pos": [
+    -0.0081,
+    -0.263,
+    -0.5573
+   ]
+  },
+  "door_main_R": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "door",
+   "pos": [
+    0.0081,
+    -0.263,
+    -0.5573
+   ]
+  },
+  "door_nose": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "door",
+   "pos": [
+    -0.1159,
+    2.5628,
+    -0.4159
+   ]
+  },
+  "fan_face_L": {
+   "parent": "nacelle_L",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    -2.2089,
+    1.8428,
+    -0.7537
+   ]
+  },
+  "fan_face_R": {
+   "parent": "nacelle_R",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    2.2089,
+    1.8428,
+    -0.7537
+   ]
+  },
+  "fin_inner": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "inner_shell",
+   "pos": [
+    0.0,
+    -5.4409,
+    1.2265
+   ]
+  },
+  "flap_in_L": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "control",
+   "pos": [
+    -0.9448,
+    -0.7156,
+    -0.36
+   ]
+  },
+  "flap_in_R": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "control",
+   "pos": [
+    0.9448,
+    -0.7156,
+    -0.36
+   ]
+  },
+  "flap_out_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "control",
+   "pos": [
+    -2.7245,
+    -0.7599,
+    -0.1622
+   ]
+  },
+  "flap_out_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "control",
+   "pos": [
+    2.7245,
+    -0.7599,
+    -0.1622
+   ]
+  },
+  "fus_nose": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    0.0,
+    2.7757,
+    0.0519
+   ]
+  },
+  "fus_rear": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    0.0,
+    -3.2554,
+    0.0864
+   ]
+  },
+  "fus_tail": {
+   "parent": "fus_rear",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    0.0,
+    -5.4587,
+    0.9809
+   ]
+  },
+  "gauge_afn2_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.0305,
+    0.2542,
+    0.478
+   ]
+  },
+  "gauge_alt_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.2085,
+    0.2542,
+    0.478
+   ]
+  },
+  "gauge_alt_needle_short": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.2085,
+    0.2542,
+    0.478
+   ]
+  },
+  "gauge_asi_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.2085,
+    0.2542,
+    0.5797
+   ]
+  },
+  "gauge_clock_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.2288,
+    0.2542,
+    0.3865
+   ]
+  },
+  "gauge_clock_needle_short": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.2288,
+    0.2542,
+    0.3865
+   ]
+  },
+  "gauge_compass_card": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.117,
+    0.2542,
+    0.478
+   ]
+  },
+  "gauge_flap_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.1627,
+    0.2542,
+    0.3865
+   ]
+  },
+  "gauge_fuel_front_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.1302,
+    0.2542,
+    0.3407
+   ]
+  },
+  "gauge_fuel_rear_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.1963,
+    0.2542,
+    0.3407
+   ]
+  },
+  "gauge_fuelp_L_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0732,
+    0.2542,
+    0.4119
+   ]
+  },
+  "gauge_fuelp_R_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.2532,
+    0.2542,
+    0.4119
+   ]
+  },
+  "gauge_gas_L_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.1332,
+    0.2542,
+    0.4831
+   ]
+  },
+  "gauge_gas_R_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.1932,
+    0.2542,
+    0.4831
+   ]
+  },
+  "gauge_gasp_L_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0732,
+    0.2542,
+    0.4831
+   ]
+  },
+  "gauge_gasp_R_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.2532,
+    0.2542,
+    0.4831
+   ]
+  },
+  "gauge_lamp_L_green_on": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.3305,
+    -0.0041,
+    0.3112
+   ]
+  },
+  "gauge_lamp_L_red_on": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.3305,
+    -0.0041,
+    0.3356
+   ]
+  },
+  "gauge_lamp_N_green_on": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.302,
+    -0.0041,
+    0.3112
+   ]
+  },
+  "gauge_lamp_N_red_on": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.302,
+    -0.0041,
+    0.3356
+   ]
+  },
+  "gauge_lamp_R_green_on": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.2736,
+    -0.0041,
+    0.3112
+   ]
+  },
+  "gauge_lamp_R_red_on": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.2736,
+    -0.0041,
+    0.3356
+   ]
+  },
+  "gauge_oilp_L_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.1332,
+    0.2542,
+    0.4119
+   ]
+  },
+  "gauge_oilp_R_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.1932,
+    0.2542,
+    0.4119
+   ]
+  },
+  "gauge_rpm_L_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.0966,
+    0.2542,
+    0.5746
+   ]
+  },
+  "gauge_rpm_R_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    0.2034,
+    0.2542,
+    0.5746
+   ]
+  },
+  "gauge_turn_ball": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.1159,
+    0.2542,
+    0.5797
+   ]
+  },
+  "gauge_turn_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.1159,
+    0.2542,
+    0.5797
+   ]
+  },
+  "gauge_vsi_needle": {
+   "parent": "ck_tub",
+   "type": "MESH",
+   "kind": "cockpit",
+   "pos": [
+    -0.0244,
+    0.2542,
+    0.5797
+   ]
+  },
+  "gear_main_L_leg": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "gear",
+   "pos": [
+    -1.5174,
+    -0.3326,
+    -0.3102
+   ]
+  },
+  "gear_main_L_wheel": {
+   "parent": "gear_main_L_leg",
+   "type": "MESH",
+   "kind": "wheel",
+   "pos": [
+    -1.2458,
+    -0.3224,
+    -1.4014
+   ]
+  },
+  "gear_main_R_leg": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "gear",
+   "pos": [
+    1.5174,
+    -0.3326,
+    -0.3102
+   ]
+  },
+  "gear_main_R_wheel": {
+   "parent": "gear_main_R_leg",
+   "type": "MESH",
+   "kind": "wheel",
+   "pos": [
+    1.2458,
+    -0.3224,
+    -1.4014
+   ]
+  },
+  "gear_nose_leg": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "gear",
+   "pos": [
+    0.0,
+    3.3195,
+    -0.2787
+   ]
+  },
+  "gear_nose_wheel": {
+   "parent": "gear_nose_leg",
+   "type": "MESH",
+   "kind": "wheel",
+   "pos": [
+    0.0,
+    3.5829,
+    -1.5275
+   ]
+  },
+  "gun_ports": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    0.0,
+    2.9798,
+    0.2644
+   ]
+  },
+  "gunpack_hardpoint": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    0.0,
+    2.55,
+    0.26
+   ]
+  },
+  "hoodHinge": {
+   "parent": "hoodMount",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.3437,
+    -0.3112,
+    0.4709
+   ]
+  },
+  "hoodMount": {
+   "parent": "root",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.3437,
+    -0.3112,
+    0.4709
+   ]
+  },
+  "int_fus_nose": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    0.0,
+    2.2705,
+    0.0498
+   ]
+  },
+  "int_fus_rear": {
+   "parent": "fus_rear",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    0.0,
+    -3.2544,
+    0.0871
+   ]
+  },
+  "int_fus_tail": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    0.0,
+    -4.7992,
+    0.2907
+   ]
+  },
+  "int_root": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    0.0,
+    -0.2797,
+    0.0577
+   ]
+  },
+  "int_stab_L": {
+   "parent": "stab_L_visible",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    -0.7475,
+    -5.1128,
+    0.84
+   ]
+  },
+  "int_stab_R": {
+   "parent": "stab_R_visible",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    0.7475,
+    -5.1128,
+    0.84
+   ]
+  },
+  "int_wing_inner_L": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    -1.8052,
+    0.2477,
+    -0.2623
+   ]
+  },
+  "int_wing_inner_R": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    1.8052,
+    0.2477,
+    -0.2623
+   ]
+  },
+  "int_wing_outer_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    -4.3477,
+    -0.3339,
+    -0.0001
+   ]
+  },
+  "int_wing_outer_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    4.3477,
+    -0.3339,
+    -0.0001
+   ]
+  },
+  "int_wing_tip_L": {
+   "parent": "wing_tip_L",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    -6.0918,
+    -0.7412,
+    0.2161
+   ]
+  },
+  "int_wing_tip_R": {
+   "parent": "wing_tip_R",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    6.0918,
+    -0.7412,
+    0.2161
+   ]
+  },
+  "intake_L": {
+   "parent": "nacelle_L",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    -2.2089,
+    2.0625,
+    -0.7559
+   ]
+  },
+  "intake_R": {
+   "parent": "nacelle_R",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    2.2089,
+    2.0625,
+    -0.7559
+   ]
+  },
+  "irm_rack_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "store_mesh",
+   "pos": [
+    -3.2793,
+    -0.1871,
+    -0.1823
+   ]
+  },
+  "irm_rack_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "store_mesh",
+   "pos": [
+    3.2793,
+    -0.1871,
+    -0.1823
+   ]
+  },
+  "irm_rail_L_01": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.6543,
+    0.1123,
+    -0.2579
+   ]
+  },
+  "irm_rail_L_02": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.5043,
+    0.1123,
+    -0.2773
+   ]
+  },
+  "irm_rail_L_03": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.3543,
+    0.1123,
+    -0.2968
+   ]
+  },
+  "irm_rail_L_04": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.2043,
+    0.1123,
+    -0.3162
+   ]
+  },
+  "irm_rail_L_05": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.0543,
+    0.1123,
+    -0.3357
+   ]
+  },
+  "irm_rail_L_06": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -2.9043,
+    0.1123,
+    -0.3551
+   ]
+  },
+  "irm_rail_L_07": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.6543,
+    0.1123,
+    -0.4579
+   ]
+  },
+  "irm_rail_L_08": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.5043,
+    0.1123,
+    -0.4773
+   ]
+  },
+  "irm_rail_L_09": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.3543,
+    0.1123,
+    -0.4968
+   ]
+  },
+  "irm_rail_L_10": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.2043,
+    0.1123,
+    -0.5162
+   ]
+  },
+  "irm_rail_L_11": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -3.0543,
+    0.1123,
+    -0.5357
+   ]
+  },
+  "irm_rail_L_12": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -2.9043,
+    0.1123,
+    -0.5551
+   ]
+  },
+  "irm_rail_R_01": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.6543,
+    0.1123,
+    -0.2579
+   ]
+  },
+  "irm_rail_R_02": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.5043,
+    0.1123,
+    -0.2773
+   ]
+  },
+  "irm_rail_R_03": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.3543,
+    0.1123,
+    -0.2968
+   ]
+  },
+  "irm_rail_R_04": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.2043,
+    0.1123,
+    -0.3162
+   ]
+  },
+  "irm_rail_R_05": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.0543,
+    0.1123,
+    -0.3357
+   ]
+  },
+  "irm_rail_R_06": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    2.9043,
+    0.1123,
+    -0.3551
+   ]
+  },
+  "irm_rail_R_07": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.6543,
+    0.1123,
+    -0.4579
+   ]
+  },
+  "irm_rail_R_08": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.5043,
+    0.1123,
+    -0.4773
+   ]
+  },
+  "irm_rail_R_09": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.3543,
+    0.1123,
+    -0.4968
+   ]
+  },
+  "irm_rail_R_10": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.2043,
+    0.1123,
+    -0.5162
+   ]
+  },
+  "irm_rail_R_11": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    3.0543,
+    0.1123,
+    -0.5357
+   ]
+  },
+  "irm_rail_R_12": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    2.9043,
+    0.1123,
+    -0.5551
+   ]
+  },
+  "jumo_L": {
+   "parent": "nacelle_L",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    -2.2089,
+    0.1535,
+    -0.7641
+   ]
+  },
+  "jumo_R": {
+   "parent": "nacelle_R",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    2.2089,
+    0.1535,
+    -0.7641
+   ]
+  },
+  "muzzle30_LL": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -0.3356,
+    3.1337,
+    0.1831
+   ]
+  },
+  "muzzle30_LR": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    0.3356,
+    3.1337,
+    0.1831
+   ]
+  },
+  "muzzle30_UL": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -0.1668,
+    3.1337,
+    0.3458
+   ]
+  },
+  "muzzle30_UR": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    0.1668,
+    3.1337,
+    0.3458
+   ]
+  },
+  "muzzle57": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    0.0,
+    3.907,
+    0.3391
+   ]
+  },
+  "muzzle_LL": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    -0.3356,
+    3.0337,
+    0.1831
+   ]
+  },
+  "muzzle_LR": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.3356,
+    3.0337,
+    0.1831
+   ]
+  },
+  "muzzle_UL": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    -0.1668,
+    3.0337,
+    0.3458
+   ]
+  },
+  "muzzle_UR": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.1668,
+    3.0337,
+    0.3458
+   ]
+  },
+  "nacelle_L": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    -2.2089,
+    0.1419,
+    -0.6731
+   ]
+  },
+  "nacelle_R": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    2.2089,
+    0.1419,
+    -0.6731
+   ]
+  },
+  "nacelle_ceiling_L": {
+   "parent": "nacelle_L",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    -2.2089,
+    -0.2793,
+    -0.2844
+   ]
+  },
+  "nacelle_ceiling_R": {
+   "parent": "nacelle_R",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    2.2089,
+    -0.2793,
+    -0.2844
+   ]
+  },
+  "nacelle_inner_L": {
+   "parent": "nacelle_L",
+   "type": "MESH",
+   "kind": "inner_shell",
+   "pos": [
+    -2.2089,
+    0.1416,
+    -0.6731
+   ]
+  },
+  "nacelle_inner_R": {
+   "parent": "nacelle_R",
+   "type": "MESH",
+   "kind": "inner_shell",
+   "pos": [
+    2.2089,
+    0.1416,
+    -0.6731
+   ]
+  },
+  "nav_light_L": {
+   "parent": "wing_tip_L",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    -6.2088,
+    -0.7458,
+    0.2272
+   ]
+  },
+  "nav_light_R": {
+   "parent": "wing_tip_R",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    6.2088,
+    -0.7458,
+    0.2272
+   ]
+  },
+  "nose_ribs": {
+   "parent": "well_nose",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    0.0,
+    2.6137,
+    0.2166
+   ]
+  },
+  "nozzle_L": {
+   "parent": "nacelle_L",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    -2.2089,
+    -1.8835,
+    -0.7171
+   ]
+  },
+  "nozzle_R": {
+   "parent": "nacelle_R",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    2.2089,
+    -1.8835,
+    -0.7171
+   ]
+  },
+  "nozzle_exit_L": {
+   "parent": "nacelle_L",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    -2.2089,
+    -1.8875,
+    -0.7171
+   ]
+  },
+  "nozzle_exit_R": {
+   "parent": "nacelle_R",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    2.2089,
+    -1.8875,
+    -0.7171
+   ]
+  },
+  "pack30_barrels": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "store_mesh",
+   "pos": [
+    0.0,
+    2.55,
+    0.26
+   ]
+  },
+  "pack57_collar": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "store_mesh",
+   "pos": [
+    0.0,
+    2.9217,
+    0.42
+   ]
+  },
+  "pack57_recoil": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    0.0,
+    0.5017,
+    1.351
+   ]
+  },
+  "pilot_eye": {
+   "parent": "root",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.0,
+    -0.5085,
+    0.8207
+   ]
+  },
+  "pilot_seat": {
+   "parent": "root",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.0,
+    -0.6661,
+    0.0407
+   ]
+  },
+  "pitot": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    -4.7799,
+    -0.0337,
+    0.0701
+   ]
+  },
+  "port_plugs": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "plug_mesh",
+   "pos": [
+    0.0,
+    2.55,
+    0.26
+   ]
+  },
+  "radio_fug16": {
+   "parent": "fus_rear",
+   "type": "MESH",
+   "kind": "internal",
+   "pos": [
+    0.1988,
+    -3.8595,
+    0.0315
+   ]
+  },
+  "root": {
+   "parent": "FI44_root",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    0.0,
+    -0.2797,
+    0.1322
+   ]
+  },
+  "rudder": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "control",
+   "pos": [
+    0.0,
+    -5.9495,
+    0.3549
+   ]
+  },
+  "seam_fus_nose_aft": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    0.0,
+    1.487,
+    0.0519
+   ]
+  },
+  "seam_fus_rear_aft": {
+   "parent": "fus_rear",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    0.0,
+    -4.4632,
+    0.2317
+   ]
+  },
+  "seam_fus_rear_front": {
+   "parent": "fus_rear",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    0.0,
+    -2.0462,
+    0.0864
+   ]
+  },
+  "seam_fus_tail_front": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    0.0,
+    -4.4889,
+    0.3413
+   ]
+  },
+  "seam_root_aft": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    0.0,
+    -2.0207,
+    0.0875
+   ]
+  },
+  "seam_root_front": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    0.0,
+    1.4615,
+    0.0524
+   ]
+  },
+  "seam_root_wing_L": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    -0.9002,
+    -0.1612,
+    -0.347
+   ]
+  },
+  "seam_root_wing_R": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    0.9002,
+    -0.1612,
+    -0.347
+   ]
+  },
+  "seam_wing_inner_L_out": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    -2.6835,
+    -0.3656,
+    -0.1538
+   ]
+  },
+  "seam_wing_inner_L_root": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    -0.9274,
+    -0.1632,
+    -0.3442
+   ]
+  },
+  "seam_wing_inner_R_out": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    2.6835,
+    -0.3656,
+    -0.1538
+   ]
+  },
+  "seam_wing_inner_R_root": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    0.9274,
+    -0.1632,
+    -0.3442
+   ]
+  },
+  "seam_wing_outer_L_out": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    -5.9847,
+    -0.9718,
+    0.2079
+   ]
+  },
+  "seam_wing_outer_L_root": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    -2.7055,
+    -0.3701,
+    -0.151
+   ]
+  },
+  "seam_wing_outer_R_out": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    5.9847,
+    -0.9718,
+    0.2079
+   ]
+  },
+  "seam_wing_outer_R_root": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    2.7055,
+    -0.3701,
+    -0.151
+   ]
+  },
+  "seam_wing_tip_L_root": {
+   "parent": "wing_tip_L",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    -6.0122,
+    -0.973,
+    0.2108
+   ]
+  },
+  "seam_wing_tip_R_root": {
+   "parent": "wing_tip_R",
+   "type": "MESH",
+   "kind": "seam",
+   "pos": [
+    6.0122,
+    -0.973,
+    0.2108
+   ]
+  },
+  "sensor_cam": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    0.0,
+    4.0513,
+    -0.1047
+   ]
+  },
+  "sensor_laser": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    0.0,
+    4.0513,
+    -0.1167
+   ]
+  },
+  "sensor_tip": {
+   "parent": "fus_nose",
+   "type": "EMPTY",
+   "kind": "empty",
+   "pos": [
+    0.0,
+    4.008,
+    -0.0891
+   ]
+  },
+  "sensor_window": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    0.0,
+    4.0268,
+    -0.0959
+   ]
+  },
+  "shroud_aileron_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    -4.9455,
+    -1.0272,
+    0.0489
+   ]
+  },
+  "shroud_aileron_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    4.9455,
+    -1.0272,
+    0.0489
+   ]
+  },
+  "shroud_flap_in_L": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    -1.3392,
+    -0.6296,
+    -0.4006
+   ]
+  },
+  "shroud_flap_in_R": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    1.3392,
+    -0.6296,
+    -0.4006
+   ]
+  },
+  "shroud_flap_out_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    -3.3137,
+    -0.7864,
+    -0.1552
+   ]
+  },
+  "shroud_flap_out_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    3.3137,
+    -0.7864,
+    -0.1552
+   ]
+  },
+  "shroud_rudder": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    0.0,
+    -5.9064,
+    1.2235
+   ]
+  },
+  "slat_in_L": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "slat",
+   "pos": [
+    -1.4391,
+    0.6286,
+    -0.1658
+   ]
+  },
+  "slat_in_R": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "slat",
+   "pos": [
+    1.4391,
+    0.6286,
+    -0.1658
+   ]
+  },
+  "slat_out1_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "slat",
+   "pos": [
+    -3.5366,
+    0.0449,
+    0.0241
+   ]
+  },
+  "slat_out1_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "slat",
+   "pos": [
+    3.5366,
+    0.0449,
+    0.0241
+   ]
+  },
+  "slat_out2_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "slat",
+   "pos": [
+    -5.1536,
+    -0.4297,
+    0.1707
+   ]
+  },
+  "slat_out2_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "slat",
+   "pos": [
+    5.1536,
+    -0.4297,
+    0.1707
+   ]
+  },
+  "stab_L": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    -0.977,
+    -5.3559,
+    0.84
+   ]
+  },
+  "stab_L_visible": {
+   "parent": "stab_L",
+   "type": "MESH",
+   "kind": "stab_visible",
+   "pos": [
+    -0.1266,
+    -5.2659,
+    0.84
+   ]
+  },
+  "stab_R": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    0.977,
+    -5.3559,
+    0.84
+   ]
+  },
+  "stab_R_visible": {
+   "parent": "stab_R",
+   "type": "MESH",
+   "kind": "stab_visible",
+   "pos": [
+    0.1266,
+    -5.2659,
+    0.84
+   ]
+  },
+  "stab_boss_L": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    -0.1186,
+    -5.2659,
+    0.84
+   ]
+  },
+  "stab_boss_R": {
+   "parent": "fus_tail",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    0.1186,
+    -5.2659,
+    0.84
+   ]
+  },
+  "tac_screen": {
+   "parent": "ck_tub",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    0.1119,
+    0.2619,
+    0.178
+   ]
+  },
+  "tail_light": {
+   "parent": "rudder",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    0.0,
+    -6.4217,
+    1.017
+   ]
+  },
+  "thrust_L": {
+   "parent": "nacelle_L",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    -2.2435,
+    -1.7909,
+    -0.718
+   ]
+  },
+  "thrust_R": {
+   "parent": "nacelle_R",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    2.2435,
+    -1.7909,
+    -0.718
+   ]
+  },
+  "well_main": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "liner",
+   "pos": [
+    0.0,
+    -0.263,
+    -0.3081
+   ]
+  },
+  "well_nose": {
+   "parent": "fus_nose",
+   "type": "MESH",
+   "kind": "liner",
+   "pos": [
+    0.0,
+    2.5628,
+    -0.1438
+   ]
+  },
+  "well_ribs": {
+   "parent": "well_main",
+   "type": "MESH",
+   "kind": "detail",
+   "pos": [
+    0.0,
+    -0.263,
+    -0.2994
+   ]
+  },
+  "well_slot_root_L": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "liner",
+   "pos": [
+    -1.0483,
+    -0.3007,
+    -0.3792
+   ]
+  },
+  "well_slot_root_R": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "liner",
+   "pos": [
+    1.0483,
+    -0.3007,
+    -0.3792
+   ]
+  },
+  "wing_hardpoint_L": {
+   "parent": "wing_outer_L",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    -3.2793,
+    -0.1871,
+    -0.1823
+   ]
+  },
+  "wing_hardpoint_R": {
+   "parent": "wing_outer_R",
+   "type": "EMPTY",
+   "kind": "",
+   "pos": [
+    3.2793,
+    -0.1871,
+    -0.1823
+   ]
+  },
+  "wing_inner_L": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    -1.8048,
+    -0.1632,
+    -0.2675
+   ]
+  },
+  "wing_inner_R": {
+   "parent": "root",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    1.8048,
+    -0.1632,
+    -0.2675
+   ]
+  },
+  "wing_outer_L": {
+   "parent": "wing_inner_L",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    -4.3472,
+    -0.4385,
+    -0.0052
+   ]
+  },
+  "wing_outer_R": {
+   "parent": "wing_inner_R",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    4.3472,
+    -0.4385,
+    -0.0052
+   ]
+  },
+  "wing_tip_L": {
+   "parent": "wing_outer_L",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    -6.1209,
+    -0.9718,
+    0.2137
+   ]
+  },
+  "wing_tip_R": {
+   "parent": "wing_outer_R",
+   "type": "MESH",
+   "kind": "aeropart",
+   "pos": [
+    6.1209,
+    -0.9718,
+    0.2137
+   ]
+  }
+ },
+ "new_objects": [
+  "fan_face_L",
+  "fan_face_R",
+  "gunpack_hardpoint",
+  "irm_rack_L",
+  "irm_rack_R",
+  "irm_rail_L_01",
+  "irm_rail_L_02",
+  "irm_rail_L_03",
+  "irm_rail_L_04",
+  "irm_rail_L_05",
+  "irm_rail_L_06",
+  "irm_rail_L_07",
+  "irm_rail_L_08",
+  "irm_rail_L_09",
+  "irm_rail_L_10",
+  "irm_rail_L_11",
+  "irm_rail_L_12",
+  "irm_rail_R_01",
+  "irm_rail_R_02",
+  "irm_rail_R_03",
+  "irm_rail_R_04",
+  "irm_rail_R_05",
+  "irm_rail_R_06",
+  "irm_rail_R_07",
+  "irm_rail_R_08",
+  "irm_rail_R_09",
+  "irm_rail_R_10",
+  "irm_rail_R_11",
+  "irm_rail_R_12",
+  "muzzle30_LL",
+  "muzzle30_LR",
+  "muzzle30_UL",
+  "muzzle30_UR",
+  "muzzle57",
+  "nozzle_L",
+  "nozzle_R",
+  "nozzle_exit_L",
+  "nozzle_exit_R",
+  "pack30_barrels",
+  "pack57_collar",
+  "pack57_recoil",
+  "port_plugs",
+  "sensor_cam",
+  "sensor_laser",
+  "sensor_tip",
+  "sensor_window",
+  "stab_L_visible",
+  "stab_R_visible",
+  "stab_boss_L",
+  "stab_boss_R"
+ ]
+}

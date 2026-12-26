@@ -1,0 +1,295 @@
+{
+ "ok": true,
+ "r5": true,
+ "blend_sha256": "ceacae3ab60f85133dad3149d6167fbb86c165dd8e1c0b080cb99554b3b13fea",
+ "rows": [
+  {
+   "id": "R5_objects",
+   "ok": true,
+   "msg": "42 R5 objects (R5 art); missing []; wrong owner []; seam bands 18; jumo left []",
+   "count": 42
+  },
+  {
+   "id": "R5_atlas",
+   "ok": true,
+   "msg": "38 / 38 paint parts == the installed manifest; hash changed []; R5 objects with the skin material []",
+   "moved": []
+  },
+  {
+   "id": "R5_outline",
+   "ok": true,
+   "msg": "vs pre-R5: new ['battery', 'hook_beam', 'sensor_box', 'stab_spigot', 'turbofan_L', 'turbofan_R'], gone ['jumo_L', 'jumo_R'], changed {'int_fus_nose': 916, 'int_fus_rear': 68}, int_fus_rear new vertex set within the old True",
+   "new": [
+    "battery",
+    "hook_beam",
+    "sensor_box",
+    "stab_spigot",
+    "turbofan_L",
+    "turbofan_R"
+   ],
+   "gone": [
+    "jumo_L",
+    "jumo_R"
+   ],
+   "changed": {
+    "int_fus_nose": 916,
+    "int_fus_rear": 68
+   }
+  },
+  {
+   "id": "R5_closed",
+   "ok": true,
+   "msg": "7 R5 objects; bad {}; components turbofan_L 41, turbofan_R 41, sensor_box 3, hook_beam 10, battery 4, stab_spigot 4, int_fus_nose 26"
+  },
+  {
+   "id": "R5_mirror",
+   "ok": true,
+   "msg": "turbofan_L/R 0.00 mm, int_fus_nose 0.00 mm, sensor_box 0.00 mm, hook_beam 0.05 mm, battery 0.00 mm, stab_spigot 0.00 mm"
+  },
+  {
+   "id": "R5_floating",
+   "ok": true,
+   "msg": "every component of the R5 objects touches its part group, directly or through other components (10 mm, every vertex): bad {}"
+  },
+  {
+   "id": "R5_inside",
+   "ok": true,
+   "msg": "sensor_box min 9.8 mm (limit 5), stab_spigot min 6.4 mm (limit 5), hook_beam min 13.8 mm (limit 0), battery min 182.8 mm (limit 5)",
+   "depth_mm": {
+    "sensor_box": 9.8,
+    "stab_spigot": 6.4,
+    "hook_beam": 13.8,
+    "battery": 182.8
+   }
+  },
+  {
+   "id": "R5_fit",
+   "ok": true,
+   "msg": "sensor head aft end y 3.761 vs nose-leg pivot 3.319 (>= +0.1); fuel-cell faces inside the battery box 0; R5 faces in the recess volume {}"
+  },
+  {
+   "id": "R5_hidden",
+   "ok": true,
+   "msg": "335193 surface hits; R5 objects seen first: {'int_root': 6} (new / rebuilt R5 objects {}; kept objects above the pre-R5 baseline {}; baseline {'int_root': 6}); allowed: {'seam_wing_outer_L_root': 12, 'seam_wing_outer_R_root': 12, 'seam_root_wing_L': 11, 'seam_root_wing_R': 11, 'int_wing_inner_L': 86, 'seam_wing_inner_L_root': 11, 'seam_wing_inner_R_root': 11, 'int_wing_inner_R': 86, 'seam_wing_outer_L_out': 4, 'seam_wing_outer_R_out': 4, 'seam_wing_inner_L_out': 7, 'seam_wing_tip_L_root': 3, 'seam_wing_inner_R_out': 7, 'seam_wing_tip_R_root': 3, 'int_root': 6}"
+  },
+  {
+   "id": "R5_holes",
+   "ok": true,
+   "msg": "3914 rays, sky 49 (1.3 %); worst wing_inner_R 3.2 %; sky per part {'root': 3, 'wing_inner_L': 8, 'wing_inner_R': 8, 'wing_outer_L': 7, 'wing_outer_R': 7, 'wing_tip_L': 8, 'wing_tip_R': 8}; thin-rim sky (limit) {'fus_tail': 1, 'wing_outer_L': 7, 'wing_outer_R': 7, 'wing_tip_L': 24, 'wing_tip_R': 24}"
+  },
+  {
+   "id": "R5_breaks break C1 break_flat (no disc / cap in any break plane)",
+   "ok": true,
+   "msg": "18 ends; over {}; fus nose_root aft end 0.0, fus nose_root front end 0.0, fus root_rear aft end 0.0, fus root_rear front end 0.0, fus rear_tail aft end 0.0, fus rear_tail front end 0.0, wing L 0.9 inboard part end 0.0, wing L 0.9 outboard part end 0.0, wing L 2.65 inboard part end 0.0, wing L 2.65 outboard part end 0.0, wing L 5.9 inboard part end 0.0, wing L 5.9 outboard part end 0.0, wing R 0.9 inboard part end 0.0, wing R 0.9 outboard part end 0.0, wing R 2.65 inboard part end 0.0, wing R 2.65 outboard part end 0.0, wing R 5.9 inboard part end 0.0, wing R 5.9 outboard part end 0.0"
+  },
+  {
+   "id": "R5_breaks break C10 break_one_plane (no full rib / bulkhead just behin",
+   "ok": true,
+   "msg": "bad []; fus nose_root aft end 0.08, fus nose_root front end 0.056, fus root_rear aft end 0.061, fus root_rear front end 0.093, fus rear_tail aft end 0.101, fus rear_tail front end 0.163, wing L 0.9 inboard part end 0.009, wing L 0.9 outboard part end 0.016, wing L 2.65 inboard part end 0.021, wing L 2.65 outboard part end 0.023, wing L 5.9 inboard part end 0.046, wing L 5.9 outboard part end 0.0, wing R 0.9 inboard part end 0.005, wing R 0.9 outboard part end 0.009, wing R 2.65 inboard part end 0.0, wing R 2.65 outboard part end 0.013, wing R 5.9 inboard part end 0.045, wing R 5.9 outboard part end 0.033"
+  },
+  {
+   "id": "R5_breaks break C11 break_deep_wall",
+   "ok": true,
+   "msg": "over, not allowed: []; allowed: []; max plane per end: fus nose_root aft end 0.274@0.168met, fus nose_root front end 0.144@0.158tan, fus root_rear aft end 0.088@0.169tan, fus root_rear front end 0.093@0.094str, fus rear_tail aft end 0.16@0.457met, fus rear_tail front end 0.171@0.094str, wing L 0.9 inboard part end 0.009@0.031str, wing L 0.9 outboard part end 0.085@0.034inn, wing L 2.65 inboard part end 0.021@0.031str, wing L 2.65 outboard part end 0.068@0.158str, wing L 5.9 inboard part end 0.204@0.158str, wing L 5.9 outboard part end 0.0@0.0, wing R 0.9 inboard part end 0.005@0.031str, wing R 0.9 outboard part end 0.078@0.034inn, wing R 2.65 inboard part end 0.0@0.0, wing R 2.65 outboard part end 0.059@0.158str, wing R 5.9 inboard part end 0.196@0.158str, wing R 5.9 outboard part end 0.033@0.031str"
+  },
+  {
+   "id": "R5_breaks break C8 seam_dark (seam backing)",
+   "ok": true,
+   "msg": "bad {}; fus nose_root aft end 416, fus nose_root front end 346, fus root_rear aft end 225, fus root_rear front end 416, fus rear_tail aft end 124, fus rear_tail front end 224, wing L 0.9 inboard part end 141, wing L 0.9 outboard part end 262, wing L 2.65 inboard part end 102, wing L 2.65 outboard part end 223, wing L 5.9 inboard part end 204, wing L 5.9 outboard part end 137, wing R 0.9 inboard part end 141, wing R 0.9 outboard part end 263, wing R 2.65 inboard part end 103, wing R 2.65 outboard part end 223, wing R 5.9 inboard part end 204, wing R 5.9 outboard part end 137"
+  },
+  {
+   "id": "R5_breaks break C6 stubs_short",
+   "ok": true,
+   "msg": "bad {}; nearest per end (mm): fus nose_root aft end 93.6, fus nose_root front end 93.6, fus root_rear aft end 93.6, fus root_rear front end 30.5, fus rear_tail aft end 28.6, fus rear_tail front end 30.5, wing L 0.9 inboard part end 30.5, wing L 0.9 outboard part end 30.5, wing L 2.65 inboard part end 30.5, wing L 2.65 outboard part end 30.5, wing L 5.9 inboard part end 30.5, wing L 5.9 outboard part end 30.5, wing R 0.9 inboard part end 30.5, wing R 0.9 outboard part end 30.5, wing R 2.65 inboard part end 30.5, wing R 2.65 outboard part end 30.5, wing R 5.9 inboard part end 30.5, wing R 5.9 outboard part end 30.5"
+  },
+  {
+   "id": "R5_tris",
+   "ok": true,
+   "msg": "R5 objects {'turbofan_L': 4720, 'turbofan_R': 4720, 'sensor_box': 84, 'hook_beam': 536, 'battery': 96, 'stab_spigot': 192, 'int_fus_nose': 1540} = 11888 tris; the two Jumo cores + old nose bay 8040 (+12,000 allowed)"
+  }
+ ],
+ "data": {
+  "r5_objects": [
+   "battery",
+   "fin_inner",
+   "hook_beam",
+   "int_fus_nose",
+   "int_fus_rear",
+   "int_fus_tail",
+   "int_root",
+   "int_stab_L",
+   "int_stab_R",
+   "int_wing_inner_L",
+   "int_wing_inner_R",
+   "int_wing_outer_L",
+   "int_wing_outer_R",
+   "int_wing_tip_L",
+   "int_wing_tip_R",
+   "nacelle_ceiling_L",
+   "nacelle_ceiling_R",
+   "nacelle_inner_L",
+   "nacelle_inner_R",
+   "radio_fug16",
+   "seam_fus_nose_aft",
+   "seam_fus_rear_aft",
+   "seam_fus_rear_front",
+   "seam_fus_tail_front",
+   "seam_root_aft",
+   "seam_root_front",
+   "seam_root_wing_L",
+   "seam_root_wing_R",
+   "seam_wing_inner_L_out",
+   "seam_wing_inner_L_root",
+   "seam_wing_inner_R_out",
+   "seam_wing_inner_R_root",
+   "seam_wing_outer_L_out",
+   "seam_wing_outer_L_root",
+   "seam_wing_outer_R_out",
+   "seam_wing_outer_R_root",
+   "seam_wing_tip_L_root",
+   "seam_wing_tip_R_root",
+   "sensor_box",
+   "stab_spigot",
+   "turbofan_L",
+   "turbofan_R"
+  ],
+  "tris": {
+   "turbofan_L": 4720,
+   "turbofan_R": 4720,
+   "sensor_box": 84,
+   "hook_beam": 536,
+   "battery": 96,
+   "stab_spigot": 192,
+   "int_fus_nose": 1540
+  },
+  "hidden": {
+   "seen": {
+    "int_root": 6
+   },
+   "allowed": {
+    "seam_wing_outer_L_root": 12,
+    "seam_wing_outer_R_root": 12,
+    "seam_root_wing_L": 11,
+    "seam_root_wing_R": 11,
+    "int_wing_inner_L": 86,
+    "seam_wing_inner_L_root": 11,
+    "seam_wing_inner_R_root": 11,
+    "int_wing_inner_R": 86,
+    "seam_wing_outer_L_out": 4,
+    "seam_wing_outer_R_out": 4,
+    "seam_wing_inner_L_out": 7,
+    "seam_wing_tip_L_root": 3,
+    "seam_wing_inner_R_out": 7,
+    "seam_wing_tip_R_root": 3,
+    "int_root": 6
+   },
+   "rays": 335193,
+   "examples": [
+    [
+     "int_root",
+     [
+      0.479,
+      0.942,
+      0.189
+     ],
+     [
+      0.58,
+      0.58,
+      -0.58
+     ],
+     true
+    ],
+    [
+     "int_root",
+     [
+      0.546,
+      0.967,
+      0.18
+     ],
+     [
+      0.58,
+      0.58,
+      -0.58
+     ],
+     true
+    ],
+    [
+     "int_root",
+     [
+      0.612,
+      0.991,
+      0.135
+     ],
+     [
+      0.58,
+      0.58,
+      -0.58
+     ],
+     true
+    ],
+    [
+     "int_root",
+     [
+      -0.479,
+      0.942,
+      0.189
+     ],
+     [
+      -0.58,
+      0.58,
+      -0.58
+     ],
+     true
+    ],
+    [
+     "int_root",
+     [
+      -0.612,
+      0.991,
+      0.135
+     ],
+     [
+      -0.58,
+      0.58,
+      -0.58
+     ],
+     true
+    ],
+    [
+     "int_root",
+     [
+      -0.546,
+      0.967,
+      0.18
+     ],
+     [
+      -0.58,
+      0.58,
+      -0.58
+     ],
+     true
+    ]
+   ]
+  },
+  "holes": {
+   "rays": 3914,
+   "sky": {
+    "root": 3,
+    "wing_inner_L": 8,
+    "wing_inner_R": 8,
+    "wing_outer_L": 7,
+    "wing_outer_R": 7,
+    "wing_tip_L": 8,
+    "wing_tip_R": 8
+   },
+   "thin": {
+    "fus_tail": 1,
+    "wing_outer_L": 7,
+    "wing_outer_R": 7,
+    "wing_tip_L": 24,
+    "wing_tip_R": 24
+   }
+  },
+  "breaks": 18
+ }
+}

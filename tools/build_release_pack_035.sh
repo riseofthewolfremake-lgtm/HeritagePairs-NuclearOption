@@ -4,14 +4,15 @@
 #   - <version> must be set in FamilyBuild.cs (0.35 view: FamilyVersion, InstrumentsDll), Plugin.cs, AssemblyInfo.cs and the two companion plugins;
 #   - the plugin is built from the PUBLIC view of the source (tools/make_public_tree.py --src), so the published source gives the same DLL;
 #   - no dev switch (HP_DEV*): the pack goes to nuclearoption-ref\build\heritage_pairs and its FAMILY PACK line must not say DEV;
-#   - ship gate (2026-12-24, 1.9.18): an aircraft in FamilyBuild.ShipGated is allowed only when FAMILY CHECKS says "<key> not built (release: ship
+#   - ship gate (2026-12-24, 1.9.18; no aircraft is gated since 2.0.0): an aircraft in FamilyBuild.ShipGated is allowed only when FAMILY CHECKS says "<key> not built (release: ship
 #     gate)" for it; every released aircraft must say CHECK ALL PASS; the pack must list exactly FamilyBuild.ReleasedKeys;
-#   - the 0.35 wing solver piece is in the DLL and on by default; meta.json says gameVersion 0.35.
+#   - FI44Build.cs == unity/gen_fi44build.py output, with the gear margin 0.34 / 0.31;
+#   - every plugin of the source (each BepInPlugin GUID) is in the DLL, the wing solver piece on by default; meta.json says gameVersion 0.35.
 # On the author's PC it also saves the 0.35 check tables to $HP_STUDY/t035 and puts the 0.34.6 tables back into unitylogs (the offline tests read
 # them); skipped where those private inputs do not exist. Installs nothing, never touches the game. Evidence: unitylogs/release_pack_<version>_evidence.txt.
 # The EditorPrefs dev switch (FamilyBuild.EnableDevPack) cannot be seen from here: the FAMILY PACK line without DEV is the check for it.
 set -e
-VER=${1:?version, e.g. 1.9.18}; BPROJ=${2:?0.35 Blueprinter project dir}; UEXE=${3:?Unity.exe}
+VER=${1:?version, e.g. 2.0.0}; BPROJ=${2:?0.35 Blueprinter project dir}; UEXE=${3:?Unity.exe}
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REF=/c/Users/User/nuclearoption-ref
 PROJ="$BPROJ/Assets"
@@ -44,8 +45,10 @@ restore_0346_tables() {
   restore_one b17g "[B25H] B17G " B17GBuild || bad=$((bad+1))
   restore_one b25h "[B25H] " B25HBuild || bad=$((bad+1))
   restore_one fd32 "[B25H] FD32 " FD32Build || bad=$((bad+1))
+  restore_one fi44 "[B25H] FI44 " FI44Build || bad=$((bad+1))
   restore_one ga25x "[GA25X] " GA25XBuild || bad=$((bad+1))
   restore_one lf40 "[B25H] LF40 " LF40Build || bad=$((bad+1))
+  restore_one me262 "[B25H] ME262 " ME262Build || bad=$((bad+1))
   restore_one msb1780 "[B25H] MSB17 " MSB1780Build || bad=$((bad+1))
   restore_one nimrod "[B25H] NIMROD " NimrodBuild || bad=$((bad+1))
   if [ "$bad" = 0 ]; then echo "0.34.6 TABLES RESTORED: unitylogs check tables byte-identical to $T0346_REF; 0.35 tables saved in $STUDY/t035" | tee -a "$EV"; return 0; fi
@@ -69,9 +72,13 @@ for f in Port035Blueprinter WingSolver035; do grep -qE "BepInPlugin\(.*\"$VER\"\
 GATED=$(grep -v '^ *//' "$FB" | sed 's#   // .*##' | grep -oE 'new GatedAircraft\("[A-Z0-9]+"' | sed 's/.*"\(.*\)"/\1/' | sort -u)
 RELEASED=$(grep 'ReleasedKeys = {' "$FB" | sed 's/.*{//;s/}.*//;s/[" ]//g' | tr ',' '\n' | sort)
 [ -n "$RELEASED" ] || die "no ReleasedKeys in FamilyBuild.cs"
+# FI-44 generator output and gear-break margin (2026-12-21)
+grep -qE '^GEAR_MARGIN = True\b' "$ROOT/unity/gen_fi44_r7.py" || die "unity/gen_fi44_r7.py GEAR_MARGIN is not True (FI-44 gear-break margin)"
+python "$ROOT/unity/gen_fi44build.py" --check > /dev/null || die "FI44Build.cs differs from unity/gen_fi44build.py output"
+grep -q 'GearMainMaxComp = 0.34f' "$ROOT/unity/Editor/FI44Build.cs" && grep -q 'GearNoseMaxComp = 0.31f' "$ROOT/unity/Editor/FI44Build.cs" || die "FI44Build.cs lacks the gear margin 0.34 / 0.31"
 # 0.35 wing solver fix (2026-12-21; WingSolver035.cs, live probes P1-P4 in its handover)
 WS="$ROOT/src/B25H.Instruments/WingSolver035.cs"
-[ -f "$WS" ] || die "WingSolver035.cs missing (0.35 wing solver passes)"
+[ -f "$WS" ] && [ -f "$ROOT/src/B25H.Instruments/FI44WingSolverKey.cs" ] || die "WingSolver035.cs / FI44WingSolverKey.cs missing (0.35 wing solver passes)"
 # (2026-12-22) HP_RC=1 builds a release CANDIDATE for the live probes while AutoOn is still false: the guard is
 # recorded in the evidence instead of stopping, and the last line says RELEASE CANDIDATE, NOT FOR UPLOAD. The real release run (no HP_RC)
 # keeps the guard: a pack built with HP_RC=1 must never be frozen as the release; rebuild after AutoOn = true.
@@ -96,6 +103,11 @@ PUBSRC="$REF/build/public_src_$VER"; rm -rf "$PUBSRC"
 python "$ROOT/tools/make_public_tree.py" --src "$PUBSRC" || die "public source view"
 bash "$PUBSRC/tools/build_instruments.sh" "$DLLD"
 grep -aq 'b25h.port035.wingsolver' "$DLLD/B25H.Instruments.dll" || die "the built DLL has no WingSolver035 plugin (GUID b25h.port035.wingsolver)"
+grep -aq 'FI44WingSolverKey' "$DLLD/B25H.Instruments.dll" || die "the built DLL has no FI44WingSolverKey class"
+# (2026-12-26, 2.0.0) every plugin the source declares is in the DLL (the ME262* pieces have no GUID of their own: ScanME262 is their entry)
+GUIDS=$(grep -hoE '^ *\[BepInPlugin\("[^"]+"' "$ROOT"/src/B25H.Instruments/*.cs | sed 's/.*"\(.*\)"/\1/' | sort -u)
+for g in $GUIDS ScanME262; do grep -aqF "$g" "$DLLD/B25H.Instruments.dll" || die "the built DLL lacks $g"; done
+say "plugins in the DLL: $(echo $GUIDS)"
 for k in $GATED; do
   if grep -aqi "$k" "$DLLD/B25H.Instruments.dll" || tr -d '\000' < "$DLLD/B25H.Instruments.dll" | grep -aqi "$k"; then die "the built DLL names the gated aircraft $k"; fi
 done
@@ -128,7 +140,7 @@ for k in $GATED; do   # each gated aircraft must be reported as not built; its e
   FAM=${FAM//"$k not built (release: ship gate)"/}
 done
 echo "$FAM" | grep -qiE 'FAIL|dev|not built' && die "FAMILY CHECKS holds a FAIL, a dev entry or an unbuilt aircraft"
-AIRCRAFT="B25H GA25X NIMROD FD32 B17G MSB17 A6M2 LF40"; NWANT=8
+AIRCRAFT="B25H GA25X NIMROD FD32 B17G MSB17 A6M2 LF40 ME262 FI44"; NWANT=10
 for k in $AIRCRAFT; do echo "$FAM" | grep -qE "(^| )$k CHECK ALL PASS" || die "FAMILY CHECKS: $k is not CHECK ALL PASS"; done
 [ "$(echo "$FAM" | grep -o 'CHECK ALL PASS' | wc -l)" = "$NWANT" ] || die "FAMILY CHECKS: not $NWANT CHECK ALL PASS"
 PK=$(grep 'FAMILY PACK' "$LOG" | tail -1)

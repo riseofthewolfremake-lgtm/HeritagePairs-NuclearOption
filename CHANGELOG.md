@@ -2,6 +2,23 @@
 
 Heritage Pairs, newest first. Versions before 1.9.10 were private test builds and were never released.
 
+## 2.0.0 (game 0.35.x, tested on 0.35.4)
+
+Two new aircraft, the fifth pair and the mod's first jets. Needs game 0.35.x and Blueprinter 2.2.0 or newer, like 1.9.18.
+
+- **Messerschmitt Me 262 A-1a** (key `ME262`), the historical one: four 30 mm MK 108 cannon; 24 R4M air-to-air rockets, 12 Panzerblitz 2
+  or 24 Panzerblitz 3 anti-tank rockets, or two SC 250 or SD 250 bombs (rockets and bombs cannot be carried together); an aiming mark for
+  the anti-tank rockets; period cockpit with working dials; engines that take about ten seconds to reach full thrust; heavy nose above
+  about Mach 0.84; 48 flares; seven liveries. Land bases only.
+- **FI-44 Schwalbe** (key `FI44`), its modern twin, a fictional PALA interceptor: a 4 x 30 mm or 1 x 57 mm gun pack, the game's own stores
+  on two fuselage stations and two wing pylons, a rack of twelve IRM-S1; glass cockpit, fitted ejection seat, infrared sensor, radar
+  jammer, 72 flares, air brake panels, arrester hook and Hyperion basing; eight liveries.
+- The eight aircraft of 1.9.18 are unchanged.
+- Known issues: the Me 262's cockpit is dark at night (use night vision); Me 262 rockets that miss blow up in mid-air, now and then one
+  bursts early; computer-flown Me 262s seldom fire the anti-tank rockets; computer-flown FI-44s land ashore rather than on their carrier
+  and rarely eject; the FI-44's screens go dark after you climb out (the game's own behaviour). The known issues of 1.9.18 still apply.
+- Plugin version 2.0.0, with new plugin pieces for the two jets.
+
 ## 1.9.18 (game 0.35.x, tested on 0.35.3)
 
 All eight aircraft work on game 0.35. **1.9.18 needs game 0.35.x and Blueprinter 2.2.0 or newer.** It does not work on game 0.34.6:

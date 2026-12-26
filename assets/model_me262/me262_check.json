@@ -1,0 +1,285 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "name": "parts: 23 AeroParts as meshes with the contract parents",
+   "ok": true,
+   "detail": "missing []; parents []"
+  },
+  {
+   "name": "joints: every contract joint intersects or is within 10 mm",
+   "ok": true,
+   "detail": "116 joints; far: []"
+  },
+  {
+   "name": "closed: every mesh is closed (two-sided skin / solids; no boundary or non-manifold edge; the clear hand-shadow sheets have their own row)",
+   "ok": true,
+   "detail": "157 meshes; open: {}"
+  },
+  {
+   "name": "winding: consistent face winding on every edge and every component encloses a positive volume (outward normals)",
+   "ok": true,
+   "detail": "1878 components; inverted: []; inconsistent edges: {}"
+  },
+  {
+   "name": "CK2 no see-through cockpit face: from thirteen head positions (incl. the stock 0.20 m look-back lean) and from 36 points outside (through the canopy glass) no ray meets the culled back of a cockpit face first (at most 1 ray in 10,000: millimetre joints between parts)",
+   "ok": true,
+   "detail": "235187 rays that end on a surface; back faces {'ckcanopy_fixed': 7, 'ck_stick': 3, 'ck_tub': 1}; first [('ckcanopy_fixed', 'ckatlas', (-0.118, 0.401, 0.789), 'eye', (-0.0, 1.0, -0.02), (-0.91, 0.27, 0.32)), ('ckcanopy_fixed', 'ckatlas', (-0.114, 0.435, 0.772), 'eye', (-0.153, 0.987, -0.047), (-0.91, 0.27, 0.32)), ('ckcanopy_fixed', 'ckatlas', (0.175, 0.358, 0.689), 'eye', (0.208, 0.96, -0.187), (0.25, 0.26, -0.93)), ('ckcanopy_fixed', 'ckatlas', (-0.114, 0.456, 0.755), 'eye', (-0.246, 0.969, -0.003), (-0.91, 0.27, 0.32)), ('ckcanopy_fixed', 'ckatlas', (0.157, 0.392, 0.689), 'eye', (0.075, 0.993, -0.088), (0.91, 0.27, 0.32)), ('ckcanopy_fixed', 'ckatlas', (0.155, 0.399, 0.688), 'eye', (-0.046, 0.99, -0.131), (0.91, 0.27, 0.32))]"
+  },
+  {
+   "name": "CK2 nothing outside: no ray from outside (11 directions, 6 mm grid, both sides) meets a ck_* / gauge_* face before the canopy glass, frame or skin; the tub keeps >= 5 mm from the windscreen glass; failure path: the tub moved 20 mm left / right is caught",
+   "ok": true,
+   "detail": "397574 rays; outside 0 []; smallest gap to the windscreen 5.2 mm at (-0.297, 0.188, 0.563); failure path hits {1: 10938, -1: 10483}"
+  },
+  {
+   "name": "CK2 no fuselage skin inside: from the eye and seven head positions (0.5 deg grid, +-65 x +-45 deg) no ray meets the fuselage skin before the cockpit-view glass or frames; failure path: skin raised 12 mm is caught",
+   "ok": true,
+   "detail": "377928 rays; skin first 0 []; failure path hits 100"
+  },
+  {
+   "name": "CK2 aft corners closed: hood shut, eight look-back head positions (up to the stock 0.20 m lean; 0.5 deg grid, +-90 x -70..+30 deg about the tail) - no ray meets the fuselage skin ahead of y -1.30 before the cockpit-view glass or frames; failure path: without ckcanopy_fixed it is caught",
+   "ok": true,
+   "detail": "580488 rays; skin first 0 []; failure path hits 27020"
+  },
+  {
+   "name": "CK2 forward-up view: from 3 to 5 deg either side of the middle at most 11 deg of elevation 0..35 is opaque (RC5: about 11 deg), clear to +10 deg and open sky from +23 deg; only the hood roof rib (+-2 deg) runs on aft",
+   "ok": true,
+   "detail": "azimuth: first, last, total opaque {-5: (12.0, 20.0, 8.25), -4: (12.0, 20.0, 8.25), -3: (12.0, 20.0, 8.25), 3: (12.0, 20.0, 8.25), 4: (12.0, 20.0, 8.25), 5: (12.0, 20.0, 8.25)}"
+  },
+  {
+   "name": "floating: every component touches the aircraft (one cluster with the root, contact <= 10 mm)",
+   "ok": true,
+   "detail": "1878 components; floating per object: {}"
+  },
+  {
+   "name": "symmetry: left parts mirror onto right twins, centre parts onto themselves (1 mm)",
+   "ok": true,
+   "detail": "asymmetric: []"
+  },
+  {
+   "name": "dimensions: span / length / height / track / wheelbase / wing area / tailplane span within 2 %, LE sweep within 1 deg",
+   "ok": true,
+   "detail": {
+    "span": "12.487 / 12.487 (-0.0 %)",
+    "length": "10.622 / 10.622 (+0.0 %)",
+    "height": "3.881 / 3.900 (-0.5 %)",
+    "track": "2.492 / 2.492 (+0.0 %)",
+    "wheelbase": "3.905 / 3.905 (+0.0 %)",
+    "wing_area": "21.177 / 21.205 (-0.1 %)",
+    "tailplane_span": "3.708 / 3.708 (+0.0 %)",
+    "le_sweep": "18.06 / 18.06 deg"
+   }
+  },
+  {
+   "name": "gear_sweep: legs + wheels 0..100 % never cut a skin (outside 0.15 m of the hinge); stowed main wheels apart",
+   "ok": true,
+   "detail": "hits []; stowed wheel gap 20 mm"
+  },
+  {
+   "name": "canopy: hoodHinge identity under hoodMount, mount local X = +y, closed hood >= 0.15 m from the eye, opens to the RIGHT, open hood clear",
+   "ok": true,
+   "detail": "identity True; mount X (0.0, 1.0, 0.0); eye clearance 0.227 m; open top x 0.96 vs hinge x 0.34; clashes []"
+  },
+  {
+   "name": "guns: four muzzle empties at the spec ports (2 mm); 2 m forward rays clear of the model",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "r4m: hardpoints on the wing lower skin (10 mm); 24 rail rays forward clear of the model (nacelles included)",
+   "ok": true,
+   "detail": "24 rails; []"
+  },
+  {
+   "name": "uv: one skin atlas, every skin face mapped inside 0..1 with area > 0, total UV area <= 1",
+   "ok": true,
+   "detail": "16036 skin faces, UV area 0.463; []"
+  },
+  {
+   "name": "no_refs: no generator file names the reference or study folders",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "R3 details: shrouds, nacelle stage / oil ring / starter handle, chutes, FuG 16 mast + wire, FuG 25a, pitot, nav + tail lenses, well ribs, doors present; each touches its carrier (<= 10 mm); heat tint on the jet pipe, lens on the nose-leg light",
+   "ok": true,
+   "detail": "28 objects (flags {'coves': True, 'detail': True, 'doors': True, 'maps': True}); missing []; far []; materials True"
+  },
+  {
+   "name": "R3 control gaps: every control surface 4-12 mm from its part at rest, clear of parts / shrouds over the ME262Build throw (aileron +-18, flaps 37 TE down, elevator +-30, rudder +-25 deg), rays through the mid hinge gap from both sides hit the shroud / nose (no sky through the gap)",
+   "ok": true,
+   "detail": "rudder gap 9.1 mm; flap_in_L gap 4.1 mm; flap_out_L gap 5.0 mm; aileron_L gap 5.4 mm; elevator_L gap 5.0 mm; flap_in_R gap 4.1 mm; flap_out_R gap 5.0 mm; aileron_R gap 5.4 mm; elevator_R gap 5.0 mm; bad []; leaks [] of 87 rays x2"
+  },
+  {
+   "name": "R3 gear travel: legs (covers, light) + wheels 0..100 % in 5 % steps clear of liners, ribs, internals and the OPEN doors; stowed gear clear of the CLOSED doors; doors flush closed (<= 10 mm), open >= 0.10 m above the ground line, the two doors of a well apart",
+   "ok": true,
+   "detail": "3 doors; hits []; doors []"
+  },
+  {
+   "name": "R3a art: cockpit inside the hull, windscreen flat front panel, flaps 37 deg >= 10 mm from the nacelles and aerofoil-thick, skin smooth-shaded, intake bullet 30-55 % of the intake area at the lip, one nose-bay door, only liner / ribs / keel seen inside the main wells",
+   "ok": true,
+   "detail": "cockpit verts outside 0; front panel flat within 7.1 mm (incl. glass thickness); flap_in_L 37 deg 42 mm from the nacelle; flap_out_L 37 deg 206 mm from the nacelle; bullet area 38 % of the intake, tip 8 mm behind the lip; main well shows ['well_main', 'well_ribs']; bad []"
+  },
+  {
+   "name": "R3 maps: baked skin set (base colour with lines, tangent normal, AO, line mask) 2048 x 2048, normal mean flat, line coverage 0.2-15 % of the atlas",
+   "ok": true,
+   "detail": "[]; line coverage 0.010631799697875977"
+  },
+  {
+   "name": "R4 cockpit parts: period set present (lined tub, seat, fixed stick base + pivoting column, two-lever throttle, Revi + glass + reticle, armoured glass, every dial mover, 6 gear-lamp glows, tac-screen empty facing the pilot; CK2: no tac screen, cockpit-view canopy pieces); no pedals / ejection seat / MFD / LED; every gauge mover local X toward the pilot",
+   "ok": true,
+   "detail": "missing []; banned []; stick origin at the pivot True; gauge frames off []; tac True"
+  },
+  {
+   "name": "R4 cockpit closure: rays from the eye (6,000 over the sphere, all but the 120 deg cone toward the tail) all hit the cockpit layer (shell, panel, glass); a miss = a hole through which the world render (MK 108 flash) shows",
+   "ok": true,
+   "detail": "0 of 4499 rays leave the cockpit layer; first []"
+  },
+  {
+   "name": "R4 MK 108 flash cut (ball r 0.25 m at +0.45 m): no holes, visible rays <= 0.6 x and off-nose rays <= 0.35 x the R3 flash",
+   "ok": true,
+   "detail": "visible 286 -> 110, off-nose (|dir x| > 0.12) 90 -> 0, holes 0"
+  },
+  {
+   "name": "R4 MK 108 flash hidden by the cockpit layer: rays from the eye (+-0.10 m, +0.05 m) to a 0.6 m ball round each flash (0.30 m ahead of the port) never reach it through a hole; through the windscreen glass is the visible nose flash",
+   "ok": true,
+   "detail": "0 through holes, 286 through glass (nose flash seen ahead), 754 fl_blocked; first []"
+  },
+  {
+   "name": "R4 eye-to-dial: rays from the eye to the centre and four points of every dial face are clear (stick at rest)",
+   "ok": true,
+   "detail": "0 blocked: []"
+  },
+  {
+   "name": "CK2 dials have depth: every instrument face lies 8 - 15 mm (the small console dial 5 - 15 mm) behind its bezel lip (measured on the mesh); from the seat eye the whole numeral ring (0.70 R) of the panel dials is visible past the bezel (one ray lost to the ball tube / the index line of turn and compass) and >= 65 % of the tick ring (0.86 R)",
+   "ok": true,
+   "detail": "23 instruments, depth 5.7-13.9 mm; numeral ring min 0.97, tick ring min 0.69; side dials [1.0, 1.0, 0.97]; not full [('turn', 0.97), ('compass', 0.97)]"
+  },
+  {
+   "name": "CK2 side-block dials in view: from the seat eye the whole numeral ring of the supply-pressure dial and of the small console dials is visible (>= 0.95 of 36 rays each); it was 0.47 with the pressure dial under the sill",
+   "ok": true,
+   "detail": "[1.0, 1.0, 0.97]"
+  },
+  {
+   "name": "CK2 hand shadows: every hand carries a clear shadow sheet 0.2 - 0.9 mm above the painted face, all faces toward the pilot",
+   "ok": true,
+   "detail": "21 hands; bad []"
+  },
+  {
+   "name": "CK2 needles stand clear of the painted face (long hands >= 3 mm, short hands under them >= 1.4 mm) and under the glass",
+   "ok": true,
+   "detail": "21 hands, clearance 1.7-3.8 mm"
+  },
+  {
+   "name": "CK2 stick boot: at rest, full pitch, full roll, the diagonals and the corners the gaiter never cuts the fixed collar and no ray through the collar opening reaches the floor",
+   "ok": true,
+   "detail": "0 open rays []; crossings []"
+  },
+  {
+   "name": "R4 clearance: stick at full pitch / roll and the four diagonals clear of the tub, panel, seat, throttles and Revi (column above the boot); both throttle levers at 0 and 100 % clear of the console, quadrant and stick; full throttle moves the knobs forward",
+   "ok": true,
+   "detail": "[]; knob top y -0.317 -> -0.208"
+  },
+  {
+   "name": "R4 Revi 16B: combiner on both posts (<= 4 mm), reticle on the glass (<= 3 mm), combiner alpha <= 0.2 (see-through), glass at eye height",
+   "ok": true,
+   "detail": "posts touching 2; reticle on glass True; alpha 0.18; glass elevation 0.1 deg"
+  },
+  {
+   "name": "R4a stick clearance: grip and upper column at full forward, the forward diagonals and the corners keep >= 60 mm from the tub, panel, lower panel, weapons box and consoles (pre-scale)",
+   "ok": true,
+   "detail": {
+    "+1.00,+0.00": 0.084,
+    "+0.71,+0.71": 0.12,
+    "+0.71,-0.71": 0.116,
+    "+1.00,+1.00": 0.089,
+    "+1.00,-1.00": 0.087
+   }
+  },
+  {
+   "name": "R4a armoured glass: no overlap with the windscreen; >= 5 mm to its panes and >= 12 mm to its frame / arch posts (pre-scale)",
+   "ok": true,
+   "detail": "overlap 0; armour_glass-glass 8.2 mm, armour_frame-glass 8.2 mm, armour_glass-frame 32.2 mm, armour_frame-frame 26.5 mm"
+  },
+  {
+   "name": "R4a panel layout: blind-flying group left (6 dials x < 0), engine group right (2 rpm on top, then 4 + 4 + 2 small dials, coloured rings on the lower rows); gear lamps on the left forward console, all six seen from the eye",
+   "ok": true,
+   "detail": "flight 6, engine rows [4, 4, 2], rings ['ck_black', 'ck_red', 'ck_yellow'], lamps x0 -0.313, lamp rays blocked []"
+  },
+  {
+   "name": "R4a seat: inside the tub walls (|x| < 0.36), above the floor, >= 30 mm below / inside the canopy (pre-scale)",
+   "ok": true,
+   "detail": "|x| max 0.172, z min -0.055, canopy gap 62 mm"
+  },
+  {
+   "name": "R4a slat break: outer sections 5-15 mm apart, every slat a closed manifold shell (strip end caps, no open or doubled edges)",
+   "ok": true,
+   "detail": "break 10 mm; non-manifold edges {}"
+  },
+  {
+   "name": "R4 slats: 6 leading-edge slats on their wing parts; the deploy pose (ME262Build R4Slats HighLiftDevice: 0.11 m along the chord-forward axis 5 deg down, 6 deg nose down) moves each forward and down and clear of its wing",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "see_through: culling on vs off, outside x14, eye x6, every AeroPart alone x6: holes <= 0.05 % per view",
+   "ok": true,
+   "detail": "0 hole px of 1654892 covered px; views over: []"
+  },
+  {
+   "name": "R5 skin atlas unchanged: no new face carries the skin material; skin face count + UV / position hash == the pinned atlas build (R4b; r8h tips: R8H_SKIN, every livery re-baked on it)",
+   "ok": true,
+   "detail": "blend [16036, 'fc2aa4bc9985'], contract [16036, 'fc2aa4bc9985'], pinned [16036, 'fc2aa4bc9985'] (R4b [13357, '5ea70c8e927f'])"
+  },
+  {
+   "name": "R5 internals present and owned: frames / longerons / spars / ribs, 3 fuel cells (900 / 900 / 600 L), two Jumo 004 cores, nacelle inner shells + ceilings, stab structure, FuG 16ZY, 20 seam bands (one per break end, on the part it leaves with)",
+   "ok": true,
+   "detail": "40 objects; missing []; wrong owner []; seams 20; tanks [('tank_front', 'ME262', 900), ('tank_rear', 'ME262', 900), ('tank_aux', 'fus_rear', 600)]"
+  },
+  {
+   "name": "R5 gear goes with its wing: main legs + wheels belong to wing_inner_L / _R, the nose leg + wheel to fus_nose (bug-fix review 11-07 item 3)",
+   "ok": true,
+   "detail": "{'gear_main_L_leg': 'wing_inner_L', 'gear_main_R_leg': 'wing_inner_R', 'gear_main_L_wheel': 'wing_inner_L', 'gear_main_R_wheel': 'wing_inner_R', 'gear_nose_leg': 'fus_nose', 'gear_nose_wheel': 'fus_nose'}"
+  },
+  {
+   "name": "R5 inner shells (nacelles, fin): closed, inward-facing (negative volume by design), inner material, 1.5-6.5 mm under the one-sided skin (fin: from 0.2 mm, its trailing edge is thin)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "R5 internals hidden on the intact aircraft: 3 cm orthographic rays from 14 directions (glass and culled back faces passed) never first meet an R5 frame / spar / tank / engine part / inner shell; allowed and counted: seam bands in the break gaps, structure in the open main gear bays from below, MK 108 barrels in their ports; nothing at all through the glazing",
+   "ok": true,
+   "detail": "333741 surface hits; R5 objects seen: {}; allowed: {'seam_wing_outer_L_root': 12, 'seam_wing_outer_R_root': 12, 'seam_root_wing_L': 11, 'seam_root_wing_R': 11, 'int_fus_nose': 12, 'int_wing_inner_L': 87, 'seam_wing_inner_L_root': 11, 'seam_wing_inner_R_root': 11, 'int_wing_inner_R': 87, 'seam_wing_outer_L_out': 4, 'seam_wing_outer_R_out': 4, 'seam_wing_inner_L_out': 7, 'seam_wing_tip_L_root': 3, 'seam_stab_L_root': 4, 'seam_wing_inner_R_out': 7, 'seam_stab_R_root': 4, 'seam_wing_tip_R_root': 3, 'int_root': 6}"
+  },
+  {
+   "name": "R5 damage holes: rays inward from the paint of every fuselage / wing / stab / nacelle part (every paint face OF THAT PART treated as holed, back faces culled, sky through the canopy glazing counted as a hit) meet a front-facing surface. Stated limit: the solidified inner skin collapses at the thin tip rims / trailing edges / fin top and spanwise rays from cove end walls can leave through a break end; gate (thin rims under 12 mm across counted apart): <= 5 % of all rays and <= 15 % of any one part",
+   "ok": true,
+   "detail": "4545 rays, sky 93 (2.0 %); worst stab_R 7.0 %; sky per part {'root': 3, 'wing_inner_L': 8, 'wing_inner_R': 8, 'wing_outer_L': 7, 'wing_outer_R': 7, 'wing_tip_L': 8, 'wing_tip_R': 8, 'stab_L': 22, 'stab_R': 22}; thin-rim sky (limit) {'fus_tail': 1, 'wing_outer_L': 7, 'wing_outer_R': 7, 'wing_tip_L': 24, 'wing_tip_R': 24, 'stab_L': 6, 'stab_R': 6}"
+  },
+  {
+   "name": "R5 break C1 break_flat (no disc / cap in any break plane): at every break end the non-paint faces in the plane (within 12 mm, normal within 30 deg) more than 10 mm inside the skin sum to <= 0.03 m2",
+   "ok": true,
+   "detail": "20 ends; over {}; fus nose_root aft end 0.0, fus nose_root front end 0.0, fus root_rear aft end 0.0, fus root_rear front end 0.0, fus rear_tail aft end 0.0, fus rear_tail front end 0.0, wing L 0.9 inboard part end 0.0, wing L 0.9 outboard part end 0.0, wing L 2.65 inboard part end 0.0, wing L 2.65 outboard part end 0.0, wing L 5.9 inboard part end 0.0, wing L 5.9 outboard part end 0.0, stab L root 0.0, wing R 0.9 inboard part end 0.0, wing R 0.9 outboard part end 0.0, wing R 2.65 inboard part end 0.0, wing R 2.65 outboard part end 0.0, wing R 5.9 inboard part end 0.0, wing R 5.9 outboard part end 0.0, stab R root 0.0"
+  },
+  {
+   "name": "R5 break C10 break_one_plane (no full rib / bulkhead just behind the plane): at every break end <= 30 % of the axial rays (15 mm grid) have their first hit on one plane across the axis within 0.15 m",
+   "ok": true,
+   "detail": "bad []; fus nose_root aft end 0.08, fus nose_root front end 0.056, fus root_rear aft end 0.061, fus root_rear front end 0.093, fus rear_tail aft end 0.107, fus rear_tail front end 0.165, wing L 0.9 inboard part end 0.009, wing L 0.9 outboard part end 0.016, wing L 2.65 inboard part end 0.021, wing L 2.65 outboard part end 0.023, wing L 5.9 inboard part end 0.046, wing L 5.9 outboard part end 0.0, stab L root 0.216, wing R 0.9 inboard part end 0.005, wing R 0.9 outboard part end 0.009, wing R 2.65 inboard part end 0.0, wing R 2.65 outboard part end 0.013, wing R 5.9 inboard part end 0.045, wing R 5.9 outboard part end 0.033, stab R root 0.206"
+  },
+  {
+   "name": "R5 break C11 break_deep_wall: no single non-paint plane across the axis is the first hit of > 60 % of the axial rays within 0.5 m of any break, except the documented walls (cockpit walls, bay-end walls in the liner paint; never structure)",
+   "ok": true,
+   "detail": "over, not allowed: []; allowed: []; max plane per end: fus nose_root aft end 0.335@0.173str, fus nose_root front end 0.144@0.158tan, fus root_rear aft end 0.088@0.169tan, fus root_rear front end 0.093@0.094str, fus rear_tail aft end 0.166@0.457met, fus rear_tail front end 0.165@0.094str, wing L 0.9 inboard part end 0.009@0.031str, wing L 0.9 outboard part end 0.085@0.034inn, wing L 2.65 inboard part end 0.021@0.031str, wing L 2.65 outboard part end 0.068@0.158str, wing L 5.9 inboard part end 0.204@0.158str, wing L 5.9 outboard part end 0.0@0.0, stab L root 0.216@0.081inn, wing R 0.9 inboard part end 0.005@0.031str, wing R 0.9 outboard part end 0.078@0.034inn, wing R 2.65 inboard part end 0.0@0.0, wing R 2.65 outboard part end 0.059@0.158str, wing R 5.9 inboard part end 0.196@0.158str, wing R 5.9 outboard part end 0.033@0.031str, stab R root 0.206@0.081inn"
+  },
+  {
+   "name": "R5 break C8 seam_dark (seam backing): at every break end the lining within 25 mm of the plane (liner band, skin edge strips) is dark (metal_dark / cove) and present",
+   "ok": true,
+   "detail": "bad {}; fus nose_root aft end 416, fus nose_root front end 346, fus root_rear aft end 225, fus root_rear front end 416, fus rear_tail aft end 124, fus rear_tail front end 224, wing L 0.9 inboard part end 141, wing L 0.9 outboard part end 262, wing L 2.65 inboard part end 102, wing L 2.65 outboard part end 223, wing L 5.9 inboard part end 204, wing L 5.9 outboard part end 137, stab L root 155, wing R 0.9 inboard part end 141, wing R 0.9 outboard part end 263, wing R 2.65 inboard part end 103, wing R 2.65 outboard part end 223, wing R 5.9 inboard part end 204, wing R 5.9 outboard part end 137, stab R root 155"
+  },
+  {
+   "name": "R5 break C6 stubs_short: no structure face inside the section reaches within 15 mm of a break plane or past it (tank 40 mm)",
+   "ok": true,
+   "detail": "bad {}; nearest per end (mm): fus nose_root aft end 93.6, fus nose_root front end 93.6, fus root_rear aft end 93.6, fus root_rear front end 30.5, fus rear_tail aft end 30.5, fus rear_tail front end 30.5, wing L 0.9 inboard part end 30.5, wing L 0.9 outboard part end 30.5, wing L 2.65 inboard part end 30.5, wing L 2.65 outboard part end 30.5, wing L 5.9 inboard part end 30.5, wing L 5.9 outboard part end 30.5, stab L root 30.5, wing R 0.9 inboard part end 30.5, wing R 0.9 outboard part end 30.5, wing R 2.65 inboard part end 30.5, wing R 2.65 outboard part end 30.5, wing R 5.9 inboard part end 30.5, wing R 5.9 outboard part end 30.5, stab R root 30.5"
+  }
+ ]
+}

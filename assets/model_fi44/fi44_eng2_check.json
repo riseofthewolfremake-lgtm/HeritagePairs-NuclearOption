@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "blend_sha256": "ceacae3ab60f85133dad3149d6167fbb86c165dd8e1c0b080cb99554b3b13fea",
+ "tris": {
+  "fan_face_L": 3948,
+  "fan_blur_L": 1384,
+  "nozzle_L": 10588,
+  "nozzle_ring_L": 1920,
+  "fan_face_R": 3948,
+  "fan_blur_R": 1384,
+  "nozzle_R": 10588,
+  "nozzle_ring_R": 1920
+ },
+ "rows": [
+  {
+   "id": "E_objects",
+   "ok": true,
+   "msg": "bad []; tris {'fan_face_L': 3948, 'fan_blur_L': 1384, 'nozzle_L': 10588, 'nozzle_ring_L': 1920, 'fan_face_R': 3948, 'fan_blur_R': 1384, 'nozzle_R': 10588, 'nozzle_ring_R': 1920}"
+  },
+  {
+   "id": "E_exit",
+   "ok": true,
+   "msg": "nozzle_exit_L / _R off the R0 point: []"
+  },
+  {
+   "id": "E_spin_L",
+   "ok": true,
+   "msg": "one pitch turn error 0.000 mm, axis vs nozzle exit 0.0000 deg, origin off axis 0.000 mm, blur frame 2.4e-07"
+  },
+  {
+   "id": "E_clear_L",
+   "ok": true,
+   "msg": "blade tips to the duct wall over a full turn: min 5.2 mm; spinner tip 108 mm behind the lip"
+  },
+  {
+   "id": "E_spin_R",
+   "ok": true,
+   "msg": "one pitch turn error 0.000 mm, axis vs nozzle exit 0.0000 deg, origin off axis 0.000 mm, blur frame 2.4e-07"
+  },
+  {
+   "id": "E_clear_R",
+   "ok": true,
+   "msg": "blade tips to the duct wall over a full turn: min 5.2 mm; spinner tip 108 mm behind the lip"
+  },
+  {
+   "id": "E_front_L",
+   "ok": true,
+   "msg": "back faces seen first {'rear': {}, 'rim': {}, 'front': {'fan_face_L': 17}, 'front_blur': {}} of 49790 rays (<= 0.15 %: grazing hits at thin twisted blade edges)"
+  },
+  {
+   "id": "E_through_L",
+   "ok": true,
+   "msg": "0 of 15120 rays through the exit (disc ahead of the chevron notches) leave without a hit"
+  },
+  {
+   "id": "E_front_R",
+   "ok": true,
+   "msg": "back faces seen first {'rear': {}, 'rim': {}, 'front': {'fan_face_R': 17}, 'front_blur': {}} of 49790 rays (<= 0.15 %: grazing hits at thin twisted blade edges)"
+  },
+  {
+   "id": "E_through_R",
+   "ok": true,
+   "msg": "0 of 15120 rays through the exit (disc ahead of the chevron notches) leave without a hit"
+  },
+  {
+   "id": "E_poly",
+   "ok": true,
+   "msg": "exit lip 96 columns, aft band 96, cone 56, spinner 40 (were 14 / nacelle 32 / 24 / 28)"
+  },
+  {
+   "id": "E_only",
+   "ok": true,
+   "msg": "207 objects before; new ['fan_blur_L', 'fan_blur_R', 'nozzle_ring_L', 'nozzle_ring_R'], gone [], changed (vertices, skin UVs, empties) ['fan_face_L', 'fan_face_R', 'nozzle_L', 'nozzle_R']"
+  }
+ ]
+}

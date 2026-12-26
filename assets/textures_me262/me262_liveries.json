@@ -1,0 +1,212 @@
+{
+ "lw_jg7": {
+  "texture": "me262_livery_lw_jg7.png",
+  "name": "Luftwaffe JG 7 (1945)",
+  "label": "Luftwaffe JG 7 (1945)",
+  "faction": "BDF",
+  "both": true,
+  "glossiness": 0.2,
+  "colors": [
+   {
+    "color": "#A0B0B0FF",
+    "count": 532585
+   },
+   {
+    "color": "#605040FF",
+    "count": 443432
+   },
+   {
+    "color": "#607040FF",
+    "count": 267915
+   },
+   {
+    "color": "#B0B0B0FF",
+    "count": 186533
+   },
+   {
+    "color": "#B0C0B0FF",
+    "count": 102595
+   }
+  ]
+ },
+ "bdf_temperate": {
+  "texture": "me262_livery_bdf_temperate.png",
+  "name": "BDF Temperate Camo",
+  "label": "BDF Temperate Camo",
+  "faction": "BDF",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#708080FF",
+    "count": 1215560
+   },
+   {
+    "color": "#304030FF",
+    "count": 413760
+   },
+   {
+    "color": "#708070FF",
+    "count": 81331
+   },
+   {
+    "color": "#707070FF",
+    "count": 51805
+   },
+   {
+    "color": "#808080FF",
+    "count": 48470
+   }
+  ]
+ },
+ "bdf_mattegrey": {
+  "texture": "me262_livery_bdf_mattegrey.png",
+  "name": "BDF Matte Gray",
+  "label": "BDF Matte Gray",
+  "faction": "BDF",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#606060FF",
+    "count": 1826161
+   },
+   {
+    "color": "#505050FF",
+    "count": 41596
+   },
+   {
+    "color": "#404040FF",
+    "count": 20052
+   },
+   {
+    "color": "#706060FF",
+    "count": 17455
+   },
+   {
+    "color": "#000000FF",
+    "count": 7807
+   }
+  ]
+ },
+ "bdf_navy": {
+  "texture": "me262_livery_bdf_navy.png",
+  "name": "BDF Navy Gray",
+  "label": "BDF Navy Gray",
+  "faction": "BDF",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#809090FF",
+    "count": 713293
+   },
+   {
+    "color": "#406060FF",
+    "count": 700270
+   },
+   {
+    "color": "#506060FF",
+    "count": 301257
+   },
+   {
+    "color": "#808090FF",
+    "count": 44151
+   },
+   {
+    "color": "#405060FF",
+    "count": 32200
+   }
+  ]
+ },
+ "pala_desert": {
+  "texture": "me262_livery_pala_desert.png",
+  "name": "PALA Desert Camo",
+  "label": "PALA Desert Camo",
+  "faction": "PALA",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#707070FF",
+    "count": 745928
+   },
+   {
+    "color": "#A09080FF",
+    "count": 345574
+   },
+   {
+    "color": "#908070FF",
+    "count": 335789
+   },
+   {
+    "color": "#504030FF",
+    "count": 263139
+   },
+   {
+    "color": "#604030FF",
+    "count": 76335
+   }
+  ]
+ },
+ "pala_matteblack": {
+  "texture": "me262_livery_pala_matteblack.png",
+  "name": "PALA Matte Black",
+  "label": "PALA Matte Black",
+  "faction": "PALA",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#202020FF",
+    "count": 1290913
+   },
+   {
+    "color": "#302020FF",
+    "count": 469672
+   },
+   {
+    "color": "#303020FF",
+    "count": 116202
+   },
+   {
+    "color": "#101010FF",
+    "count": 23363
+   },
+   {
+    "color": "#000000FF",
+    "count": 11484
+   }
+  ]
+ },
+ "pala_navy": {
+  "texture": "me262_livery_pala_navy.png",
+  "name": "PALA Navy Splinter",
+  "label": "PALA Navy Splinter",
+  "faction": "PALA",
+  "both": false,
+  "glossiness": 0.0,
+  "colors": [
+   {
+    "color": "#808080FF",
+    "count": 668103
+   },
+   {
+    "color": "#304040FF",
+    "count": 598402
+   },
+   {
+    "color": "#505050FF",
+    "count": 556997
+   },
+   {
+    "color": "#202020FF",
+    "count": 20690
+   },
+   {
+    "color": "#707070FF",
+    "count": 15547
+   }
+  ]
+ }
+}

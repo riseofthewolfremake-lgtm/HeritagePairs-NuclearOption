@@ -1,0 +1,226 @@
+{
+ "atlas_cover": 0.46512722969055176,
+ "mm_per_texel": 7.758050427646331,
+ "n_texels": 1950885,
+ "parts": [
+  "aileron_L",
+  "aileron_R",
+  "door_main_L",
+  "door_main_R",
+  "door_nose",
+  "elevator_L",
+  "elevator_R",
+  "flap_in_L",
+  "flap_in_R",
+  "flap_out_L",
+  "flap_out_R",
+  "fus_nose",
+  "fus_rear",
+  "fus_tail",
+  "gear_main_L_leg",
+  "gear_main_R_leg",
+  "nacelle_L",
+  "nacelle_R",
+  "oil_ring_L",
+  "oil_ring_R",
+  "root",
+  "rudder",
+  "slat_in_L",
+  "slat_in_R",
+  "slat_out1_L",
+  "slat_out1_R",
+  "slat_out2_L",
+  "slat_out2_R",
+  "stab_L",
+  "stab_R",
+  "wing_inner_L",
+  "wing_inner_R",
+  "wing_outer_L",
+  "wing_outer_R",
+  "wing_tip_L",
+  "wing_tip_R"
+ ],
+ "group_texels": {
+  "fus": 576281,
+  "wing": 757670,
+  "flap": 80830,
+  "aileron": 49494,
+  "slat": 92275,
+  "rudder": 31866,
+  "stab": 132629,
+  "nac": 331286,
+  "door": 56320,
+  "leg": 23714,
+  "fin": 72985,
+  "under_part": 80034,
+  "root_part": 303787
+ },
+ "schemes": {
+  "lw_jg7": {
+   "splinter_upper": 0.48028134368341424,
+   "mottle_cover": 0.30566106632691536,
+   "fin_cover": 0.6865978844249909,
+   "fin_white": 0.14114254945894777,
+   "side_white": 0.26447624400155634,
+   "under_white": 0.9959361491354467,
+   "side_lum": 0.6053487062454224,
+   "side_pale": 0.35042151225627943,
+   "spine_share": 0.38966379341690477,
+   "r5r6i_side_p76": 0.2829206266706267,
+   "r5r6i_side_spot": 0.42840900653400654,
+   "r5r6i_fin_p76": 0.12187435774474208,
+   "r5r6i_fin_spot": 0.7368637391244777,
+   "r5r6i_near_white": 0.0,
+   "r5r6i_side_texels": 215488,
+   "r5r6j_fin_spot_top": 0.8651246131291741,
+   "r5r6j_fin_spot_root": 0.6554697458198995,
+   "r5r6j_fin_p76_top": 0.026307216158983546,
+   "r5r6j_tailcut_upper": 0.0,
+   "r5r6j_tailcut_spot": 0.5775290435520662,
+   "r5r6j_tailcut_texels": 87956,
+   "r5r6k_fillet_pale": 0.005301914580265096,
+   "r5r6k_fillet_switch": 0.028338730335235596,
+   "r5r6k_fillet_texels": 40740,
+   "marks": {
+    "band_blue": 11655,
+    "band_red": 11005,
+    "cross_fus": 3378,
+    "cross_wing_top": 6304,
+    "cross_wing_under": 21786,
+    "number_key": 3739,
+    "number": 2271,
+    "hound_key": 2016,
+    "hound": 1270,
+    "werknummer": 416
+   },
+   "mean_rgb": [
+    0.5423830151557922,
+    0.577792763710022,
+    0.5027222633361816
+   ]
+  },
+  "bdf_temperate": {
+   "cover_top": 0.4231267273426056,
+   "cover_under": 0.0,
+   "antiglare_texels": 13956,
+   "lip_texels": 5739,
+   "marks": {
+    "emblem_wing": 55198,
+    "emblem_fus": 15823,
+    "serial": 1550,
+    "serial_box": 1184,
+    "no_step": 823
+   },
+   "mean_rgb": [
+    0.42025402188301086,
+    0.4426476061344147,
+    0.4184064567089081
+   ]
+  },
+  "bdf_mattegrey": {
+   "antiglare_texels": 13956,
+   "lip_texels": 5739,
+   "marks": {
+    "emblem_wing": 55198,
+    "emblem_fus": 15823,
+    "serial": 1550,
+    "serial_box": 1184,
+    "no_step": 823
+   },
+   "mean_rgb": [
+    0.41452847277013366,
+    0.4122506285568517,
+    0.41118561291616584
+   ]
+  },
+  "bdf_navy": {
+   "under_share": 0.3931251713965713,
+   "antiglare_texels": 13956,
+   "lip_texels": 5739,
+   "marks": {
+    "emblem_wing": 55198,
+    "emblem_fus": 15823,
+    "serial": 1550,
+    "serial_box": 1184,
+    "no_step": 823
+   },
+   "mean_rgb": [
+    0.384491052719937,
+    0.45206244662673145,
+    0.47600324815083156
+   ]
+  },
+  "pala_desert": {
+   "shares": [
+    0.29954866637449157,
+    0.36365136848148405,
+    0.3367999651440244
+   ],
+   "antiglare_texels": 13956,
+   "lip_texels": 5739,
+   "marks": {
+    "emblem_wing": 60409,
+    "emblem_fus": 16303,
+    "serial": 1575,
+    "serial_box": 1184,
+    "no_step": 823
+   },
+   "mean_rgb": [
+    0.49695971608161926,
+    0.45012298226356506,
+    0.42462748289108276
+   ]
+  },
+  "pala_matteblack": {
+   "antiglare_texels": 13956,
+   "lip_texels": 5739,
+   "marks": {
+    "emblem_wing": 60409,
+    "emblem_fus": 16303,
+    "serial": 1575,
+    "serial_box": 1184,
+    "no_step": 823
+   },
+   "mean_rgb": [
+    0.16913568502247295,
+    0.15935409237761788,
+    0.15537096366329628
+   ]
+  },
+  "pala_navy": {
+   "shares": [
+    0.3489313824238743,
+    0.3346963044977023,
+    0.19187394438934124,
+    0.12449836868908214
+   ],
+   "antiglare_texels": 13956,
+   "lip_texels": 5739,
+   "marks": {
+    "emblem_wing": 60409,
+    "emblem_fus": 16303,
+    "serial": 1575,
+    "serial_box": 1184,
+    "no_step": 823
+   },
+   "mean_rgb": [
+    0.36662766337394714,
+    0.38648757338523865,
+    0.3940546214580536
+   ]
+  }
+ },
+ "damage": {
+  "skin_open_hp90": 0.0156,
+  "skin_open_hp80": 0.0894,
+  "skin_open_hp50": 0.1815,
+  "skin_open_hp0": 0.243,
+  "skin_open_hp-100": 0.2575,
+  "hole_footprint": 0.2674,
+  "density": 1.561,
+  "bullets": 0.0915,
+  "shells": 0.0582,
+  "tears": 0.1428
+ },
+ "atlas_hash": "18003b649f6c5be7"
+}

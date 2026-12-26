@@ -1,7 +1,7 @@
 # Heritage Pairs
 
-Eight new flyable aircraft for [Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/): four pairs of a
-historical aircraft and its rebuild with the game's 2080s technology. Version 1.9.18 and later need game 0.35.x (tested on 0.35.3); on
+Ten new flyable aircraft for [Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/): five pairs of a
+historical aircraft and its rebuild with the game's 2080s technology. Version 1.9.18 and later need game 0.35.x (tested on 0.35.4); on
 game 0.34.6 use 1.9.17.
 
 > This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Original Nuclear Option assets, vehicle designs, audio, and code are Copyright (c) 2026 Shockfront Studios Pty Ltd. All rights reserved. Nuclear Option and Shockfront Studios are trademarks or registered trademarks of Shockfront Studios Pty Ltd. Original mod content and all other trademarks belong to their respective owners.
@@ -18,12 +18,14 @@ agent), directed and tested by a human. Part of the art was generated with AI im
 | **Hawker Nimrod Mk I** (1932): carrier biplane fighter with two Vickers guns, four 20 lb bombs, arrester hook | **FD-32 Nimrod**: fleet-defence biplane with electric drive, retracting gear, light missiles and guided bombs |
 | **B-17G Flying Fortress** (1944): four-engine heavy bomber with thirteen .50 guns in turrets and flexible mounts | **MSB-17**: four-turboshaft heavy strike aircraft with a weapons bay, wing pylons, two 20 mm turrets, two lasers |
 | **Mitsubishi A6M2 Zero Model 21** (1941, new in 1.9.15): carrier fighter with two 7.7 mm guns, two 20 mm cannons, two 60 kg bombs and an Event-Content special-attack charge, arrester hook, folding wing tips | **LF-40 Zero** (new in 1.9.16): BDF light fighter on the Zero's lines with two turboshafts and contra-rotating propellers, two 30 mm cannons, four pylons and a centreline station, glass cockpit, ejection seat, arrester hook, folding wing tips |
+| **Messerschmitt Me 262 A-1a** (1944, new in 2.0.0): twin-jet fighter with four 30 mm MK 108 cannon, R4M air-to-air rockets or Panzerblitz anti-tank rockets, or two 250 kg bombs | **FI-44 Schwalbe** (new in 2.0.0): PALA interceptor on the Me 262's lines with two turbofans, a 30 mm or 57 mm nose gun pack, a 12-rail IRM-S1 rack, glass cockpit, ejection seat, arrester hook |
 
 Every aircraft is a new unit added beside the stock aircraft; nothing in the game is replaced. Each has its own model, cockpit with
 working instruments or screens, damage model, flight model and liveries for both factions; the carrier aircraft (Nimrod Mk I, FD-32,
-A6M2 Zero and LF-40 Zero) also have a naval livery for each faction. Weapons are the game's own, except the 75 mm cannon, the Vickers
-guns, the 20 lb bomb, the twin 20 mm turret, the four weapons of the Zero and the 30 mm cannons of the LF-40, which are defined by this
-mod from stock parts.
+A6M2 Zero and LF-40 Zero), the Me 262 and the FI-44 also have a naval livery for each faction. Weapons are the game's own, except the
+75 mm cannon, the Vickers guns, the 20 lb bomb, the twin 20 mm turret, the four weapons of the Zero, the 30 mm cannons of the LF-40, the
+cannon, rockets and bombs of the Me 262, and the gun packs and the 12-missile rack of the FI-44, which are defined by this mod from
+stock parts.
 
 ### A6M2 Zero (1.9.15)
 
@@ -52,22 +54,56 @@ mod from stock parts.
   cords), retracting main gear and tail wheel, a working arrester hook, wing tips that fold like the Zero's, open break ends and
   internals when it is shot apart. It uses the Zero's plugin pieces (air brake, wing fold, taxi speed cap, runway line-up).
 
+### Me 262 A-1a (2.0.0)
+
+- The mod's first jet: two jet engines that take about ten seconds to reach full thrust, so add power early. No ejection seat (the pilot
+  bails out), no radar, no arrester hook; it flies from land bases of both factions (medium hangars, shelters, revetments).
+- **Weapons:** four MK 108 30 mm cannon in the nose (100 / 100 / 80 / 80 rounds). One rocket slot on two wooden underwing racks: 24 R4M
+  55 mm air-to-air rockets (default), 12 Panzerblitz 2 (88 mm anti-tank) or 24 Panzerblitz 3 (55 mm anti-tank). A bomb slot with two
+  SC 250 or two SD 250 (250 kg each) under the nose. Rockets and bombs cannot be carried together.
+- All of its rockets are unguided. The anti-tank rockets have an aiming mark for the player that shows where they will hit.
+- Period cockpit with working dials, gear lamps and a gun sight, no map screen; 48 flares; an air brake without visible parts.
+- **Speed and take-off (measured in the game):** about 800 km/h at 1 km and 840-880 km/h at 6 km. Above about Mach 0.84 the nose gets
+  heavy. Lift-off at about 205 km/h after roughly 700-870 m, depending on load: use a long runway, not a highway strip.
+- **Liveries (seven):** Luftwaffe JG 7 (1945) for both factions; BDF Temperate Camo, BDF Matte Gray and BDF Navy Gray; PALA Desert Camo,
+  PALA Matte Black and PALA Navy Splinter.
+- Settings for its plugin pieces are in the `[ME262]` section of `b25h.instruments.cfg` (`Auto` = the tested default).
+
+### FI-44 Schwalbe (2.0.0)
+
+- The Me 262's modern twin, a fictional design: a PALA interceptor on its lines with two turbofans, against helicopters, attack
+  aircraft and bombers, with light strike loads.
+- **Weapons:** a nose gun pack, either four 30 mm cannon (90 rounds each) or one 57 mm cannon (50 rounds); two fuselage stations
+  (IRM-S2 x2, AGM-48 x3, AGR-18 rocket pod, GPO-500, PAB-250LR, PAB-125 x2; GPO-N on the left station only, where the mission allows
+  it) and two wing pylons (a rack of twelve IRM-S1, IRM-S2, PAB-80LR x2). Standard loadouts: Pulk (default), Pulkzerstoerer, Sturmvogel,
+  New Sun.
+- **Systems:** no radar; an infrared sensor and a target camera in the nose, a built-in radar jammer, 72 flares.
+- Glass cockpit with the game's own jet screens and HUD, an ejection seat that fits under the canopy (hood and rear glazing go first),
+  turning engine fans, visible air brake panels, armour, self-sealing tanks, open break ends and internals when it is shot apart.
+- **Carrier:** it spawns on the Hyperion, takes off from the ski-jump and lands with its arrester hook (9 of 9 landings caught a wire in
+  the main test).
+- **Speed and take-off (measured in the game):** about 1,015 km/h low down, 9,000 m in about two minutes, a little over 7 g. Lift-off at
+  about 210 km/h after roughly 200-300 m, with the stick pulled back.
+- **Liveries (eight):** PALA Desert Splinter, PALA Desert Digital, PALA Matte Black, PALA Navy Splinter; BDF Gray Camo, BDF Matte Gray,
+  BDF Temperate Camo, BDF Navy Gray.
+- Settings for its plugin pieces are in the files `b25h.fi44*.cfg` in `BepInEx\config`.
+
 ## Requirements
 
-- **Nuclear Option 0.35.x** (1.9.18 was tested on 0.35.3, Steam build 27560655). 1.9.18 does not work on 0.34.6; players on 0.34.6
+- **Nuclear Option 0.35.x** (2.0.0 was tested on 0.35.4, Steam build 27635720). 2.0.0 does not work on 0.34.6; players on 0.34.6
   keep 1.9.17. 1.9.17 does not work on 0.35 (no engine power, empty loadouts, a flood of errors).
-- Measured on 0.35.3 with a test build: all eight aircraft spawn with the game's own weapons and no errors from the mod; top speed is
-  within 4 % of 0.34.6 on all eight; climb was compared on seven (not the MSB-17): the B-17G climbs about 10 % slower and the LF-40
-  about 5-15 % faster than on 0.34.6. Ejection was checked on all eight on 0.35.2 or 0.35.3.
+- All ten aircraft spawn in game 0.35.4 with no errors from the mod. Measured on 0.35.3: top speed is within 4 % of game 0.34.6 on all ten;
+  climb was compared on nine (not the MSB-17): the B-17G climbs about 10 % slower and the LF-40 about 5-15 % faster than on 0.34.6.
+  Ejection or bail-out was checked on all ten on 0.35.2 or 0.35.3.
 - [BepInEx 5](https://github.com/BepInEx/BepInEx) (5.4.x, Windows x64; tested with 5.4.23.5)
-- [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) 2.2.0 or newer by nikkorap (`com.nikkorap.blueprinter`); a
-  test build was flown with 2.2.2. The companion plugin carries a fix for a Blueprinter 2.2.0 loader fault on 0.35 (the game's own weapons missing from
+- [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) 2.2.0 or newer by nikkorap (`com.nikkorap.blueprinter`); tested
+  with 2.2.2. The companion plugin carries a fix for a Blueprinter 2.2.0 loader fault on 0.35 (the game's own weapons missing from
   the saved loadouts of Blueprinter aircraft; Blueprinter 2.2.1 fixes it itself) and lets Blueprinter find the game's "Metal" physics
   material, which Unity 6 renamed. With the setting `Auto` both switch on whenever the game is 0.35 (they look at the game, not at
   the Blueprinter version), so on Blueprinter 2.2.1 and newer the loadout part repeats what Blueprinter already does, with no effect on the
   result in our test. Settings in `BepInEx\config\b25h.port035.blueprinter.cfg` (`Auto` / `On` / `Off`).
 
-The download is about 300 MB.
+The download is about 340 MB.
 
 ## Install
 
@@ -83,13 +119,13 @@ The download is about 300 MB.
    `Heritage Pairs_<version>.nobp` and `B25H.Instruments.dll`. Remove the files of an older version from that folder first.
 4. Start the game. The aircraft appear in the aircraft selection of airbases, shelters and carriers.
 
-To remove the mod, delete that folder. Settings are in `BepInEx\config\b25h.instruments.cfg`. The plugin shows in the BepInEx
-log as "Heritage Pairs Instruments".
+To remove the mod, delete that folder. Settings are in `BepInEx\config\b25h.instruments.cfg` and, for some pieces, in the
+other `b25h.*.cfg` files beside it. The plugin shows in the BepInEx log as "Heritage Pairs Instruments".
 
 **Air brake.** Every aircraft of the mod has an air brake that works like the game's own aircraft: it opens when the throttle is
 at exactly 0, on the ground as well as in the air, and the throttle gauge then reads AIRBRAKE. Any throttle above 0 closes it. The
-B-25H, Nimrod Mk I, B-17G and A6M2 brake without visible parts; the GA-25X opens a panel on each upper shoulder of the rear
-fuselage, the FD-32 and (from 1.9.17) the LF-40 a panel on each side of the rear fuselage, the MSB-17 six spoiler panels on the
+B-25H, Nimrod Mk I, B-17G, A6M2 and Me 262 brake without visible parts; the GA-25X opens a panel on each upper shoulder of the rear
+fuselage, the FD-32, (from 1.9.17) the LF-40 and the FI-44 a panel on each side of the rear fuselage, the MSB-17 six spoiler panels on the
 wing. 1.9.12 - 1.9.16 opened the brake below 5 % throttle; that rule and its `[Airbrake]` settings were removed in 1.9.17 (old
 entries left in the settings file are ignored).
 
@@ -112,11 +148,25 @@ same lobby: the aircraft and weapons exist for everyone who has the mod.
 ## Known issues
 
 - **Not tested:** multiplayer; placing these aircraft in the mission editor; NOMM's own install of the zip.
+- 2.0.0 Me 262: **the cockpit is dark at night**: the dials have no lighting of their own (only the gear lamps and the gun sight light
+  up). Use night vision to read them.
+- 2.0.0 Me 262: **rockets that miss blow up in mid-air** once they slow below 80 m/s. Fired in level flight, the Panzerblitz 2 does so
+  after about 11-13 s and the R4M after 17-22 s; in an attack dive they reach the ground first. Now and then a rocket bursts early (in one
+  test 2 of 12 Panzerblitz 2, at about 240 m from the aircraft). R4M hits on a bomber fall off beyond about 250-300 m.
+- 2.0.0 Me 262: **computer pilots seldom fire the anti-tank rockets** and seldom hit with them; the bombs and guns they use normally.
+  Against ground targets a computer pilot with guns only does not attack, like the game's own A-19.
+- 2.0.0 Me 262: with one engine out and hands off the stick it slowly noses down. The pilot figure is the game's modern one.
+- 2.0.0 FI-44: **a computer-flown FI-44 lands ashore, not on its carrier**: when it returns, the game's pilot picks the nearest airbase,
+  which is often on land. Computer-flown launches from the Hyperion's hangar R2 can be lost (the game's own KR-67 too; from hangar
+  R1, 3 of 3 launched in the last test), and with the carrier under way 4 of 5 deck launches got off (one hit the island while taxiing).
+- 2.0.0 FI-44: **a computer-flown FI-44 rarely ejects** when it is shot down.
+- 2.0.0 FI-44: **the cockpit screens go dark after you climb out on the ground**: the game removes the parked jet's screens about two
+  seconds after you leave it (the game's own behaviour).
 - 1.9.18 (game 0.35): **a computer-flown B-25H can hit hills**: in combat it can fly into rising ground when it turns uphill at full
   throttle and slows to 50-70 m/s; the game's terrain warning reacts only in the last seconds. (Its landings were fixed for 0.35: in the
   test it landed at Maris and on the K92 highway strip every time.)
-- 1.9.18: **an aircraft spawned in a hangar can start with its engines off**; press ignition. In our tests this happened to the GA-25X
-  and to the game's own EW-25, so it looks like the game's own spawn behaviour.
+- 1.9.18: **an aircraft spawned in a hangar can start with its engines off**; press ignition. In our tests this happened to the GA-25X,
+  the FI-44 and the game's own EW-25, so it looks like the game's own spawn behaviour.
 - 1.9.18: game 0.35 changed how loadouts are saved, so loadouts saved for these aircraft before 0.35 are expected to be reset (not
   checked in the game).
 - 1.9.18: **the GA-25X and MSB-17 lasers do less damage than before.** They now use the values of the game's own 0.35 laser: a hit
@@ -130,7 +180,8 @@ same lobby: the aircraft and weapons exist for everyone who has the mod.
   special thin-case armour from 1.9.15 is not used on 0.35; `[Weapons] BombArmor1915On035 = On` brings it back.
 - 1.9.18: **the tail hook can drop by itself** on a low, slow descent (below about 120 m and 100 m/s); this is the game's own hook
   behaviour, on every aircraft that has one.
-- 1.9.18: **wheel brakes do not hold full throttle** (as on 0.34.6); the Nimrod Mk I can lift off while braked at full throttle.
+- 1.9.18: **wheel brakes do not hold full throttle** on the propeller aircraft (as on 0.34.6); the Nimrod Mk I can lift off
+  while braked at full throttle.
 - 1.9.17 air brakes: **computer-flown aircraft open and shut their air brakes several times on the final approach**, because the
   game's own pilot moves the throttle on and off 0 there and the air brake follows the throttle. The game's own FS-12 Revoker does
   the same; landings still complete. The `[Airbrake]` entries of 1.9.12 - 1.9.16 are no longer read: if they are still in
@@ -229,8 +280,8 @@ You need your own copy of the game; no game file is in this repository.
    the supported build. The `B25H.Instruments.csproj` beside the source is a convenience for IDEs; it has not been built with
    a .NET SDK and is not expected to give the same bytes.
    The build is deterministic: the same source, compiler and reference DLLs give the same DLL bytes. The released
-   `B25H.Instruments.dll` 1.9.18 has sha256 `95f466383cd64423a5e7e73993966e7f971e723798635cbbe23a1be6e4b5ac5d` and was built with:
-   - Nuclear Option 0.35, Steam build id 27560655 (`Assembly-CSharp.dll` sha256 `716c1218c0de...90eb73f6`);
+   `B25H.Instruments.dll` 2.0.0 has sha256 `19f6ba9842faccc0956579e469dce16eff4f9123ddd30b7a555e02438dea694c` and was built with:
+   - Nuclear Option 0.35, Steam build id 27635720 (`Assembly-CSharp.dll` sha256 `675e0dc4bcfb...3468e55c`);
    - BepInEx 5.4.23.5 (`BepInEx.dll` sha256 `8255b2890288...ef14ce70`, `0Harmony.dll` sha256 `1a21cc03424f...285c1031`);
    - Unity 2022.3.62f2: its Roslyn `csc.dll` 4.3.1-3.22526.13 (41a5af9d), run by its bundled .NET runtime 6.0.21.
 
@@ -273,7 +324,7 @@ working name). Some comments mention design notes and study folders that are pri
   Shockfront allows for custom liveries (the same way Steam Workshop liveries use them). You may use and share these liveries
   freely with the emblems on them; the emblem designs themselves remain Shockfront's, so our CC0 dedication covers our
   paintwork, not ownership of the emblems. In the same way, the national insignia of real air forces on the historical
-  liveries (for example the RAF roundel and fin flash, the US star-and-bar and the Japanese hinomaru) remain their owners'; our dedication covers our paintwork.
+  liveries (for example the RAF roundel and fin flash, the US star-and-bar, the Japanese hinomaru and the German national crosses) remain their owners'; our dedication covers our paintwork.
 
   The pack refers to the game's own parts (stock weapons, seats, displays, materials, sounds) by name and the game supplies
   them at load; they are not contained in it.

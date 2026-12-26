@@ -13,7 +13,7 @@ For the person who publishes (the repository owner). Every step that uploads som
    Do not change the plugin GUID `b25h.instruments`: the players' config file is named after it.
 2. Build the plugin: `bash tools/build_instruments.sh <build>\instruments_X.Y.Z`.
 3. Build the pack: copy `unity/Editor/*.cs` into the Blueprinter project's `Assets/Editor`, then run Unity in batch mode with
-   `-executeMethod B25HTools.FamilyBuild.BuildAll`. All eight aircraft must report `CHECK ALL PASS` (since 1.9.16 the LF-40, since 1.9.15 the
+   `-executeMethod B25HTools.FamilyBuild.BuildAll`. All ten aircraft must report `CHECK ALL PASS` (since 2.0.0 the Me 262 and the FI-44, since 1.9.16 the LF-40, since 1.9.15 the
    A6M2 is one of them). The result is `Heritage Pairs_X.Y.Z.nobp` and an install folder with the pack, the DLL and `meta.json`.
    **Ship gate:** the pack must go to `build\heritage_pairs` (not a `build\heritage_pairs_dev*` folder) and its `FAMILY PACK` line must
    not say `DEV`; if an unreleased aircraft is listed in `FamilyBuild.ShipGated`, the `FAMILY CHECKS ...` line ends with
@@ -120,12 +120,12 @@ everything else (freeze, zip, repository, GitHub release, NOMNOM) stays as descr
 - **Dev pack (testing only):** `bash tools/build_dev_pack_035.sh <name> <0.35 project> <Unity.exe>`.
 - **Release pack:** `bash tools/build_release_pack_035.sh X.Y.Z <0.35 project> <Unity.exe>`. It builds the plugin into
   `build\instruments_X.Y.Z` (the path `FamilyBuild.InstrumentsDll` must name), runs Unity with no dev switch, and stops unless the
-  version is set in all places of step 1.1 and in the two companion plugins (`Port035Blueprinter.cs`, `WingSolver035.cs`), all eight
+  version is set in all places of step 1.1 and in the two companion plugins (`Port035Blueprinter.cs`, `WingSolver035.cs`), all ten
   released aircraft report `CHECK ALL PASS`, every aircraft in `FamilyBuild.ShipGated` reports `not built (release: ship gate)`, the pack
   lists exactly `FamilyBuild.ReleasedKeys`, the `FAMILY PACK` line has no `DEV`, and `meta.json` says gameVersion 0.35. Its evidence goes
   to `unitylogs\release_pack_X.Y.Z_evidence.txt`.
-- **Plugin:** `tools/build_instruments.sh` compiles against the game install, which must be the game build the README names (0.35.3:
-  Steam build 27560655, `Assembly-CSharp.dll` sha256 `716c1218c0de...`). The DLL carries the 0.35 Blueprinter fixes
+- **Plugin:** `tools/build_instruments.sh` compiles against the game install, which must be the game build the README names (2.0.0: 0.35.4,
+  Steam build 27635720, `Assembly-CSharp.dll` sha256 `675e0dc4bcfb...`). The DLL carries the 0.35 Blueprinter fixes
   (`Port035Blueprinter.cs`, own plugin GUID `b25h.port035.blueprinter`); with `Auto` they switch on whenever the game is 0.35, whatever
   the Blueprinter version (on 2.2.1 the loadout part repeats what Blueprinter already does).
 - **Compile check:** `bash tools/check_035_compile.sh <tag>` must end in `OK` (0.34.6 view byte-identical, 0.35 view 0 errors).

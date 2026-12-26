@@ -13,9 +13,9 @@ our aircraft by copying the settings of stock components onto our own objects (`
 `unity/Editor/*Build.cs`, from the Blueprinter placeholder copies of the stock prefabs) and then changing what our aircraft
 needs. What stays in the released pack from those copies:
 
-- **Particle effects:** 125 of the pack's 134 particle systems (1.9.16) are byte-identical to stock ones (`CopyParticle` in the build
+- **Particle effects:** 157 of the pack's 183 particle systems (2.0.0) are byte-identical to stock ones (`CopyParticle` in the build
   scripts): muzzle flash, muzzle smoke, contact sparks, wheel dust, sabots, ejection smoke, laser muzzle. They are parameter
-  blocks of about 7 kB each, about 0.9 MB together; they hold no texture or mesh.
+  blocks of about 7 kB each, about 1.2 MB together; they hold no texture or mesh.
 - **Audio-source settings and material parameter blocks:** largely the stock values (among the materials, the glass and
   propeller-disc materials are value copies of stock ones). The sounds and the stock materials themselves are not in the pack.
 - **Starting values of other game components** on our aircraft and weapons (weapon and missile components of the guns and
@@ -69,6 +69,9 @@ its surface tiles are the A6M2's script-made tiles or, where the A6M2 has none, 
 propeller blade colours (one dark blade colour and one tip-band colour) are two median colours read as numbers, on the author's PC,
 from the game's own CI-22 propeller texture (`blender/lf40/build_textures_lf40.py`); no pixel of a game texture is in the repository
 or the pack.
+The Me 262 A-1a and the FI-44 Schwalbe (2.0.0) use no new generated art: their models, liveries, markings, cockpit dial faces and
+placards, engine art, store paint and weapon icons are made by script (`blender/me262`, `blender/fi44`), with lettering from the mod's own
+stroke fonts, except the type names on the Me 262's bombs (see Fonts).
 The 1.9.12 additions: the air-brake panels and the MSB-17 light strips are built by script and use no generated art. The four
 naval liveries are painted by script (pattern, colours, markings); the naval colours were taken as numbers from the colour
 statistics of the game's own naval liveries, and no pixel of a game texture is in them. Two AI-generated tiling dirt textures
@@ -85,7 +88,8 @@ Eight further trial tiles from the same endpoint were generated and discarded; t
 ## Fonts
 
 The text on the Nimrod Mk I cockpit placards and dial faces is drawn by script with Windows system fonts: Arial, Arial Bold,
-Bahnschrift, Courier New, Courier New Bold and Consolas Bold; the A6M2 Zero dial faces use Arial and Arial Bold. The GA-25X surface
+Bahnschrift, Courier New, Courier New Bold and Consolas Bold; the A6M2 Zero dial faces use Arial and Arial Bold; the type names
+on the Me 262's SC 250 / SD 250 bombs use Bahnschrift. The GA-25X surface
 tiles use Pillow's built-in default font. No
 font file is in this repository or in the pack, only the rendered text.
 
@@ -127,10 +131,18 @@ font file is in this repository or in the pack, only the rendered text.
   (FS-12, FS-20, CI-22, KR-67, T/A-30: shapes and colours measured at run time from the author's export of the game; nothing of
   them is in the repository).
 
+- **Me 262 A-1a and FI-44 Schwalbe (2.0.0).** A 3D model of the Me 262 and its cockpit from another game, extracted by the mod's author
+  from their own install and kept outside this repository, was looked at and measured as a visual and dimensional reference, as for the
+  earlier aircraft above. Files that hold numbers measured on it (station tables, hinge positions, cockpit positions and sizes):
+  `blender/me262/me262_spec.py`, `blender/me262/me262_ck_layout.py`, `blender/me262/me262_ck2.py`. No mesh, UV layout, texture or other
+  data of it is in this repository or in the pack, and no file of the generators opens it. The FI-44 is built on the Me 262's model
+  (`blender/fi44` imports the Me 262 generators, and `unity/Editor/FI44Build.cs` is generated from `unity/Editor/ME262Build.cs` by
+  `unity/gen_fi44build.py`), so the same applies to its outer shape; its own changes add no reference numbers.
+
 ## Game parts used by name (kitbashed)
 
 As for the other aircraft, the pack names these stock parts through Blueprinter placeholders and the game supplies them at load
-(listed here for the LF-40, whose cockpit is built mostly from them):
+(listed here for the LF-40, the Me 262 and the FI-44):
 
 - **LF-40 Zero (1.9.16):** the FS-12 control stick and throttle meshes (`fighter1_joystick`, `fighter1_throttle`) and the FS-12
   cockpit panel art on our panels, the stock pilot and ejection seat, the stock tactical screen display (`tacScreenDisplay`), the
@@ -138,12 +150,23 @@ As for the other aircraft, the pack names these stock parts through Blueprinter 
   its cannon with the game's own 27 mm gun start / loop / stop sounds, stock navigation lights and gear lights, and the game's own
   pylon stores (GPO-N, GPO-500, PAB-250LR, MMR-S3, IRM-S2, AGM-48, AGR-24, PAB-80LR).
 
+- **Me 262 A-1a (2.0.0):** the CI-22's aircraft settings and pilot figure, the T/A-30's jet engine settings, engine sounds and HUD
+  extras, stock glass and propeller-disc materials, the game's rocket and 250 kg bomb definitions as the starting point of our own R4M,
+  Panzerblitz, SC 250 and SD 250 (our numbers and models replace theirs), a stock gun mount as the starting point of our MK 108 mount.
+- **FI-44 Schwalbe (2.0.0):** the FS-12 control stick, throttle and cockpit interior parts, the stock ejection seat material and seat
+  settings, the game's twin-jet tactical screen (`tacScreen_Multirole1`) and its HUD, the T/A-30's jet engine settings and sounds, the
+  game's 30 mm rotary and 57 mm pod gun data in our gun packs, stock navigation, gear and beacon lights, the stock tail hook, and the
+  game's own stores on its stations (IRM-S1, IRM-S2, AGM-48, AGR-18, GPO-500, GPO-N, PAB-250LR, PAB-125, PAB-80LR).
+
 ## Names and insignia
 
-B-25 Mitchell, B-17 Flying Fortress, Hawker Nimrod, Mitsubishi A6M Zero (also behind the LF-40 Zero's name and description), Nakajima Sakae, North American Aviation, Boeing, Wright, Curtiss-Wright, Rolls-Royce,
+B-25 Mitchell, B-17 Flying Fortress, Hawker Nimrod, Mitsubishi A6M Zero (also behind the LF-40 Zero's name and description),
+Messerschmitt Me 262 (also behind the FI-44 Schwalbe's name and description), Junkers Jumo, Rheinmetall-Borsig MK 108, R4M, Panzerblitz,
+Revi, Nakajima Sakae, North American Aviation, Boeing, Wright, Curtiss-Wright, Rolls-Royce,
 Vickers, Hamilton Standard, Bendix, Sperry, Pioneer, Kollsman, Weston, Smiths and other names of real aircraft, engines,
 weapons, instruments and manufacturers are used only to identify historical subjects, in the documents, in source comments
 and as text on cockpit placards and dial faces. Historical serials and unit markings on the liveries are there for period accuracy, and so are the
 national insignia of real air forces on the historical liveries and instrument faces (RAF roundel and fin flash, US
-star-and-bar, the US Army Air Forces crest, the Japanese hinomaru on the A6M2's IJN Grey-White livery). You may use and share the liveries with them; the names and insignia themselves
+star-and-bar, the US Army Air Forces crest, the Japanese hinomaru on the A6M2's IJN Grey-White livery, the German
+national crosses on the Me 262's JG 7 livery). You may use and share the liveries with them; the names and insignia themselves
 remain their owners', and this mod is not affiliated with or endorsed by any of them.

@@ -1,0 +1,996 @@
+{
+ "note": "FI-44 R4 hook numbers (offline; MEASURED on the built mesh / game-law stub, not flown)",
+ "mesh": {
+  "source": "blender/fi44/check_fi44_r4.py on fi44_r1.blend",
+  "rows": {
+   "H_objects": {
+    "ok": true,
+    "msg": "missing []; arm origin at the pivot True, arm axes = aircraft axes True; parents fus_rear; end = pivot + length along the arm"
+   },
+   "H_closed": {
+    "ok": true,
+    "msg": "rays into the opening: stowed: 4860 rays, 0 see-through []; deployed: 4860 rays, 0 see-through []"
+   },
+   "H_twosided": {
+    "ok": true,
+    "msg": "176 liner faces, 0 without a back face"
+   },
+   "H_edge": {
+    "ok": true,
+    "msg": "80 open skin-edge vertices at the recess, worst distance to the liner 0.64 mm (limit 2)"
+   },
+   "H_intrude": {
+    "ok": true,
+    "msg": "faces of other objects inside the recess volume: {}"
+   },
+   "H_stowed": {
+    "ok": true,
+    "msg": "stowed: lowest arm point +4.5 mm vs the belly line (>= -3), nearest liner / rib / lug 5.0 mm (>= 4)"
+   },
+   "H_sweep": {
+    "ok": true,
+    "msg": "arm swept 0..75.0 deg in 2 deg steps: vertices inside the fuselage outside the recess []; arm / bay-structure overlaps []"
+   },
+   "H_reach": {
+    "ok": true,
+    "msg": "counted hook end (hinge -> hookEnd line cut at hookLength 1.760 of 1.797 m) over the deck, pitch -1 .. tail strike 17.34 deg (static 16.91; first contact fus_tail): worst +0.003 m (geometric end -0.031) (limit +0.018 = wire box top 0.118 - 0.1); end at least 2.68 m behind the mains"
+   },
+   "H_mirror": {
+    "ok": true,
+    "msg": "tailhook + hook_bay mirror about x = 0 within 0.14 mm"
+   },
+   "H_atlas": {
+    "ok": true,
+    "msg": "38 paint parts vs the installed manifest: hash changed [] (expected: fus_rear only, the opening); fus_rear texel cells: 100.0 % of the model in the manifest, 100.0 % of the manifest present (Unity guard rule 99 / 95)"
+   },
+   "H_outline": {
+    "ok": true,
+    "msg": "vs the pre-R4 model: new mesh objects ['hook_bay', 'tailhook'], gone [], changed {'fus_rear': 154, 'int_fus_rear': 334} (vertex positions), changed outside the hook zone {} (zone x +-0.23, y -4.51..-2.29)"
+   }
+  },
+  "tail_strike_deg": 17.34,
+  "tail_strike_static_deg": 16.91,
+  "worst_end_h": 0.003,
+  "worst_end_geom_h": -0.0313,
+  "min_behind_mains": 2.677,
+  "reach": [
+   {
+    "case": "touching",
+    "pitch": -1.0,
+    "end_h": -0.0313,
+    "counted_end_h": 0.003,
+    "lowest_h": -0.0599,
+    "end_behind_mains": 2.856
+   },
+   {
+    "case": "touching",
+    "pitch": -0.5,
+    "end_h": -0.0905,
+    "counted_end_h": -0.056,
+    "lowest_h": -0.1189,
+    "end_behind_mains": 2.855
+   },
+   {
+    "case": "touching",
+    "pitch": 0.0,
+    "end_h": -0.1496,
+    "counted_end_h": -0.115,
+    "lowest_h": -0.1779,
+    "end_behind_mains": 2.853
+   },
+   {
+    "case": "touching",
+    "pitch": 0.5,
+    "end_h": -0.2087,
+    "counted_end_h": -0.174,
+    "lowest_h": -0.2368,
+    "end_behind_mains": 2.852
+   },
+   {
+    "case": "touching",
+    "pitch": 1.0,
+    "end_h": -0.2423,
+    "counted_end_h": -0.2075,
+    "lowest_h": -0.2703,
+    "end_behind_mains": 2.85
+   },
+   {
+    "case": "touching",
+    "pitch": 1.5,
+    "end_h": -0.2673,
+    "counted_end_h": -0.2324,
+    "lowest_h": -0.2951,
+    "end_behind_mains": 2.848
+   },
+   {
+    "case": "touching",
+    "pitch": 2.0,
+    "end_h": -0.2922,
+    "counted_end_h": -0.2572,
+    "lowest_h": -0.3199,
+    "end_behind_mains": 2.846
+   },
+   {
+    "case": "touching",
+    "pitch": 2.5,
+    "end_h": -0.3171,
+    "counted_end_h": -0.282,
+    "lowest_h": -0.3447,
+    "end_behind_mains": 2.844
+   },
+   {
+    "case": "touching",
+    "pitch": 3.0,
+    "end_h": -0.3421,
+    "counted_end_h": -0.3068,
+    "lowest_h": -0.3695,
+    "end_behind_mains": 2.841
+   },
+   {
+    "case": "touching",
+    "pitch": 3.5,
+    "end_h": -0.3669,
+    "counted_end_h": -0.3316,
+    "lowest_h": -0.3942,
+    "end_behind_mains": 2.838
+   },
+   {
+    "case": "touching",
+    "pitch": 4.0,
+    "end_h": -0.3918,
+    "counted_end_h": -0.3564,
+    "lowest_h": -0.4189,
+    "end_behind_mains": 2.835
+   },
+   {
+    "case": "touching",
+    "pitch": 4.5,
+    "end_h": -0.4166,
+    "counted_end_h": -0.3811,
+    "lowest_h": -0.4436,
+    "end_behind_mains": 2.832
+   },
+   {
+    "case": "touching",
+    "pitch": 5.0,
+    "end_h": -0.4414,
+    "counted_end_h": -0.4058,
+    "lowest_h": -0.4682,
+    "end_behind_mains": 2.829
+   },
+   {
+    "case": "touching",
+    "pitch": 5.5,
+    "end_h": -0.4662,
+    "counted_end_h": -0.4305,
+    "lowest_h": -0.4928,
+    "end_behind_mains": 2.825
+   },
+   {
+    "case": "touching",
+    "pitch": 6.0,
+    "end_h": -0.4909,
+    "counted_end_h": -0.4551,
+    "lowest_h": -0.5174,
+    "end_behind_mains": 2.821
+   },
+   {
+    "case": "touching",
+    "pitch": 6.5,
+    "end_h": -0.5156,
+    "counted_end_h": -0.4797,
+    "lowest_h": -0.5419,
+    "end_behind_mains": 2.817
+   },
+   {
+    "case": "touching",
+    "pitch": 7.0,
+    "end_h": -0.5402,
+    "counted_end_h": -0.5043,
+    "lowest_h": -0.5664,
+    "end_behind_mains": 2.813
+   },
+   {
+    "case": "touching",
+    "pitch": 7.5,
+    "end_h": -0.5648,
+    "counted_end_h": -0.5288,
+    "lowest_h": -0.5908,
+    "end_behind_mains": 2.808
+   },
+   {
+    "case": "touching",
+    "pitch": 8.0,
+    "end_h": -0.5894,
+    "counted_end_h": -0.5533,
+    "lowest_h": -0.6152,
+    "end_behind_mains": 2.804
+   },
+   {
+    "case": "touching",
+    "pitch": 8.5,
+    "end_h": -0.6139,
+    "counted_end_h": -0.5777,
+    "lowest_h": -0.6395,
+    "end_behind_mains": 2.799
+   },
+   {
+    "case": "touching",
+    "pitch": 9.0,
+    "end_h": -0.6384,
+    "counted_end_h": -0.6021,
+    "lowest_h": -0.6638,
+    "end_behind_mains": 2.793
+   },
+   {
+    "case": "touching",
+    "pitch": 9.5,
+    "end_h": -0.6628,
+    "counted_end_h": -0.6265,
+    "lowest_h": -0.6881,
+    "end_behind_mains": 2.788
+   },
+   {
+    "case": "touching",
+    "pitch": 10.0,
+    "end_h": -0.6872,
+    "counted_end_h": -0.6508,
+    "lowest_h": -0.7123,
+    "end_behind_mains": 2.783
+   },
+   {
+    "case": "touching",
+    "pitch": 10.5,
+    "end_h": -0.7115,
+    "counted_end_h": -0.675,
+    "lowest_h": -0.7364,
+    "end_behind_mains": 2.777
+   },
+   {
+    "case": "touching",
+    "pitch": 11.0,
+    "end_h": -0.7358,
+    "counted_end_h": -0.6993,
+    "lowest_h": -0.7605,
+    "end_behind_mains": 2.771
+   },
+   {
+    "case": "touching",
+    "pitch": 11.5,
+    "end_h": -0.76,
+    "counted_end_h": -0.7234,
+    "lowest_h": -0.7845,
+    "end_behind_mains": 2.765
+   },
+   {
+    "case": "touching",
+    "pitch": 12.0,
+    "end_h": -0.7841,
+    "counted_end_h": -0.7475,
+    "lowest_h": -0.8085,
+    "end_behind_mains": 2.758
+   },
+   {
+    "case": "touching",
+    "pitch": 12.5,
+    "end_h": -0.8082,
+    "counted_end_h": -0.7715,
+    "lowest_h": -0.8324,
+    "end_behind_mains": 2.752
+   },
+   {
+    "case": "touching",
+    "pitch": 13.0,
+    "end_h": -0.8323,
+    "counted_end_h": -0.7955,
+    "lowest_h": -0.8562,
+    "end_behind_mains": 2.745
+   },
+   {
+    "case": "touching",
+    "pitch": 13.5,
+    "end_h": -0.8562,
+    "counted_end_h": -0.8194,
+    "lowest_h": -0.88,
+    "end_behind_mains": 2.738
+   },
+   {
+    "case": "touching",
+    "pitch": 14.0,
+    "end_h": -0.8801,
+    "counted_end_h": -0.8433,
+    "lowest_h": -0.9037,
+    "end_behind_mains": 2.73
+   },
+   {
+    "case": "touching",
+    "pitch": 14.5,
+    "end_h": -0.904,
+    "counted_end_h": -0.8671,
+    "lowest_h": -0.9273,
+    "end_behind_mains": 2.723
+   },
+   {
+    "case": "touching",
+    "pitch": 15.0,
+    "end_h": -0.9277,
+    "counted_end_h": -0.8908,
+    "lowest_h": -0.9509,
+    "end_behind_mains": 2.715
+   },
+   {
+    "case": "touching",
+    "pitch": 15.5,
+    "end_h": -0.9514,
+    "counted_end_h": -0.9145,
+    "lowest_h": -0.9744,
+    "end_behind_mains": 2.707
+   },
+   {
+    "case": "touching",
+    "pitch": 16.0,
+    "end_h": -0.9751,
+    "counted_end_h": -0.9381,
+    "lowest_h": -0.9978,
+    "end_behind_mains": 2.699
+   },
+   {
+    "case": "touching",
+    "pitch": 16.5,
+    "end_h": -0.9986,
+    "counted_end_h": -0.9616,
+    "lowest_h": -1.0212,
+    "end_behind_mains": 2.691
+   },
+   {
+    "case": "touching",
+    "pitch": 17.0,
+    "end_h": -1.0221,
+    "counted_end_h": -0.985,
+    "lowest_h": -1.0444,
+    "end_behind_mains": 2.682
+   },
+   {
+    "case": "touching",
+    "pitch": 17.34,
+    "end_h": -1.038,
+    "counted_end_h": -1.0009,
+    "lowest_h": -1.0602,
+    "end_behind_mains": 2.677
+   },
+   {
+    "case": "static",
+    "pitch": -1.0,
+    "end_h": -0.0457,
+    "counted_end_h": -0.0114,
+    "lowest_h": -0.0743,
+    "end_behind_mains": 2.856
+   },
+   {
+    "case": "static",
+    "pitch": -0.5,
+    "end_h": -0.1048,
+    "counted_end_h": -0.0704,
+    "lowest_h": -0.1332,
+    "end_behind_mains": 2.855
+   },
+   {
+    "case": "static",
+    "pitch": 0.0,
+    "end_h": -0.1639,
+    "counted_end_h": -0.1294,
+    "lowest_h": -0.1922,
+    "end_behind_mains": 2.853
+   },
+   {
+    "case": "static",
+    "pitch": 0.5,
+    "end_h": -0.223,
+    "counted_end_h": -0.1883,
+    "lowest_h": -0.2512,
+    "end_behind_mains": 2.852
+   },
+   {
+    "case": "static",
+    "pitch": 1.0,
+    "end_h": -0.2821,
+    "counted_end_h": -0.2473,
+    "lowest_h": -0.3101,
+    "end_behind_mains": 2.85
+   },
+   {
+    "case": "static",
+    "pitch": 1.5,
+    "end_h": -0.3171,
+    "counted_end_h": -0.2821,
+    "lowest_h": -0.3449,
+    "end_behind_mains": 2.848
+   },
+   {
+    "case": "static",
+    "pitch": 2.0,
+    "end_h": -0.342,
+    "counted_end_h": -0.307,
+    "lowest_h": -0.3697,
+    "end_behind_mains": 2.846
+   },
+   {
+    "case": "static",
+    "pitch": 2.5,
+    "end_h": -0.3669,
+    "counted_end_h": -0.3318,
+    "lowest_h": -0.3945,
+    "end_behind_mains": 2.844
+   },
+   {
+    "case": "static",
+    "pitch": 3.0,
+    "end_h": -0.3918,
+    "counted_end_h": -0.3566,
+    "lowest_h": -0.4192,
+    "end_behind_mains": 2.841
+   },
+   {
+    "case": "static",
+    "pitch": 3.5,
+    "end_h": -0.4167,
+    "counted_end_h": -0.3813,
+    "lowest_h": -0.4439,
+    "end_behind_mains": 2.838
+   },
+   {
+    "case": "static",
+    "pitch": 4.0,
+    "end_h": -0.4415,
+    "counted_end_h": -0.4061,
+    "lowest_h": -0.4686,
+    "end_behind_mains": 2.835
+   },
+   {
+    "case": "static",
+    "pitch": 4.5,
+    "end_h": -0.4663,
+    "counted_end_h": -0.4308,
+    "lowest_h": -0.4932,
+    "end_behind_mains": 2.832
+   },
+   {
+    "case": "static",
+    "pitch": 5.0,
+    "end_h": -0.491,
+    "counted_end_h": -0.4554,
+    "lowest_h": -0.5178,
+    "end_behind_mains": 2.829
+   },
+   {
+    "case": "static",
+    "pitch": 5.5,
+    "end_h": -0.5158,
+    "counted_end_h": -0.48,
+    "lowest_h": -0.5424,
+    "end_behind_mains": 2.825
+   },
+   {
+    "case": "static",
+    "pitch": 6.0,
+    "end_h": -0.5404,
+    "counted_end_h": -0.5046,
+    "lowest_h": -0.5669,
+    "end_behind_mains": 2.821
+   },
+   {
+    "case": "static",
+    "pitch": 6.5,
+    "end_h": -0.5651,
+    "counted_end_h": -0.5292,
+    "lowest_h": -0.5914,
+    "end_behind_mains": 2.817
+   },
+   {
+    "case": "static",
+    "pitch": 7.0,
+    "end_h": -0.5897,
+    "counted_end_h": -0.5537,
+    "lowest_h": -0.6158,
+    "end_behind_mains": 2.813
+   },
+   {
+    "case": "static",
+    "pitch": 7.5,
+    "end_h": -0.6142,
+    "counted_end_h": -0.5782,
+    "lowest_h": -0.6402,
+    "end_behind_mains": 2.808
+   },
+   {
+    "case": "static",
+    "pitch": 8.0,
+    "end_h": -0.6387,
+    "counted_end_h": -0.6026,
+    "lowest_h": -0.6645,
+    "end_behind_mains": 2.804
+   },
+   {
+    "case": "static",
+    "pitch": 8.5,
+    "end_h": -0.6632,
+    "counted_end_h": -0.627,
+    "lowest_h": -0.6888,
+    "end_behind_mains": 2.799
+   },
+   {
+    "case": "static",
+    "pitch": 9.0,
+    "end_h": -0.6876,
+    "counted_end_h": -0.6513,
+    "lowest_h": -0.713,
+    "end_behind_mains": 2.793
+   },
+   {
+    "case": "static",
+    "pitch": 9.5,
+    "end_h": -0.7119,
+    "counted_end_h": -0.6756,
+    "lowest_h": -0.7372,
+    "end_behind_mains": 2.788
+   },
+   {
+    "case": "static",
+    "pitch": 10.0,
+    "end_h": -0.7362,
+    "counted_end_h": -0.6998,
+    "lowest_h": -0.7613,
+    "end_behind_mains": 2.783
+   },
+   {
+    "case": "static",
+    "pitch": 10.5,
+    "end_h": -0.7605,
+    "counted_end_h": -0.724,
+    "lowest_h": -0.7854,
+    "end_behind_mains": 2.777
+   },
+   {
+    "case": "static",
+    "pitch": 11.0,
+    "end_h": -0.7847,
+    "counted_end_h": -0.7481,
+    "lowest_h": -0.8094,
+    "end_behind_mains": 2.771
+   },
+   {
+    "case": "static",
+    "pitch": 11.5,
+    "end_h": -0.8088,
+    "counted_end_h": -0.7722,
+    "lowest_h": -0.8333,
+    "end_behind_mains": 2.765
+   },
+   {
+    "case": "static",
+    "pitch": 12.0,
+    "end_h": -0.8329,
+    "counted_end_h": -0.7962,
+    "lowest_h": -0.8572,
+    "end_behind_mains": 2.758
+   },
+   {
+    "case": "static",
+    "pitch": 12.5,
+    "end_h": -0.8569,
+    "counted_end_h": -0.8202,
+    "lowest_h": -0.881,
+    "end_behind_mains": 2.752
+   },
+   {
+    "case": "static",
+    "pitch": 13.0,
+    "end_h": -0.8808,
+    "counted_end_h": -0.8441,
+    "lowest_h": -0.9048,
+    "end_behind_mains": 2.745
+   },
+   {
+    "case": "static",
+    "pitch": 13.5,
+    "end_h": -0.9047,
+    "counted_end_h": -0.8679,
+    "lowest_h": -0.9284,
+    "end_behind_mains": 2.738
+   },
+   {
+    "case": "static",
+    "pitch": 14.0,
+    "end_h": -0.9285,
+    "counted_end_h": -0.8916,
+    "lowest_h": -0.952,
+    "end_behind_mains": 2.73
+   },
+   {
+    "case": "static",
+    "pitch": 14.5,
+    "end_h": -0.9522,
+    "counted_end_h": -0.9153,
+    "lowest_h": -0.9756,
+    "end_behind_mains": 2.723
+   },
+   {
+    "case": "static",
+    "pitch": 15.0,
+    "end_h": -0.9758,
+    "counted_end_h": -0.9389,
+    "lowest_h": -0.999,
+    "end_behind_mains": 2.715
+   },
+   {
+    "case": "static",
+    "pitch": 15.5,
+    "end_h": -0.9994,
+    "counted_end_h": -0.9625,
+    "lowest_h": -1.0224,
+    "end_behind_mains": 2.707
+   },
+   {
+    "case": "static",
+    "pitch": 16.0,
+    "end_h": -1.0229,
+    "counted_end_h": -0.986,
+    "lowest_h": -1.0457,
+    "end_behind_mains": 2.699
+   },
+   {
+    "case": "static",
+    "pitch": 16.5,
+    "end_h": -1.0464,
+    "counted_end_h": -1.0094,
+    "lowest_h": -1.0689,
+    "end_behind_mains": 2.691
+   },
+   {
+    "case": "static",
+    "pitch": 17.0,
+    "end_h": -1.0697,
+    "counted_end_h": -1.0327,
+    "lowest_h": -1.0921,
+    "end_behind_mains": 2.682
+   },
+   {
+    "case": "static",
+    "pitch": 17.34,
+    "end_h": -1.0855,
+    "counted_end_h": -1.0485,
+    "lowest_h": -1.1078,
+    "end_behind_mains": 2.677
+   }
+  ],
+  "atlas": {
+   "parts_checked": 38,
+   "moved": [
+    "fus_rear"
+   ],
+   "fus_rear_cover": [
+    0.9611,
+    0.9765
+   ]
+  },
+  "outline": {
+   "new": [
+    "hook_bay",
+    "tailhook"
+   ],
+   "gone": [],
+   "changed": {
+    "fus_rear": 154,
+    "int_fus_rear": 334
+   },
+   "outside_zone": {},
+   "zone": [
+    [
+     -0.22799999999999998,
+     -4.510000000000001,
+     -0.5904008
+    ],
+    [
+     0.22799999999999998,
+     -2.29,
+     0.09418480000000001
+    ]
+   ]
+  },
+  "atlas_after_rebake": {
+   "parts_checked": 38,
+   "moved": [],
+   "fus_rear_cover": [
+    1.0,
+    1.0
+   ],
+   "note": "check_fi44_r4.py H_atlas of this build vs the installed (re-baked) manifest"
+  }
+ },
+ "model": {
+  "ok": true,
+  "worst_end_h": 0.003,
+  "worst_case": [
+   -1.0,
+   5500.0,
+   0
+  ],
+  "limit": 0.0182,
+  "stowed_end_h": 1.681,
+  "rolls": 3465,
+  "missed": 0,
+  "peak_hook_force_N": 336995,
+  "peak_hook_case": [
+   8100.0,
+   70.0,
+   4.0,
+   12000.0,
+   "full 3 s"
+  ],
+  "peak_decel_g": 3.73,
+  "peak_joint_force_N": 319591,
+  "peak_joint_torque_Nm": 238329,
+  "nose_stroke_max": 0.268,
+  "nose_stroke_70": 0.29,
+  "nose_stroke_r4_struts": 0.251,
+  "let_go": 0,
+  "joint": {
+   "need_partjoint": 47939,
+   "current_partjoint": 150000.0,
+   "proposed_partjoint": 150000.0,
+   "physx_force": 1500000.0,
+   "physx_torque": 1500000.0,
+   "margin_force": 4.69,
+   "margin_torque": 6.29
+  },
+  "per_mass": {
+   "5500": {
+    "F_kN": 244.0,
+    "decel_g": 3.73,
+    "stop_m": 111.3
+   },
+   "6500": {
+    "F_kN": 279.6,
+    "decel_g": 3.73,
+    "stop_m": 107.8
+   },
+   "8100": {
+    "F_kN": 337.0,
+    "decel_g": 3.73,
+    "stop_m": 104.1
+   }
+  },
+  "reach_table": [
+   {
+    "pitch": -1.0,
+    "touching": 0.003,
+    "static_6500": -0.0115,
+    "touching_geom": -0.0313
+   },
+   {
+    "pitch": -0.5,
+    "touching": -0.056,
+    "static_6500": -0.0705,
+    "touching_geom": -0.0904
+   },
+   {
+    "pitch": 0.0,
+    "touching": -0.115,
+    "static_6500": -0.1294,
+    "touching_geom": -0.1496
+   },
+   {
+    "pitch": 0.5,
+    "touching": -0.174,
+    "static_6500": -0.1884,
+    "touching_geom": -0.2086
+   },
+   {
+    "pitch": 1.0,
+    "touching": -0.2075,
+    "static_6500": -0.2474,
+    "touching_geom": -0.2423
+   },
+   {
+    "pitch": 1.5,
+    "touching": -0.2323,
+    "static_6500": -0.2824,
+    "touching_geom": -0.2672
+   },
+   {
+    "pitch": 2.0,
+    "touching": -0.2572,
+    "static_6500": -0.3073,
+    "touching_geom": -0.2922
+   },
+   {
+    "pitch": 2.5,
+    "touching": -0.282,
+    "static_6500": -0.3321,
+    "touching_geom": -0.3171
+   },
+   {
+    "pitch": 3.0,
+    "touching": -0.3068,
+    "static_6500": -0.3569,
+    "touching_geom": -0.342
+   },
+   {
+    "pitch": 3.5,
+    "touching": -0.3316,
+    "static_6500": -0.3816,
+    "touching_geom": -0.3669
+   },
+   {
+    "pitch": 4.0,
+    "touching": -0.3564,
+    "static_6500": -0.4064,
+    "touching_geom": -0.3918
+   },
+   {
+    "pitch": 4.5,
+    "touching": -0.3811,
+    "static_6500": -0.4311,
+    "touching_geom": -0.4166
+   },
+   {
+    "pitch": 5.0,
+    "touching": -0.4058,
+    "static_6500": -0.4557,
+    "touching_geom": -0.4414
+   },
+   {
+    "pitch": 5.5,
+    "touching": -0.4305,
+    "static_6500": -0.4804,
+    "touching_geom": -0.4662
+   },
+   {
+    "pitch": 6.0,
+    "touching": -0.4551,
+    "static_6500": -0.5049,
+    "touching_geom": -0.4909
+   },
+   {
+    "pitch": 6.5,
+    "touching": -0.4797,
+    "static_6500": -0.5295,
+    "touching_geom": -0.5156
+   },
+   {
+    "pitch": 7.0,
+    "touching": -0.5043,
+    "static_6500": -0.554,
+    "touching_geom": -0.5402
+   },
+   {
+    "pitch": 7.5,
+    "touching": -0.5288,
+    "static_6500": -0.5785,
+    "touching_geom": -0.5648
+   },
+   {
+    "pitch": 8.0,
+    "touching": -0.5533,
+    "static_6500": -0.6029,
+    "touching_geom": -0.5894
+   },
+   {
+    "pitch": 8.5,
+    "touching": -0.5777,
+    "static_6500": -0.6273,
+    "touching_geom": -0.6139
+   },
+   {
+    "pitch": 9.0,
+    "touching": -0.6021,
+    "static_6500": -0.6516,
+    "touching_geom": -0.6384
+   },
+   {
+    "pitch": 9.5,
+    "touching": -0.6265,
+    "static_6500": -0.6759,
+    "touching_geom": -0.6628
+   },
+   {
+    "pitch": 10.0,
+    "touching": -0.6508,
+    "static_6500": -0.7001,
+    "touching_geom": -0.6872
+   },
+   {
+    "pitch": 10.5,
+    "touching": -0.675,
+    "static_6500": -0.7243,
+    "touching_geom": -0.7115
+   },
+   {
+    "pitch": 11.0,
+    "touching": -0.6992,
+    "static_6500": -0.7484,
+    "touching_geom": -0.7358
+   },
+   {
+    "pitch": 11.5,
+    "touching": -0.7234,
+    "static_6500": -0.7725,
+    "touching_geom": -0.76
+   },
+   {
+    "pitch": 12.0,
+    "touching": -0.7475,
+    "static_6500": -0.7965,
+    "touching_geom": -0.7841
+   },
+   {
+    "pitch": 12.5,
+    "touching": -0.7715,
+    "static_6500": -0.8205,
+    "touching_geom": -0.8082
+   },
+   {
+    "pitch": 13.0,
+    "touching": -0.7955,
+    "static_6500": -0.8444,
+    "touching_geom": -0.8323
+   },
+   {
+    "pitch": 13.5,
+    "touching": -0.8194,
+    "static_6500": -0.8682,
+    "touching_geom": -0.8562
+   },
+   {
+    "pitch": 14.0,
+    "touching": -0.8433,
+    "static_6500": -0.8919,
+    "touching_geom": -0.8801
+   },
+   {
+    "pitch": 14.5,
+    "touching": -0.8671,
+    "static_6500": -0.9156,
+    "touching_geom": -0.904
+   },
+   {
+    "pitch": 15.0,
+    "touching": -0.8908,
+    "static_6500": -0.9392,
+    "touching_geom": -0.9277
+   },
+   {
+    "pitch": 15.5,
+    "touching": -0.9145,
+    "static_6500": -0.9628,
+    "touching_geom": -0.9514
+   },
+   {
+    "pitch": 16.0,
+    "touching": -0.9381,
+    "static_6500": -0.9863,
+    "touching_geom": -0.9751
+   },
+   {
+    "pitch": 16.5,
+    "touching": -0.9616,
+    "static_6500": -1.0097,
+    "touching_geom": -0.9986
+   },
+   {
+    "pitch": 17.0,
+    "touching": -0.985,
+    "static_6500": -1.033,
+    "touching_geom": -1.0221
+   },
+   {
+    "pitch": 17.34,
+    "touching": -1.0009,
+    "static_6500": -1.0488,
+    "touching_geom": -1.038
+   }
+  ],
+  "counted_share": 0.9793,
+  "worst_end_geom_h": -0.0313
+ }
+}

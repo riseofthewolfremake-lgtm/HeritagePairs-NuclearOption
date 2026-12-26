@@ -368,7 +368,8 @@ namespace B25HTools
         public static readonly (string token, string donor)[] WeaponDonor035 =
         {
             ("no6", "bomb_125_1"), ("cooper", "bomb_125_1"),
-            ("tokko", "bomb_250_1"),
+            ("tokko", "bomb_250_1"), ("sc250", "bomb_250_1"), ("sd250", "bomb_250_1"),
+            ("r4m", "Rocket1"), ("pb2", "Rocket1"), ("pb3", "Rocket1"),
         };
 
         public static string DonorOf(string missileName) => missileName == null ? null : WeaponDonor035.Where(w => missileName.IndexOf("_" + w.token + "_", StringComparison.Ordinal) >= 0 || missileName.EndsWith("_" + w.token, StringComparison.Ordinal)).Select(w => w.donor).FirstOrDefault();

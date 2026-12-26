@@ -180,7 +180,7 @@ namespace B25H.Instruments
 
         void FixedUpdate()
         {
-            KamikazeStep();          // A6M2 round 3 (A6M2KamikazeFuze.cs): arming latch + wreck watch, server only; off unless [A6M2] KamikazeFuze = On
+            KamikazeStep(); ME262FixedStep();          // A6M2 round 3 (A6M2KamikazeFuze.cs): arming latch + wreck watch, server only; off unless [A6M2] KamikazeFuze = On   // ME262 (dev, ship-gated: tools/me262_devstrip.py)
             if (gripBroken || grips.Count == 0) return;
             List<Aircraft> dead = null;
             try

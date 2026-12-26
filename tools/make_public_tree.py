@@ -32,12 +32,13 @@ INCLUDE = ['README.md', 'LICENSE', 'LICENSE-ASSETS', 'CREDITS.md', 'CHANGELOG.md
            'assets/*',
            'tools/build_instruments.sh', 'tools/build_release_pack_035.sh', 'tools/make_release_zip.py', 'tools/pack_asset_report.py', 'tools/pack_strings199.py', 'tools/atlas_pack_check1816.py',
            'tools/nomnom_schema_check.py', 'tools/make_public_tree.py', 'tools/paint_out_marks1910.py', 'tools/pack_texture_diff1910.py',
-           'docs/publishing/HeritagePairs.json', 'docs/publishing/pack_asset_report_1.9.18.txt',      # the current release's report only
+           'docs/publishing/HeritagePairs.json', 'docs/publishing/pack_asset_report_2.0.0.txt',      # the current release's report only
            'docs/publishing/RELEASE_NOTES_*.md', 'docs/publishing/HOW_TO_RELEASE.md']
 EXCLUDE = ['*/__pycache__/*', '*.pyc', '*.blend1',
            # ship gate: an aircraft the user has not released yet is listed here by path pattern, one line per pattern group, each line
            # ending in the gate mark (GATE_MARK); those lines are dropped from the public copy of this file. History: the A6M2 Zero
-           # was excluded from 2026-11-18 until its release in 1.9.15, its modernised twin from 2026-11-28 until its release in 1.9.16.
+           # was excluded from 2026-11-18 until its release in 1.9.15, its modernised twin from 2026-11-28 until its release in 1.9.16,
+           # the Me 262 from 2026-12-04 and the FI-44 from 2026-12-13 until their release in 2.0.0.
 
            'blender/*/study/*',                      # study scripts that read the user's game export
            'assets/*/renders/*', 'assets/*/previews/*', 'assets/*/drafts/*',      # review renders and drafts: not needed to rebuild
@@ -154,8 +155,8 @@ def main():
     take = [f for f in select(tracked + EXTRA) if os.path.exists(os.path.join(REPO, f))]
     if src_only:
         take = [f for f in take if f.startswith('src/B25H.Instruments/') or f == 'tools/build_instruments.sh']
-    # 1.9.15 / 1.9.16: every file goes out as it is in the repository (the dev strips of the two Zeros are no longer applied: the released
-    # DLL is built from exactly this source)
+    # 1.9.15 / 1.9.16 / 2.0.0: every file goes out as it is in the repository (no dev strip is applied any more: the released DLL is built from
+    # exactly this source); only GATE_FILES lose their marked lines
     for f in take:
         dst = os.path.join(out, f)
         os.makedirs(os.path.dirname(dst), exist_ok=True)

@@ -1,0 +1,2764 @@
+{
+ "atlas_cover": 0.45122194290161133,
+ "mm_per_texel": 8.178503949078205,
+ "n_texels": 1892562,
+ "parts": [
+  "aileron_L",
+  "aileron_R",
+  "airbrake_L",
+  "airbrake_R",
+  "door_main_L",
+  "door_main_R",
+  "door_nose",
+  "flap_in_L",
+  "flap_in_R",
+  "flap_out_L",
+  "flap_out_R",
+  "fus_nose",
+  "fus_rear",
+  "fus_tail",
+  "gear_main_L_leg",
+  "gear_main_R_leg",
+  "irm_rack_L",
+  "irm_rack_R",
+  "nacelle_L",
+  "nacelle_R",
+  "pack57_collar",
+  "port_plugs",
+  "port_plugs~sleeves",
+  "root",
+  "rudder",
+  "sensor_window",
+  "slat_in_L",
+  "slat_in_R",
+  "slat_out1_L",
+  "slat_out1_R",
+  "slat_out2_L",
+  "slat_out2_R",
+  "stab_L_visible",
+  "stab_R_visible",
+  "stab_boss_L",
+  "stab_boss_R",
+  "wing_inner_L",
+  "wing_inner_R",
+  "wing_outer_L",
+  "wing_outer_R",
+  "wing_tip_L",
+  "wing_tip_R"
+ ],
+ "overlap": {
+  "texels": 1892562,
+  "overlap": 0
+ },
+ "group_texels": {
+  "fus": 556777,
+  "wing": 678426,
+  "flap": 72197,
+  "aileron": 44367,
+  "slat": 81810,
+  "rudder": 28618,
+  "stab": 108255,
+  "nac": 288446,
+  "door": 50234,
+  "leg": 21364,
+  "rack": 123555,
+  "sleeve": 2884,
+  "hinge": 282653,
+  "airbrake": 5427,
+  "root_part": 272379,
+  "fin": 65505,
+  "under_part": 195153
+ },
+ "schemes": {
+  "pala_matteblack": {
+   "marks": {
+    "antiglare": 12146,
+    "dielectric": 541,
+    "dielectric_belly": 876,
+    "lip": 3960,
+    "emblem_wing_top_L": 4101,
+    "emblem_wing_under_L": 4123,
+    "emblem_wing_top_R": 4117,
+    "emblem_wing_under_R": 4115,
+    "emblem_fus_L": 7122,
+    "emblem_fus_R": 6878,
+    "serial_L": 496,
+    "serial_box": 991,
+    "serial_R": 500,
+    "no_step": 590,
+    "rescue_tri": 198,
+    "rescue_tri_fill": 72,
+    "rescue_tri_mark": 39,
+    "rescue": 131,
+    "chevrons": 1318,
+    "heat_tint": 13235
+   },
+   "hinge_ink": {
+    "emblem_wing_L": 0,
+    "emblem_wing_R": 0,
+    "serial": 0
+   },
+   "mark_texels": 44056,
+   "under_share": 0.0,
+   "seam": {
+    "pairs": 5165,
+    "jumps": 0,
+    "same_pairs": 805,
+    "same_jumps": 0,
+    "breaks": {
+     "wing_outer_R|wing_tip_R": [
+      41,
+      0
+     ],
+     "slat_out2_R|wing_outer_R": [
+      365,
+      0
+     ],
+     "slat_out1_R|wing_outer_R": [
+      306,
+      0
+     ],
+     "slat_out1_R|slat_out2_R": [
+      2,
+      0
+     ],
+     "slat_out1_L|wing_outer_L": [
+      291,
+      0
+     ],
+     "aileron_L|wing_outer_L": [
+      1,
+      0
+     ],
+     "wing_inner_L|wing_outer_L": [
+      109,
+      0
+     ],
+     "fus_tail|stab_boss_R": [
+      717,
+      0
+     ],
+     "wing_inner_R|wing_outer_R": [
+      106,
+      0
+     ],
+     "nacelle_L|wing_inner_L": [
+      11,
+      0
+     ],
+     "slat_in_R|wing_inner_R": [
+      203,
+      0
+     ],
+     "airbrake_R|fus_rear": [
+      357,
+      0
+     ],
+     "airbrake_L|fus_rear": [
+      401,
+      0
+     ],
+     "fus_nose|port_plugs": [
+      403,
+      0
+     ],
+     "fus_rear|fus_tail": [
+      50,
+      0
+     ],
+     "fus_nose|root": [
+      73,
+      0
+     ],
+     "fus_rear|root": [
+      210,
+      0
+     ],
+     "port_plugs|port_plugs~sleeves": [
+      21,
+      0
+     ],
+     "door_main_L|root": [
+      4,
+      0
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      17,
+      0
+     ],
+     "root|wing_inner_R": [
+      121,
+      0
+     ],
+     "root|wing_inner_L": [
+      77,
+      0
+     ],
+     "flap_in_L|wing_inner_L": [
+      1,
+      0
+     ],
+     "door_main_R|root": [
+      3,
+      0
+     ],
+     "fus_tail|stab_boss_L": [
+      679,
+      0
+     ],
+     "slat_in_L|wing_inner_L": [
+      186,
+      0
+     ],
+     "flap_in_R|wing_inner_R": [
+      3,
+      0
+     ],
+     "nacelle_R|wing_inner_R": [
+      9,
+      0
+     ],
+     "slat_out2_L|wing_outer_L": [
+      364,
+      0
+     ],
+     "slat_out1_L|slat_out2_L": [
+      2,
+      0
+     ],
+     "wing_outer_L|wing_tip_L": [
+      32,
+      0
+     ]
+    },
+    "where": {},
+    "frame_jumps": 0,
+    "frame_jumps_doors": 0,
+    "frame_breaks": {}
+   },
+   "mean_rgb": [
+    0.11361612379550934,
+    0.11050523817539215,
+    0.11038612574338913
+   ],
+   "colors": [
+    {
+     "color": "#202020FF",
+     "count": 1819821
+    },
+    {
+     "color": "#101010FF",
+     "count": 41601
+    },
+    {
+     "color": "#303030FF",
+     "count": 6686
+    },
+    {
+     "color": "#800000FF",
+     "count": 3825
+    },
+    {
+     "color": "#900000FF",
+     "count": 3008
+    }
+   ]
+  },
+  "pala_desertsplinter": {
+   "marks": {
+    "antiglare": 12146,
+    "dielectric": 541,
+    "dielectric_belly": 876,
+    "lip": 3960,
+    "emblem_wing_top_L": 4101,
+    "emblem_wing_under_L": 4123,
+    "emblem_wing_top_R": 4117,
+    "emblem_wing_under_R": 4115,
+    "emblem_fus_L": 7122,
+    "emblem_fus_R": 6878,
+    "serial_L": 496,
+    "serial_box": 991,
+    "serial_R": 500,
+    "no_step": 590,
+    "rescue_tri": 198,
+    "rescue_tri_fill": 72,
+    "rescue_tri_mark": 39,
+    "rescue": 131,
+    "chevrons": 1318,
+    "heat_tint": 13235
+   },
+   "hinge_ink": {
+    "emblem_wing_L": 0,
+    "emblem_wing_R": 0,
+    "serial": 0
+   },
+   "mark_texels": 44056,
+   "under_share": 0.4666969959240437,
+   "seam": {
+    "pairs": 5165,
+    "jumps": 65,
+    "same_pairs": 805,
+    "same_jumps": 2,
+    "breaks": {
+     "wing_outer_R|wing_tip_R": [
+      41,
+      1
+     ],
+     "slat_out2_R|wing_outer_R": [
+      365,
+      3
+     ],
+     "slat_out1_R|wing_outer_R": [
+      306,
+      4
+     ],
+     "slat_out1_R|slat_out2_R": [
+      2,
+      0
+     ],
+     "slat_out1_L|wing_outer_L": [
+      291,
+      6
+     ],
+     "aileron_L|wing_outer_L": [
+      1,
+      0
+     ],
+     "wing_inner_L|wing_outer_L": [
+      109,
+      2
+     ],
+     "fus_tail|stab_boss_R": [
+      717,
+      8
+     ],
+     "wing_inner_R|wing_outer_R": [
+      106,
+      0
+     ],
+     "nacelle_L|wing_inner_L": [
+      11,
+      0
+     ],
+     "slat_in_R|wing_inner_R": [
+      203,
+      5
+     ],
+     "airbrake_R|fus_rear": [
+      357,
+      9
+     ],
+     "airbrake_L|fus_rear": [
+      401,
+      2
+     ],
+     "fus_nose|port_plugs": [
+      403,
+      4
+     ],
+     "fus_rear|fus_tail": [
+      50,
+      0
+     ],
+     "fus_nose|root": [
+      73,
+      0
+     ],
+     "fus_rear|root": [
+      210,
+      2
+     ],
+     "port_plugs|port_plugs~sleeves": [
+      21,
+      0
+     ],
+     "door_main_L|root": [
+      4,
+      0
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      17,
+      0
+     ],
+     "root|wing_inner_R": [
+      121,
+      0
+     ],
+     "root|wing_inner_L": [
+      77,
+      1
+     ],
+     "flap_in_L|wing_inner_L": [
+      1,
+      0
+     ],
+     "door_main_R|root": [
+      3,
+      0
+     ],
+     "fus_tail|stab_boss_L": [
+      679,
+      6
+     ],
+     "slat_in_L|wing_inner_L": [
+      186,
+      6
+     ],
+     "flap_in_R|wing_inner_R": [
+      3,
+      0
+     ],
+     "nacelle_R|wing_inner_R": [
+      9,
+      0
+     ],
+     "slat_out2_L|wing_outer_L": [
+      364,
+      6
+     ],
+     "slat_out1_L|slat_out2_L": [
+      2,
+      0
+     ],
+     "wing_outer_L|wing_tip_L": [
+      32,
+      0
+     ]
+    },
+    "where": {
+     "slat_out2_R|wing_outer_R": [
+      [
+       5.664,
+       -0.591,
+       0.216
+      ],
+      [
+       5.679,
+       -0.592,
+       0.217
+      ],
+      [
+       5.566,
+       -0.543,
+       0.205
+      ]
+     ],
+     "wing_outer_R|wing_tip_R": [
+      [
+       5.898,
+       -1.066,
+       0.23
+      ]
+     ],
+     "slat_out1_R|wing_outer_R": [
+      [
+       3.856,
+       -0.028,
+       0.053
+      ],
+      [
+       2.933,
+       0.307,
+       -0.043
+      ],
+      [
+       2.924,
+       0.303,
+       -0.042
+      ],
+      [
+       3.869,
+       0.009,
+       0.048
+      ]
+     ],
+     "slat_out1_L|wing_outer_L": [
+      [
+       -3.772,
+       0.023,
+       0.041
+      ],
+      [
+       -3.789,
+       0.025,
+       0.042
+      ],
+      [
+       -3.782,
+       0.028,
+       0.041
+      ],
+      [
+       -3.774,
+       -0.019,
+       0.048
+      ],
+      [
+       -3.93,
+       -0.045,
+       0.059
+      ],
+      [
+       -3.96,
+       -0.006,
+       0.053
+      ]
+     ],
+     "wing_inner_L|wing_outer_L": [
+      [
+       -2.652,
+       -0.614,
+       -0.093
+      ],
+      [
+       -2.652,
+       0.325,
+       -0.064
+      ]
+     ],
+     "fus_tail|stab_boss_R": [
+      [
+       0.042,
+       -5.783,
+       0.533
+      ],
+      [
+       0.102,
+       -4.696,
+       0.57
+      ],
+      [
+       0.101,
+       -4.694,
+       0.563
+      ],
+      [
+       0.1,
+       -5.274,
+       0.536
+      ],
+      [
+       0.117,
+       -5.104,
+       0.792
+      ],
+      [
+       0.117,
+       -5.096,
+       0.777
+      ]
+     ],
+     "slat_in_R|wing_inner_R": [
+      [
+       1.611,
+       0.809,
+       -0.204
+      ],
+      [
+       1.687,
+       0.816,
+       -0.24
+      ],
+      [
+       1.278,
+       0.917,
+       -0.238
+      ],
+      [
+       1.177,
+       0.821,
+       -0.205
+      ],
+      [
+       1.111,
+       0.843,
+       -0.212
+      ]
+     ],
+     "airbrake_R|fus_rear": [
+      [
+       0.45,
+       -3.596,
+       0.01
+      ],
+      [
+       0.452,
+       -3.597,
+       0.002
+      ],
+      [
+       0.408,
+       -3.617,
+       0.153
+      ],
+      [
+       0.439,
+       -3.598,
+       0.065
+      ],
+      [
+       0.428,
+       -3.609,
+       0.097
+      ],
+      [
+       0.475,
+       -3.339,
+       0.091
+      ]
+     ],
+     "fus_rear|root": [
+      [
+       -0.699,
+       -2.001,
+       -0.03
+      ],
+      [
+       -0.02,
+       -2.002,
+       0.637
+      ]
+     ],
+     "fus_nose|port_plugs": [
+      [
+       -0.236,
+       2.928,
+       0.325
+      ],
+      [
+       0.19,
+       3.143,
+       0.302
+      ],
+      [
+       0.368,
+       2.943,
+       0.199
+      ],
+      [
+       0.209,
+       2.994,
+       0.326
+      ]
+     ],
+     "fus_tail|stab_boss_L": [
+      [
+       -0.09,
+       -4.591,
+       0.632
+      ],
+      [
+       -0.071,
+       -4.542,
+       0.842
+      ],
+      [
+       -0.104,
+       -4.764,
+       0.572
+      ],
+      [
+       -0.106,
+       -5.039,
+       0.534
+      ],
+      [
+       -0.104,
+       -4.756,
+       0.587
+      ],
+      [
+       -0.107,
+       -5.078,
+       0.558
+      ]
+     ],
+     "root|wing_inner_L": [
+      [
+       -0.902,
+       1.04,
+       -0.286
+      ]
+     ],
+     "airbrake_L|fus_rear": [
+      [
+       -0.403,
+       -3.665,
+       0.145
+      ],
+      [
+       -0.416,
+       -3.685,
+       0.093
+      ]
+     ],
+     "slat_in_L|wing_inner_L": [
+      [
+       -1.337,
+       0.752,
+       -0.191
+      ],
+      [
+       -1.517,
+       0.728,
+       -0.179
+      ],
+      [
+       -1.509,
+       0.728,
+       -0.179
+      ],
+      [
+       -1.532,
+       0.728,
+       -0.179
+      ],
+      [
+       -1.61,
+       0.68,
+       -0.167
+      ],
+      [
+       -1.694,
+       0.547,
+       -0.144
+      ]
+     ],
+     "slat_out2_L|wing_outer_L": [
+      [
+       -4.391,
+       -0.149,
+       0.091
+      ],
+      [
+       -5.182,
+       -0.412,
+       0.168
+      ],
+      [
+       -4.89,
+       -0.348,
+       0.144
+      ],
+      [
+       -5.211,
+       -0.36,
+       0.157
+      ],
+      [
+       -5.136,
+       -0.393,
+       0.163
+      ],
+      [
+       -5.165,
+       -0.34,
+       0.151
+      ]
+     ]
+    },
+    "frame_jumps": 0,
+    "frame_jumps_doors": 0,
+    "frame_breaks": {}
+   },
+   "mean_rgb": [
+    0.46244126558303833,
+    0.4317321181297302,
+    0.4060438573360443
+   ],
+   "colors": [
+    {
+     "color": "#707070FF",
+     "count": 793599
+    },
+    {
+     "color": "#908070FF",
+     "count": 428538
+    },
+    {
+     "color": "#504030FF",
+     "count": 237365
+    },
+    {
+     "color": "#606060FF",
+     "count": 148189
+    },
+    {
+     "color": "#604030FF",
+     "count": 95562
+    }
+   ]
+  },
+  "pala_desertdigital": {
+   "marks": {
+    "antiglare": 12146,
+    "dielectric": 541,
+    "dielectric_belly": 876,
+    "lip": 3960,
+    "emblem_wing_top_L": 4101,
+    "emblem_wing_under_L": 4123,
+    "emblem_wing_top_R": 4117,
+    "emblem_wing_under_R": 4115,
+    "emblem_fus_L": 7122,
+    "emblem_fus_R": 6878,
+    "serial_L": 496,
+    "serial_box": 991,
+    "serial_R": 500,
+    "no_step": 590,
+    "rescue_tri": 198,
+    "rescue_tri_fill": 72,
+    "rescue_tri_mark": 39,
+    "rescue": 131,
+    "chevrons": 1318,
+    "heat_tint": 13235
+   },
+   "hinge_ink": {
+    "emblem_wing_L": 0,
+    "emblem_wing_R": 0,
+    "serial": 0
+   },
+   "mark_texels": 44056,
+   "under_share": 0.4666969959240437,
+   "seam": {
+    "pairs": 5165,
+    "jumps": 17,
+    "same_pairs": 805,
+    "same_jumps": 1,
+    "breaks": {
+     "wing_outer_R|wing_tip_R": [
+      41,
+      0
+     ],
+     "slat_out2_R|wing_outer_R": [
+      365,
+      1
+     ],
+     "slat_out1_R|wing_outer_R": [
+      306,
+      0
+     ],
+     "slat_out1_R|slat_out2_R": [
+      2,
+      0
+     ],
+     "slat_out1_L|wing_outer_L": [
+      291,
+      6
+     ],
+     "aileron_L|wing_outer_L": [
+      1,
+      0
+     ],
+     "wing_inner_L|wing_outer_L": [
+      109,
+      0
+     ],
+     "fus_tail|stab_boss_R": [
+      717,
+      1
+     ],
+     "wing_inner_R|wing_outer_R": [
+      106,
+      0
+     ],
+     "nacelle_L|wing_inner_L": [
+      11,
+      0
+     ],
+     "slat_in_R|wing_inner_R": [
+      203,
+      0
+     ],
+     "airbrake_R|fus_rear": [
+      357,
+      1
+     ],
+     "airbrake_L|fus_rear": [
+      401,
+      4
+     ],
+     "fus_nose|port_plugs": [
+      403,
+      0
+     ],
+     "fus_rear|fus_tail": [
+      50,
+      0
+     ],
+     "fus_nose|root": [
+      73,
+      0
+     ],
+     "fus_rear|root": [
+      210,
+      0
+     ],
+     "port_plugs|port_plugs~sleeves": [
+      21,
+      0
+     ],
+     "door_main_L|root": [
+      4,
+      0
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      17,
+      0
+     ],
+     "root|wing_inner_R": [
+      121,
+      0
+     ],
+     "root|wing_inner_L": [
+      77,
+      0
+     ],
+     "flap_in_L|wing_inner_L": [
+      1,
+      0
+     ],
+     "door_main_R|root": [
+      3,
+      0
+     ],
+     "fus_tail|stab_boss_L": [
+      679,
+      1
+     ],
+     "slat_in_L|wing_inner_L": [
+      186,
+      1
+     ],
+     "flap_in_R|wing_inner_R": [
+      3,
+      0
+     ],
+     "nacelle_R|wing_inner_R": [
+      9,
+      0
+     ],
+     "slat_out2_L|wing_outer_L": [
+      364,
+      2
+     ],
+     "slat_out1_L|slat_out2_L": [
+      2,
+      0
+     ],
+     "wing_outer_L|wing_tip_L": [
+      32,
+      0
+     ]
+    },
+    "where": {
+     "slat_out2_R|wing_outer_R": [
+      [
+       5.301,
+       -0.372,
+       0.157
+      ]
+     ],
+     "slat_out1_L|wing_outer_L": [
+      [
+       -3.908,
+       0.035,
+       0.042
+      ],
+      [
+       -3.772,
+       0.023,
+       0.041
+      ],
+      [
+       -3.789,
+       0.025,
+       0.042
+      ],
+      [
+       -3.782,
+       0.028,
+       0.041
+      ],
+      [
+       -4.154,
+       -0.135,
+       0.083
+      ],
+      [
+       -4.199,
+       -0.125,
+       0.084
+      ]
+     ],
+     "fus_tail|stab_boss_R": [
+      [
+       0.078,
+       -5.721,
+       0.509
+      ]
+     ],
+     "airbrake_R|fus_rear": [
+      [
+       0.397,
+       -3.621,
+       0.177
+      ]
+     ],
+     "fus_tail|stab_boss_L": [
+      [
+       -0.103,
+       -4.764,
+       0.548
+      ]
+     ],
+     "airbrake_L|fus_rear": [
+      [
+       -0.439,
+       -3.66,
+       0.008
+      ],
+      [
+       -0.438,
+       -3.668,
+       0.0
+      ],
+      [
+       -0.439,
+       -3.652,
+       0.015
+      ],
+      [
+       -0.44,
+       -3.652,
+       0.007
+      ]
+     ],
+     "slat_in_L|wing_inner_L": [
+      [
+       -1.499,
+       0.602,
+       -0.162
+      ]
+     ],
+     "slat_out2_L|wing_outer_L": [
+      [
+       -5.51,
+       -0.511,
+       0.198
+      ],
+      [
+       -5.517,
+       -0.511,
+       0.199
+      ]
+     ]
+    },
+    "frame_jumps": 0,
+    "frame_jumps_doors": 0,
+    "frame_breaks": {}
+   },
+   "mean_rgb": [
+    0.48871663212776184,
+    0.4520121216773987,
+    0.41258686780929565
+   ],
+   "colors": [
+    {
+     "color": "#707070FF",
+     "count": 794210
+    },
+    {
+     "color": "#908070FF",
+     "count": 273413
+    },
+    {
+     "color": "#807060FF",
+     "count": 195395
+    },
+    {
+     "color": "#806060FF",
+     "count": 144001
+    },
+    {
+     "color": "#907060FF",
+     "count": 98878
+    }
+   ]
+  },
+  "pala_navysplinter": {
+   "marks": {
+    "antiglare": 12146,
+    "dielectric": 541,
+    "dielectric_belly": 876,
+    "lip": 3960,
+    "emblem_wing_top_L": 4101,
+    "emblem_wing_under_L": 4123,
+    "emblem_wing_top_R": 4117,
+    "emblem_wing_under_R": 4115,
+    "emblem_fus_L": 7122,
+    "emblem_fus_R": 6878,
+    "serial_L": 496,
+    "serial_box": 991,
+    "serial_R": 500,
+    "no_step": 590,
+    "rescue_tri": 198,
+    "rescue_tri_fill": 72,
+    "rescue_tri_mark": 39,
+    "rescue": 131,
+    "chevrons": 1318,
+    "heat_tint": 13235
+   },
+   "hinge_ink": {
+    "emblem_wing_L": 0,
+    "emblem_wing_R": 0,
+    "serial": 0
+   },
+   "mark_texels": 44056,
+   "under_share": 0.0,
+   "seam": {
+    "pairs": 5165,
+    "jumps": 54,
+    "same_pairs": 805,
+    "same_jumps": 4,
+    "breaks": {
+     "wing_outer_R|wing_tip_R": [
+      41,
+      0
+     ],
+     "slat_out2_R|wing_outer_R": [
+      365,
+      3
+     ],
+     "slat_out1_R|wing_outer_R": [
+      306,
+      6
+     ],
+     "slat_out1_R|slat_out2_R": [
+      2,
+      0
+     ],
+     "slat_out1_L|wing_outer_L": [
+      291,
+      0
+     ],
+     "aileron_L|wing_outer_L": [
+      1,
+      0
+     ],
+     "wing_inner_L|wing_outer_L": [
+      109,
+      1
+     ],
+     "fus_tail|stab_boss_R": [
+      717,
+      1
+     ],
+     "wing_inner_R|wing_outer_R": [
+      106,
+      0
+     ],
+     "nacelle_L|wing_inner_L": [
+      11,
+      0
+     ],
+     "slat_in_R|wing_inner_R": [
+      203,
+      0
+     ],
+     "airbrake_R|fus_rear": [
+      357,
+      23
+     ],
+     "airbrake_L|fus_rear": [
+      401,
+      0
+     ],
+     "fus_nose|port_plugs": [
+      403,
+      0
+     ],
+     "fus_rear|fus_tail": [
+      50,
+      0
+     ],
+     "fus_nose|root": [
+      73,
+      0
+     ],
+     "fus_rear|root": [
+      210,
+      0
+     ],
+     "port_plugs|port_plugs~sleeves": [
+      21,
+      0
+     ],
+     "door_main_L|root": [
+      4,
+      4
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      17,
+      0
+     ],
+     "root|wing_inner_R": [
+      121,
+      0
+     ],
+     "root|wing_inner_L": [
+      77,
+      0
+     ],
+     "flap_in_L|wing_inner_L": [
+      1,
+      0
+     ],
+     "door_main_R|root": [
+      3,
+      3
+     ],
+     "fus_tail|stab_boss_L": [
+      679,
+      5
+     ],
+     "slat_in_L|wing_inner_L": [
+      186,
+      4
+     ],
+     "flap_in_R|wing_inner_R": [
+      3,
+      0
+     ],
+     "nacelle_R|wing_inner_R": [
+      9,
+      0
+     ],
+     "slat_out2_L|wing_outer_L": [
+      364,
+      4
+     ],
+     "slat_out1_L|slat_out2_L": [
+      2,
+      0
+     ],
+     "wing_outer_L|wing_tip_L": [
+      32,
+      0
+     ]
+    },
+    "where": {
+     "slat_out2_R|wing_outer_R": [
+      [
+       5.754,
+       -0.514,
+       0.185
+      ],
+      [
+       4.809,
+       -0.338,
+       0.138
+      ],
+      [
+       4.705,
+       -0.167,
+       0.077
+      ]
+     ],
+     "slat_out1_R|wing_outer_R": [
+      [
+       4.211,
+       -0.12,
+       0.084
+      ],
+      [
+       4.19,
+       -0.064,
+       0.072
+      ],
+      [
+       4.175,
+       -0.013,
+       0.052
+      ],
+      [
+       3.516,
+       0.133,
+       0.011
+      ],
+      [
+       3.768,
+       0.05,
+       0.036
+      ],
+      [
+       4.197,
+       -0.021,
+       -0.001
+      ]
+     ],
+     "fus_tail|stab_boss_R": [
+      [
+       0.049,
+       -5.78,
+       0.705
+      ]
+     ],
+     "airbrake_R|fus_rear": [
+      [
+       0.445,
+       -3.593,
+       0.041
+      ],
+      [
+       0.499,
+       -3.325,
+       0.019
+      ],
+      [
+       0.426,
+       -3.541,
+       0.139
+      ],
+      [
+       0.444,
+       -3.575,
+       0.063
+      ],
+      [
+       0.445,
+       -3.584,
+       0.048
+      ],
+      [
+       0.446,
+       -3.303,
+       0.174
+      ]
+     ],
+     "door_main_L|root": [
+      [
+       -0.774,
+       -0.141,
+       -0.488
+      ],
+      [
+       -0.665,
+       0.031,
+       -0.507
+      ],
+      [
+       -0.492,
+       0.131,
+       -0.534
+      ],
+      [
+       -0.007,
+       0.147,
+       -0.56
+      ]
+     ],
+     "door_main_R|root": [
+      [
+       0.008,
+       0.147,
+       -0.56
+      ],
+      [
+       0.772,
+       -0.138,
+       -0.488
+      ],
+      [
+       0.751,
+       -0.429,
+       -0.475
+      ]
+     ],
+     "fus_tail|stab_boss_L": [
+      [
+       -0.105,
+       -4.803,
+       0.564
+      ],
+      [
+       -0.097,
+       -5.32,
+       0.543
+      ],
+      [
+       -0.097,
+       -5.32,
+       0.536
+      ],
+      [
+       -0.052,
+       -5.782,
+       0.572
+      ],
+      [
+       -0.052,
+       -5.782,
+       0.548
+      ]
+     ],
+     "slat_in_L|wing_inner_L": [
+      [
+       -1.214,
+       0.92,
+       -0.348
+      ],
+      [
+       -1.314,
+       0.905,
+       -0.239
+      ],
+      [
+       -1.543,
+       0.83,
+       -0.213
+      ],
+      [
+       -1.543,
+       0.829,
+       -0.213
+      ]
+     ],
+     "wing_inner_L|wing_outer_L": [
+      [
+       -2.651,
+       0.033,
+       -0.251
+      ]
+     ],
+     "slat_out2_L|wing_outer_L": [
+      [
+       -4.553,
+       -0.257,
+       0.114
+      ],
+      [
+       -5.493,
+       -0.439,
+       0.181
+      ],
+      [
+       -5.449,
+       -0.49,
+       0.192
+      ],
+      [
+       -5.496,
+       -0.453,
+       0.144
+      ]
+     ]
+    },
+    "frame_jumps": 0,
+    "frame_jumps_doors": 7,
+    "frame_breaks": {
+     "door_main_L|root": [
+      4,
+      4
+     ],
+     "door_main_R|root": [
+      3,
+      3
+     ]
+    }
+   },
+   "mean_rgb": [
+    0.3580831289291382,
+    0.38169941306114197,
+    0.38787928223609924
+   ],
+   "colors": [
+    {
+     "color": "#505050FF",
+     "count": 646199
+    },
+    {
+     "color": "#304040FF",
+     "count": 575724
+    },
+    {
+     "color": "#808080FF",
+     "count": 575430
+    },
+    {
+     "color": "#202020FF",
+     "count": 17188
+    },
+    {
+     "color": "#707070FF",
+     "count": 12557
+    }
+   ]
+  },
+  "bdf_graycamo": {
+   "marks": {
+    "antiglare": 12146,
+    "dielectric": 541,
+    "dielectric_belly": 876,
+    "lip": 3960,
+    "emblem_wing_top_L": 4111,
+    "emblem_wing_under_L": 4114,
+    "emblem_wing_top_R": 4100,
+    "emblem_wing_under_R": 4120,
+    "emblem_fus_L": 7298,
+    "emblem_fus_R": 6865,
+    "serial_L": 510,
+    "serial_box": 991,
+    "serial_R": 512,
+    "no_step": 590,
+    "rescue_tri": 198,
+    "rescue_tri_fill": 72,
+    "rescue_tri_mark": 39,
+    "rescue": 131,
+    "chevrons": 1318,
+    "heat_tint": 13235
+   },
+   "hinge_ink": {
+    "emblem_wing_L": 0,
+    "emblem_wing_R": 0,
+    "serial": 0
+   },
+   "mark_texels": 39531,
+   "under_share": 0.0,
+   "seam": {
+    "pairs": 5165,
+    "jumps": 122,
+    "same_pairs": 805,
+    "same_jumps": 8,
+    "breaks": {
+     "wing_outer_R|wing_tip_R": [
+      41,
+      0
+     ],
+     "slat_out2_R|wing_outer_R": [
+      365,
+      17
+     ],
+     "slat_out1_R|wing_outer_R": [
+      306,
+      11
+     ],
+     "slat_out1_R|slat_out2_R": [
+      2,
+      0
+     ],
+     "slat_out1_L|wing_outer_L": [
+      291,
+      16
+     ],
+     "aileron_L|wing_outer_L": [
+      1,
+      0
+     ],
+     "wing_inner_L|wing_outer_L": [
+      109,
+      0
+     ],
+     "fus_tail|stab_boss_R": [
+      717,
+      7
+     ],
+     "wing_inner_R|wing_outer_R": [
+      106,
+      0
+     ],
+     "nacelle_L|wing_inner_L": [
+      11,
+      0
+     ],
+     "slat_in_R|wing_inner_R": [
+      203,
+      5
+     ],
+     "airbrake_R|fus_rear": [
+      357,
+      15
+     ],
+     "airbrake_L|fus_rear": [
+      401,
+      14
+     ],
+     "fus_nose|port_plugs": [
+      403,
+      4
+     ],
+     "fus_rear|fus_tail": [
+      50,
+      0
+     ],
+     "fus_nose|root": [
+      73,
+      1
+     ],
+     "fus_rear|root": [
+      210,
+      5
+     ],
+     "port_plugs|port_plugs~sleeves": [
+      21,
+      0
+     ],
+     "door_main_L|root": [
+      4,
+      0
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      17,
+      0
+     ],
+     "root|wing_inner_R": [
+      121,
+      2
+     ],
+     "root|wing_inner_L": [
+      77,
+      0
+     ],
+     "flap_in_L|wing_inner_L": [
+      1,
+      0
+     ],
+     "door_main_R|root": [
+      3,
+      0
+     ],
+     "fus_tail|stab_boss_L": [
+      679,
+      6
+     ],
+     "slat_in_L|wing_inner_L": [
+      186,
+      5
+     ],
+     "flap_in_R|wing_inner_R": [
+      3,
+      0
+     ],
+     "nacelle_R|wing_inner_R": [
+      9,
+      0
+     ],
+     "slat_out2_L|wing_outer_L": [
+      364,
+      14
+     ],
+     "slat_out1_L|slat_out2_L": [
+      2,
+      0
+     ],
+     "wing_outer_L|wing_tip_L": [
+      32,
+      0
+     ]
+    },
+    "where": {
+     "slat_out2_R|wing_outer_R": [
+      [
+       5.602,
+       -0.499,
+       0.199
+      ],
+      [
+       5.673,
+       -0.497,
+       0.199
+      ],
+      [
+       5.681,
+       -0.498,
+       0.199
+      ],
+      [
+       5.554,
+       -0.503,
+       0.199
+      ],
+      [
+       5.547,
+       -0.502,
+       0.199
+      ],
+      [
+       5.522,
+       -0.516,
+       0.199
+      ]
+     ],
+     "slat_out1_R|wing_outer_R": [
+      [
+       4.249,
+       -0.108,
+       0.083
+      ],
+      [
+       4.154,
+       -0.143,
+       0.084
+      ],
+      [
+       4.184,
+       -0.128,
+       0.084
+      ],
+      [
+       4.137,
+       -0.145,
+       0.083
+      ],
+      [
+       4.145,
+       -0.148,
+       0.084
+      ],
+      [
+       3.263,
+       0.277,
+       -0.11
+      ]
+     ],
+     "slat_out1_L|wing_outer_L": [
+      [
+       -3.908,
+       0.035,
+       0.042
+      ],
+      [
+       -3.841,
+       0.033,
+       0.042
+      ],
+      [
+       -3.802,
+       0.108,
+       0.015
+      ],
+      [
+       -3.816,
+       0.033,
+       0.041
+      ],
+      [
+       -3.824,
+       0.03,
+       0.042
+      ],
+      [
+       -3.772,
+       0.023,
+       0.041
+      ]
+     ],
+     "fus_tail|stab_boss_R": [
+      [
+       0.042,
+       -5.8,
+       1.002
+      ],
+      [
+       0.042,
+       -5.782,
+       0.603
+      ],
+      [
+       0.042,
+       -5.782,
+       0.611
+      ],
+      [
+       0.065,
+       -5.782,
+       0.603
+      ],
+      [
+       0.049,
+       -5.782,
+       0.603
+      ],
+      [
+       0.037,
+       -4.559,
+       0.936
+      ]
+     ],
+     "slat_in_R|wing_inner_R": [
+      [
+       1.663,
+       0.792,
+       -0.199
+      ],
+      [
+       1.67,
+       0.789,
+       -0.198
+      ],
+      [
+       1.584,
+       0.802,
+       -0.198
+      ],
+      [
+       1.623,
+       0.797,
+       -0.198
+      ],
+      [
+       1.498,
+       0.725,
+       -0.175
+      ]
+     ],
+     "airbrake_R|fus_rear": [
+      [
+       0.439,
+       -3.65,
+       0.014
+      ],
+      [
+       0.441,
+       -3.642,
+       0.014
+      ],
+      [
+       0.469,
+       -3.478,
+       0.031
+      ],
+      [
+       0.439,
+       -3.615,
+       0.051
+      ],
+      [
+       0.474,
+       -3.482,
+       0.0
+      ],
+      [
+       0.439,
+       -3.598,
+       0.065
+      ]
+     ],
+     "airbrake_L|fus_rear": [
+      [
+       -0.468,
+       -3.54,
+       -0.042
+      ],
+      [
+       -0.438,
+       -3.686,
+       -0.07
+      ],
+      [
+       -0.439,
+       -3.686,
+       -0.062
+      ],
+      [
+       -0.438,
+       -3.686,
+       -0.047
+      ],
+      [
+       -0.517,
+       -3.303,
+       -0.073
+      ],
+      [
+       -0.516,
+       -3.302,
+       -0.065
+      ]
+     ],
+     "fus_rear|root": [
+      [
+       -0.715,
+       -2.001,
+       -0.106
+      ],
+      [
+       0.625,
+       -1.996,
+       0.145
+      ],
+      [
+       -0.62,
+       -1.999,
+       0.154
+      ],
+      [
+       -0.624,
+       -1.999,
+       0.146
+      ],
+      [
+       0.415,
+       -1.993,
+       -0.437
+      ]
+     ],
+     "fus_nose|port_plugs": [
+      [
+       -0.211,
+       2.952,
+       0.334
+      ],
+      [
+       -0.247,
+       2.882,
+       0.329
+      ],
+      [
+       0.177,
+       2.916,
+       0.361
+      ],
+      [
+       0.394,
+       2.923,
+       0.171
+      ]
+     ],
+     "root|wing_inner_R": [
+      [
+       0.9,
+       0.481,
+       -0.2
+      ],
+      [
+       0.902,
+       -0.606,
+       -0.267
+      ]
+     ],
+     "fus_tail|stab_boss_L": [
+      [
+       -0.091,
+       -4.598,
+       0.664
+      ],
+      [
+       -0.1,
+       -4.717,
+       0.547
+      ],
+      [
+       -0.1,
+       -4.717,
+       0.555
+      ],
+      [
+       -0.092,
+       -4.606,
+       0.601
+      ],
+      [
+       -0.091,
+       -4.598,
+       0.609
+      ],
+      [
+       -0.037,
+       -5.792,
+       0.924
+      ]
+     ],
+     "fus_nose|root": [
+      [
+       -0.729,
+       1.449,
+       -0.4
+      ]
+     ],
+     "slat_in_L|wing_inner_L": [
+      [
+       -1.131,
+       0.997,
+       -0.307
+      ],
+      [
+       -1.198,
+       0.822,
+       -0.209
+      ],
+      [
+       -1.244,
+       0.799,
+       -0.203
+      ],
+      [
+       -1.641,
+       0.688,
+       -0.167
+      ],
+      [
+       -1.735,
+       0.672,
+       -0.161
+      ]
+     ],
+     "slat_out2_L|wing_outer_L": [
+      [
+       -4.34,
+       -0.106,
+       0.078
+      ],
+      [
+       -4.333,
+       -0.105,
+       0.078
+      ],
+      [
+       -4.364,
+       -0.108,
+       0.079
+      ],
+      [
+       -4.663,
+       -0.258,
+       0.12
+      ],
+      [
+       -4.623,
+       -0.159,
+       0.047
+      ],
+      [
+       -4.837,
+       -0.242,
+       0.12
+      ]
+     ]
+    },
+    "frame_jumps": 0,
+    "frame_jumps_doors": 0,
+    "frame_breaks": {}
+   },
+   "mean_rgb": [
+    0.37964656949043274,
+    0.37653636932373047,
+    0.37962910532951355
+   ],
+   "colors": [
+    {
+     "color": "#707070FF",
+     "count": 719362
+    },
+    {
+     "color": "#606060FF",
+     "count": 404675
+    },
+    {
+     "color": "#303030FF",
+     "count": 248006
+    },
+    {
+     "color": "#405050FF",
+     "count": 222480
+    },
+    {
+     "color": "#505050FF",
+     "count": 91202
+    }
+   ]
+  },
+  "bdf_mattegray": {
+   "marks": {
+    "antiglare": 12146,
+    "dielectric": 541,
+    "dielectric_belly": 876,
+    "lip": 3960,
+    "emblem_wing_top_L": 4111,
+    "emblem_wing_under_L": 4114,
+    "emblem_wing_top_R": 4100,
+    "emblem_wing_under_R": 4120,
+    "emblem_fus_L": 7298,
+    "emblem_fus_R": 6865,
+    "serial_L": 510,
+    "serial_box": 991,
+    "serial_R": 512,
+    "no_step": 590,
+    "rescue_tri": 198,
+    "rescue_tri_fill": 72,
+    "rescue_tri_mark": 39,
+    "rescue": 131,
+    "chevrons": 1318,
+    "heat_tint": 13235
+   },
+   "hinge_ink": {
+    "emblem_wing_L": 0,
+    "emblem_wing_R": 0,
+    "serial": 0
+   },
+   "mark_texels": 39531,
+   "under_share": 0.0,
+   "seam": {
+    "pairs": 5165,
+    "jumps": 0,
+    "same_pairs": 805,
+    "same_jumps": 0,
+    "breaks": {
+     "wing_outer_R|wing_tip_R": [
+      41,
+      0
+     ],
+     "slat_out2_R|wing_outer_R": [
+      365,
+      0
+     ],
+     "slat_out1_R|wing_outer_R": [
+      306,
+      0
+     ],
+     "slat_out1_R|slat_out2_R": [
+      2,
+      0
+     ],
+     "slat_out1_L|wing_outer_L": [
+      291,
+      0
+     ],
+     "aileron_L|wing_outer_L": [
+      1,
+      0
+     ],
+     "wing_inner_L|wing_outer_L": [
+      109,
+      0
+     ],
+     "fus_tail|stab_boss_R": [
+      717,
+      0
+     ],
+     "wing_inner_R|wing_outer_R": [
+      106,
+      0
+     ],
+     "nacelle_L|wing_inner_L": [
+      11,
+      0
+     ],
+     "slat_in_R|wing_inner_R": [
+      203,
+      0
+     ],
+     "airbrake_R|fus_rear": [
+      357,
+      0
+     ],
+     "airbrake_L|fus_rear": [
+      401,
+      0
+     ],
+     "fus_nose|port_plugs": [
+      403,
+      0
+     ],
+     "fus_rear|fus_tail": [
+      50,
+      0
+     ],
+     "fus_nose|root": [
+      73,
+      0
+     ],
+     "fus_rear|root": [
+      210,
+      0
+     ],
+     "port_plugs|port_plugs~sleeves": [
+      21,
+      0
+     ],
+     "door_main_L|root": [
+      4,
+      0
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      17,
+      0
+     ],
+     "root|wing_inner_R": [
+      121,
+      0
+     ],
+     "root|wing_inner_L": [
+      77,
+      0
+     ],
+     "flap_in_L|wing_inner_L": [
+      1,
+      0
+     ],
+     "door_main_R|root": [
+      3,
+      0
+     ],
+     "fus_tail|stab_boss_L": [
+      679,
+      0
+     ],
+     "slat_in_L|wing_inner_L": [
+      186,
+      0
+     ],
+     "flap_in_R|wing_inner_R": [
+      3,
+      0
+     ],
+     "nacelle_R|wing_inner_R": [
+      9,
+      0
+     ],
+     "slat_out2_L|wing_outer_L": [
+      364,
+      0
+     ],
+     "slat_out1_L|slat_out2_L": [
+      2,
+      0
+     ],
+     "wing_outer_L|wing_tip_L": [
+      32,
+      0
+     ]
+    },
+    "where": {},
+    "frame_jumps": 0,
+    "frame_jumps_doors": 0,
+    "frame_breaks": {}
+   },
+   "mean_rgb": [
+    0.4843379855155945,
+    0.48159101605415344,
+    0.48095420002937317
+   ],
+   "colors": [
+    {
+     "color": "#707070FF",
+     "count": 1813724
+    },
+    {
+     "color": "#606060FF",
+     "count": 24551
+    },
+    {
+     "color": "#303030FF",
+     "count": 17377
+    },
+    {
+     "color": "#505050FF",
+     "count": 7197
+    },
+    {
+     "color": "#706060FF",
+     "count": 3068
+    }
+   ]
+  },
+  "bdf_temperate": {
+   "marks": {
+    "antiglare": 12146,
+    "dielectric": 541,
+    "dielectric_belly": 876,
+    "lip": 3960,
+    "emblem_wing_top_L": 4111,
+    "emblem_wing_under_L": 4114,
+    "emblem_wing_top_R": 4100,
+    "emblem_wing_under_R": 4120,
+    "emblem_fus_L": 7298,
+    "emblem_fus_R": 6865,
+    "serial_L": 510,
+    "serial_box": 991,
+    "serial_R": 512,
+    "no_step": 590,
+    "rescue_tri": 198,
+    "rescue_tri_fill": 72,
+    "rescue_tri_mark": 39,
+    "rescue": 131,
+    "chevrons": 1318,
+    "heat_tint": 13235
+   },
+   "hinge_ink": {
+    "emblem_wing_L": 0,
+    "emblem_wing_R": 0,
+    "serial": 0
+   },
+   "mark_texels": 39531,
+   "under_share": 0.0,
+   "seam": {
+    "pairs": 5165,
+    "jumps": 0,
+    "same_pairs": 805,
+    "same_jumps": 0,
+    "breaks": {
+     "wing_outer_R|wing_tip_R": [
+      41,
+      0
+     ],
+     "slat_out2_R|wing_outer_R": [
+      365,
+      0
+     ],
+     "slat_out1_R|wing_outer_R": [
+      306,
+      0
+     ],
+     "slat_out1_R|slat_out2_R": [
+      2,
+      0
+     ],
+     "slat_out1_L|wing_outer_L": [
+      291,
+      0
+     ],
+     "aileron_L|wing_outer_L": [
+      1,
+      0
+     ],
+     "wing_inner_L|wing_outer_L": [
+      109,
+      0
+     ],
+     "fus_tail|stab_boss_R": [
+      717,
+      0
+     ],
+     "wing_inner_R|wing_outer_R": [
+      106,
+      0
+     ],
+     "nacelle_L|wing_inner_L": [
+      11,
+      0
+     ],
+     "slat_in_R|wing_inner_R": [
+      203,
+      0
+     ],
+     "airbrake_R|fus_rear": [
+      357,
+      0
+     ],
+     "airbrake_L|fus_rear": [
+      401,
+      0
+     ],
+     "fus_nose|port_plugs": [
+      403,
+      0
+     ],
+     "fus_rear|fus_tail": [
+      50,
+      0
+     ],
+     "fus_nose|root": [
+      73,
+      0
+     ],
+     "fus_rear|root": [
+      210,
+      0
+     ],
+     "port_plugs|port_plugs~sleeves": [
+      21,
+      0
+     ],
+     "door_main_L|root": [
+      4,
+      0
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      17,
+      0
+     ],
+     "root|wing_inner_R": [
+      121,
+      0
+     ],
+     "root|wing_inner_L": [
+      77,
+      0
+     ],
+     "flap_in_L|wing_inner_L": [
+      1,
+      0
+     ],
+     "door_main_R|root": [
+      3,
+      0
+     ],
+     "fus_tail|stab_boss_L": [
+      679,
+      0
+     ],
+     "slat_in_L|wing_inner_L": [
+      186,
+      0
+     ],
+     "flap_in_R|wing_inner_R": [
+      3,
+      0
+     ],
+     "nacelle_R|wing_inner_R": [
+      9,
+      0
+     ],
+     "slat_out2_L|wing_outer_L": [
+      364,
+      0
+     ],
+     "slat_out1_L|slat_out2_L": [
+      2,
+      0
+     ],
+     "wing_outer_L|wing_tip_L": [
+      32,
+      0
+     ]
+    },
+    "where": {},
+    "frame_jumps": 0,
+    "frame_jumps_doors": 0,
+    "frame_breaks": {}
+   },
+   "mean_rgb": [
+    0.3797661364078522,
+    0.4084337651729584,
+    0.37360286712646484
+   ],
+   "colors": [
+    {
+     "color": "#708080FF",
+     "count": 941896
+    },
+    {
+     "color": "#304030FF",
+     "count": 674322
+    },
+    {
+     "color": "#708070FF",
+     "count": 72274
+    },
+    {
+     "color": "#707070FF",
+     "count": 45106
+    },
+    {
+     "color": "#808080FF",
+     "count": 25289
+    }
+   ]
+  },
+  "bdf_navygray": {
+   "marks": {
+    "antiglare": 12146,
+    "dielectric": 541,
+    "dielectric_belly": 876,
+    "lip": 3960,
+    "emblem_wing_top_L": 4111,
+    "emblem_wing_under_L": 4114,
+    "emblem_wing_top_R": 4100,
+    "emblem_wing_under_R": 4120,
+    "emblem_fus_L": 7298,
+    "emblem_fus_R": 6865,
+    "serial_L": 510,
+    "serial_box": 991,
+    "serial_R": 512,
+    "no_step": 590,
+    "rescue_tri": 198,
+    "rescue_tri_fill": 72,
+    "rescue_tri_mark": 39,
+    "rescue": 131,
+    "chevrons": 1318,
+    "heat_tint": 13235
+   },
+   "hinge_ink": {
+    "emblem_wing_L": 0,
+    "emblem_wing_R": 0,
+    "serial": 0
+   },
+   "mark_texels": 39531,
+   "under_share": 0.0,
+   "seam": {
+    "pairs": 5165,
+    "jumps": 36,
+    "same_pairs": 805,
+    "same_jumps": 1,
+    "breaks": {
+     "wing_outer_R|wing_tip_R": [
+      41,
+      0
+     ],
+     "slat_out2_R|wing_outer_R": [
+      365,
+      0
+     ],
+     "slat_out1_R|wing_outer_R": [
+      306,
+      0
+     ],
+     "slat_out1_R|slat_out2_R": [
+      2,
+      0
+     ],
+     "slat_out1_L|wing_outer_L": [
+      291,
+      0
+     ],
+     "aileron_L|wing_outer_L": [
+      1,
+      0
+     ],
+     "wing_inner_L|wing_outer_L": [
+      109,
+      0
+     ],
+     "fus_tail|stab_boss_R": [
+      717,
+      19
+     ],
+     "wing_inner_R|wing_outer_R": [
+      106,
+      0
+     ],
+     "nacelle_L|wing_inner_L": [
+      11,
+      0
+     ],
+     "slat_in_R|wing_inner_R": [
+      203,
+      0
+     ],
+     "airbrake_R|fus_rear": [
+      357,
+      0
+     ],
+     "airbrake_L|fus_rear": [
+      401,
+      0
+     ],
+     "fus_nose|port_plugs": [
+      403,
+      0
+     ],
+     "fus_rear|fus_tail": [
+      50,
+      0
+     ],
+     "fus_nose|root": [
+      73,
+      0
+     ],
+     "fus_rear|root": [
+      210,
+      0
+     ],
+     "port_plugs|port_plugs~sleeves": [
+      21,
+      5
+     ],
+     "door_main_L|root": [
+      4,
+      0
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      17,
+      1
+     ],
+     "root|wing_inner_R": [
+      121,
+      0
+     ],
+     "root|wing_inner_L": [
+      77,
+      0
+     ],
+     "flap_in_L|wing_inner_L": [
+      1,
+      0
+     ],
+     "door_main_R|root": [
+      3,
+      0
+     ],
+     "fus_tail|stab_boss_L": [
+      679,
+      11
+     ],
+     "slat_in_L|wing_inner_L": [
+      186,
+      0
+     ],
+     "flap_in_R|wing_inner_R": [
+      3,
+      0
+     ],
+     "nacelle_R|wing_inner_R": [
+      9,
+      0
+     ],
+     "slat_out2_L|wing_outer_L": [
+      364,
+      0
+     ],
+     "slat_out1_L|slat_out2_L": [
+      2,
+      0
+     ],
+     "wing_outer_L|wing_tip_L": [
+      32,
+      0
+     ]
+    },
+    "where": {
+     "port_plugs|port_plugs~sleeves": [
+      [
+       -0.366,
+       2.953,
+       0.192
+      ],
+      [
+       -0.366,
+       2.961,
+       0.192
+      ],
+      [
+       -0.366,
+       2.969,
+       0.192
+      ],
+      [
+       0.367,
+       2.962,
+       0.19
+      ],
+      [
+       0.367,
+       2.97,
+       0.19
+      ]
+     ],
+     "fus_tail|stab_boss_R": [
+      [
+       0.053,
+       -4.82,
+       1.107
+      ],
+      [
+       0.053,
+       -4.812,
+       1.106
+      ],
+      [
+       0.048,
+       -4.819,
+       1.113
+      ],
+      [
+       0.033,
+       -4.749,
+       1.114
+      ],
+      [
+       0.043,
+       -4.811,
+       1.118
+      ],
+      [
+       0.048,
+       -4.804,
+       1.111
+      ]
+     ],
+     "fus_tail|stab_boss_L": [
+      [
+       -0.035,
+       -4.723,
+       1.104
+      ],
+      [
+       -0.031,
+       -4.738,
+       1.113
+      ],
+      [
+       -0.039,
+       -4.77,
+       1.113
+      ],
+      [
+       -0.053,
+       -4.833,
+       1.109
+      ],
+      [
+       -0.039,
+       -4.762,
+       1.112
+      ],
+      [
+       -0.048,
+       -4.84,
+       1.117
+      ]
+     ],
+     "fus_nose|port_plugs~sleeves": [
+      [
+       0.367,
+       2.962,
+       0.19
+      ]
+     ]
+    },
+    "frame_jumps": 0,
+    "frame_jumps_doors": 0,
+    "frame_breaks": {}
+   },
+   "mean_rgb": [
+    0.4431752562522888,
+    0.4372885227203369,
+    0.4360016882419586
+   ],
+   "colors": [
+    {
+     "color": "#606060FF",
+     "count": 1107192
+    },
+    {
+     "color": "#807070FF",
+     "count": 317776
+    },
+    {
+     "color": "#707070FF",
+     "count": 272277
+    },
+    {
+     "color": "#808070FF",
+     "count": 72879
+    },
+    {
+     "color": "#808080FF",
+     "count": 41222
+    }
+   ]
+  }
+ },
+ "atlas_hash": "9a4328820a7a81cb",
+ "table": [
+  "pala_desertsplinter",
+  "pala_desertdigital",
+  "pala_matteblack",
+  "pala_navysplinter",
+  "bdf_graycamo",
+  "bdf_mattegray",
+  "bdf_temperate",
+  "bdf_navygray"
+ ],
+ "blend_sha256": "ceacae3ab60f85133dad3149d6167fbb86c165dd8e1c0b080cb99554b3b13fea"
+}

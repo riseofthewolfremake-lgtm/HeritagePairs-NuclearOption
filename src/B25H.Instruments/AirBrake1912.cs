@@ -30,7 +30,7 @@ namespace B25H.Instruments
     {
         public const string HudText = "AIRBRAKE";      // the game's own text (ThrottleGauge.UpdateThrottleDisplay), shown by the stock code at throttle 0
 
-        public static bool IsKey(string k) => k == "B25H" || k == "GA25X" || k == "NIMROD1" || k == "FD32" || k == "B17G" || k == "MSB17" || k == "A6M2" || k == "LF40";   // 2026-11-18: + A6M2 (memory airbrake-works-on-landing: every aircraft)   // LF-40 (released 1.9.16)
+        public static bool IsKey(string k) => k == "B25H" || k == "GA25X" || k == "NIMROD1" || k == "FD32" || k == "B17G" || k == "ME262" || k == "MSB17" || k == "A6M2" || k == "LF40";   // 2026-11-18: + A6M2 (memory airbrake-works-on-landing: every aircraft)   // LF-40 (released 1.9.16)   // ME262 (dev, ship-gated: tools/me262_devstrip.py)
         /// the six on the stock COIN HUD (no throttle regions): the gauge's airbrake flag is set
         public static bool IsCoinHudKey(string k) => k == "B25H" || k == "NIMROD1" || k == "B17G" || k == "MSB17" || k == "A6M2" || k == "LF40";   // A6M2: COIN_HUDExtras   // LF-40 (released 1.9.16)
         /// 1.9.17: the stock rule, for the stubs and the log: the brake is told to open at throttle exactly 0 only (NaN = no)

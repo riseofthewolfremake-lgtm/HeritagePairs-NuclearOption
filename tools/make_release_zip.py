@@ -10,7 +10,7 @@ over 1.9.17 loaded only the plugin 1.9.17 had, without an error (measured 2026-1
 import sys, os, zipfile, hashlib
 
 OLD = (2026, 11, 13, 0, 0, 0)    # every zip up to 1.9.17
-DATES = {'1.9.18': (2026, 12, 24, 0, 0, 0)}
+DATES = {'1.9.18': (2026, 12, 24, 0, 0, 0), '2.0.0': (2026, 12, 26, 0, 0, 0)}
 
 fz, out, ver = sys.argv[1], sys.argv[2], sys.argv[3]
 if ver not in DATES:

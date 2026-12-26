@@ -1,0 +1,12 @@
+{
+ "note": "FI-44 R1 atlas (fi44_r1.blend), baked by blender/me262 bake + livery scripts run on the FI-44 blend; copied rows only",
+ "blend_sha256": "41a05a3db00d055738a8895f87070a5fda6fdfde571674953743aa472b9bbfa8",
+ "copied": {
+  "fi44_skin_n.png": "0a7d7695f3a958ed7e4c6761e03734a231e1b3e278cf0fc02f392ecbc2518678",
+  "fi44_skin_ao.png": "c516d58e00ac4cb6e0053e391e4c8dc0faeeb93205421298b80a34c24c0ab8c3",
+  "fi44_skin_lines.png": "bbd8f0c6258e1cdc21fe3a1599426bb6ba32ee23023f0d9ca538c6528003abc5",
+  "fi44_livery_pala_desert.png": "18de99f97d60a622ba66b065ad4ce66128e8a199c650c60a183c68d92f2fdf4c",
+  "fi44_livery_bdf_mattegrey.png": "62d1448d3f0b4f4791ec2a2830e97cac590047a2b62470a200cbf9ec6ae79a77"
+ },
+ "atlas": null
+}

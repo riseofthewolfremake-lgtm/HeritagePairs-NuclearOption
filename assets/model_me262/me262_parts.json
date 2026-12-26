@@ -1,0 +1,6591 @@
+[
+ {
+  "name": "ME262_root",
+  "parent": null,
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "CoM at spawn (fuel 80 %, full ammo, no racks), 6459 kg"
+  }
+ },
+ {
+  "name": "aileron_L",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -3.8636,
+   0.1661,
+   -0.8197
+  ],
+  "tris": 360,
+  "local_axes_unity": {
+   "x": [
+    0.9841,
+    -0.1107,
+    0.1392
+   ],
+   "y": [
+    0.1096,
+    0.9939,
+    0.0155
+   ],
+   "z": [
+    -0.1401,
+    0.0,
+    0.9901
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.9840505719184875,
+    0.13924330472946167,
+    -0.11070583015680313
+   ],
+   "hinge_p0": [
+    -3.8635830879211426,
+    -0.9209530353546143,
+    -0.03392966464161873
+   ],
+   "hinge_p1": [
+    -4.067999839782715,
+    -0.9498780369758606,
+    -0.010932750068604946
+   ],
+   "hinge_axis_unity": [
+    0.9841,
+    -0.1107,
+    0.1392
+   ]
+  }
+ },
+ {
+  "name": "aileron_R",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   3.8636,
+   0.1661,
+   -0.8197
+  ],
+  "tris": 360,
+  "local_axes_unity": {
+   "x": [
+    0.9841,
+    0.1107,
+    -0.1392
+   ],
+   "y": [
+    -0.1096,
+    0.9939,
+    0.0155
+   ],
+   "z": [
+    0.1401,
+    0.0,
+    0.9901
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.9840505719184875,
+    -0.13924330472946167,
+    0.11070583015680313
+   ],
+   "hinge_p0": [
+    3.8635830879211426,
+    -0.9209530353546143,
+    -0.03392966464161873
+   ],
+   "hinge_p1": [
+    4.067999839782715,
+    -0.9498780369758606,
+    -0.010932750068604946
+   ],
+   "hinge_axis_unity": [
+    0.9841,
+    0.1107,
+    -0.1392
+   ]
+  }
+ },
+ {
+  "name": "canopy_hood",
+  "parent": "hoodHinge",
+  "type": "MESH",
+  "pivot_unity": [
+   0.3437,
+   0.6709,
+   -0.21
+  ],
+  "tris": 1636,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "hinge": "hoodHinge",
+   "kind": "canopy"
+  }
+ },
+ {
+  "name": "canopy_rear",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.973,
+   -0.988
+  ],
+  "tris": 1164,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "canopy"
+  }
+ },
+ {
+  "name": "canopy_windscreen",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.9565,
+   0.4937
+  ],
+  "tris": 504,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "canopy"
+  }
+ },
+ {
+  "name": "case_chute_L",
+  "parent": "fus_nose",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.5431,
+   -0.2292,
+   2.3956
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "case_chute_R",
+  "parent": "fus_nose",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.5278,
+   -0.2292,
+   2.3956
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "chutes",
+  "parent": "fus_nose",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   -0.2186,
+   2.3956
+  ],
+  "tris": 560,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "ck_armour_frame",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   1.0025,
+   0.4106
+  ],
+  "tris": 64,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_armour_glass",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   1.0033,
+   0.4112
+  ],
+  "tris": 16,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "armoured glass block, exterior view only (the cockpit view has ckcanopy_fixed)",
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_dial_glass",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0533,
+   0.6302,
+   0.2566
+  ],
+  "tris": 736,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "instrument glasses, transparent (ME262_dial_glass), drawn before the canopy and the combiner",
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_revi",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0625,
+   0.9496,
+   0.3275
+  ],
+  "tris": 1556,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_revi_glass",
+  "parent": "ck_revi",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0742,
+   1.014,
+   0.2827
+  ],
+  "tris": 24,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "Revi 16B combiner, see-through",
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_revi_reticle",
+  "parent": "ck_revi",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0742,
+   1.0123,
+   0.281
+  ],
+  "tris": 328,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_seat",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0001,
+   0.6032,
+   -0.4864
+  ],
+  "tris": 5930,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_stick",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.1593,
+   0.085
+  ],
+  "tris": 3902,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "Cockpit.Joystick: localEulerAngles = (pitch, 0, -roll) x 14 deg about the pivot",
+   "pivot": [
+    0.0,
+    -0.016,
+    -0.04
+   ],
+   "range": 14.0,
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_stick_base",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.1667,
+   0.085
+  ],
+  "tris": 1140,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "fixed floor mount + boot (A6M2 review 2: the base never moves)",
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_throttles",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.3336,
+   0.4186,
+   -0.1632
+  ],
+  "tris": 1796,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "two levers on one shaft, modelled at idle; Cockpit.Throttle rotation 0..40 deg about local X (top forward)",
+   "range": 40.0,
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ck_tub",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.5281,
+   -0.1072
+  ],
+  "tris": 92682,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "CK2 cockpit shell: tub, sill, panel, consoles",
+   "kind": "cockpit"
+  }
+ },
+ {
+  "name": "ckcanopy_fixed",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.9577,
+   -0.3057
+  ],
+  "tris": 10418,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "layer": "cockpit only"
+  }
+ },
+ {
+  "name": "ckcanopy_hood",
+  "parent": "canopy_hood",
+  "type": "MESH",
+  "pivot_unity": [
+   0.3437,
+   0.6709,
+   -0.21
+  ],
+  "tris": 6088,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "layer": "cockpit only, opens with the hood"
+  }
+ },
+ {
+  "name": "compressor_L",
+  "parent": "nacelle_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.552,
+   1.7651
+  ],
+  "tris": 328,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "compressor_R",
+  "parent": "nacelle_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.552,
+   1.7651
+  ],
+  "tris": 328,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "door_main_L",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0081,
+   -0.3573,
+   -0.1618
+  ],
+  "tris": 272,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "door",
+   "door": "main",
+   "hinge_p0": [
+    -0.008136000484228134,
+    0.14278972148895264,
+    -0.562400758266449
+   ],
+   "hinge_p1": [
+    -0.008136000484228134,
+    -0.668776273727417,
+    -0.552230715751648
+   ],
+   "hinge_axis_world": [
+    0.0,
+    -0.9999215006828308,
+    0.012530396692454815
+   ],
+   "open_deg": 85.0,
+   "note": "modelled CLOSED (flush); open = rotate open_deg about hinge_axis_world through hinge_p0 (Blender sense)",
+   "hinge_axis_world_unity": [
+    0.0,
+    0.0125,
+    -0.9999
+   ]
+  }
+ },
+ {
+  "name": "door_main_R",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0081,
+   -0.3573,
+   -0.1618
+  ],
+  "tris": 272,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "door",
+   "door": "main",
+   "hinge_p0": [
+    0.008136000484228134,
+    0.14278972148895264,
+    -0.562400758266449
+   ],
+   "hinge_p1": [
+    0.008136000484228134,
+    -0.668776273727417,
+    -0.552230715751648
+   ],
+   "hinge_axis_world": [
+    0.0,
+    -0.9999215006828308,
+    0.012530396692454815
+   ],
+   "open_deg": -85.0,
+   "note": "modelled CLOSED (flush); open = rotate open_deg about hinge_axis_world through hinge_p0 (Blender sense)",
+   "hinge_axis_world_unity": [
+    0.0,
+    0.0125,
+    -0.9999
+   ]
+  }
+ },
+ {
+  "name": "door_nose",
+  "parent": "fus_nose",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.1159,
+   -0.2159,
+   2.6641
+  ],
+  "tris": 524,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "door",
+   "door": "nose",
+   "hinge_p0": [
+    -0.11593800038099289,
+    3.4211881160736084,
+    -0.31497249007225037
+   ],
+   "hinge_p1": [
+    -0.11593800038099289,
+    1.7044919729232788,
+    -0.5168038010597229
+   ],
+   "hinge_axis_world": [
+    0.0,
+    -0.9931595325469971,
+    -0.11676538735628128
+   ],
+   "open_deg": -90.0,
+   "note": "modelled CLOSED (flush); open = rotate open_deg about hinge_axis_world through hinge_p0 (Blender sense)",
+   "hinge_axis_world_unity": [
+    0.0,
+    -0.1168,
+    -0.9932
+   ]
+  }
+ },
+ {
+  "name": "elevator_L",
+  "parent": "stab_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.1922,
+   1.04,
+   -5.4384
+  ],
+  "tris": 360,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "hinge_p0": [
+    -0.1922129988670349,
+    -5.5395989418029785,
+    0.840041995048523
+   ],
+   "hinge_p1": [
+    -1.6922880411148071,
+    -5.5395989418029785,
+    0.840041995048523
+   ],
+   "hinge_axis_unity": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  }
+ },
+ {
+  "name": "elevator_R",
+  "parent": "stab_R",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1922,
+   1.04,
+   -5.4384
+  ],
+  "tris": 360,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "hinge_p0": [
+    0.1922129988670349,
+    -5.5395989418029785,
+    0.840041995048523
+   ],
+   "hinge_p1": [
+    1.6922880411148071,
+    -5.5395989418029785,
+    0.840041995048523
+   ],
+   "hinge_axis_unity": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "name": "exhaust_cone_L",
+  "parent": "nacelle_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.4827,
+   -1.5265
+  ],
+  "tris": 294,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "exhaust_cone_R",
+  "parent": "nacelle_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.4827,
+   -1.5265
+  ],
+  "tris": 294,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "fin_inner",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   1.4265,
+   -5.3397
+  ],
+  "tris": 480,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "inner_shell"
+  }
+ },
+ {
+  "name": "flap_in_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.9448,
+   -0.16,
+   -0.6144
+  ],
+  "tris": 256,
+  "local_axes_unity": {
+   "x": [
+    0.9932,
+    -0.1121,
+    -0.0312
+   ],
+   "y": [
+    0.1121,
+    0.9937,
+    -0.0035
+   ],
+   "z": [
+    0.0314,
+    0.0,
+    0.9995
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.9932037591934204,
+    -0.031186940148472786,
+    -0.11213269829750061
+   ],
+   "hinge_p0": [
+    -0.9447930455207825,
+    -0.715611457824707,
+    -0.35998332500457764
+   ],
+   "hinge_p1": [
+    -1.1187000274658203,
+    -0.7101507186889648,
+    -0.3403492271900177
+   ],
+   "hinge_axis_unity": [
+    0.9932,
+    -0.1121,
+    -0.0312
+   ]
+  }
+ },
+ {
+  "name": "flap_in_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   0.9448,
+   -0.16,
+   -0.6144
+  ],
+  "tris": 256,
+  "local_axes_unity": {
+   "x": [
+    0.9932,
+    0.1121,
+    0.0312
+   ],
+   "y": [
+    -0.1121,
+    0.9937,
+    -0.0035
+   ],
+   "z": [
+    -0.0314,
+    0.0,
+    0.9995
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.9932037591934204,
+    0.031186940148472786,
+    0.11213269829750061
+   ],
+   "hinge_p0": [
+    0.9447930455207825,
+    -0.715611457824707,
+    -0.35998332500457764
+   ],
+   "hinge_p1": [
+    1.1187000274658203,
+    -0.7101507186889648,
+    -0.3403492271900177
+   ],
+   "hinge_axis_unity": [
+    0.9932,
+    0.1121,
+    0.0312
+   ]
+  }
+ },
+ {
+  "name": "flap_out_L",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.7245,
+   0.0378,
+   -0.6586
+  ],
+  "tris": 308,
+  "local_axes_unity": {
+   "x": [
+    0.9837,
+    -0.111,
+    0.1412
+   ],
+   "y": [
+    0.1099,
+    0.9938,
+    0.0158
+   ],
+   "z": [
+    -0.1421,
+    -0.0,
+    0.9899
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.9837310910224915,
+    0.1412350833415985,
+    -0.11102113127708435
+   ],
+   "hinge_p0": [
+    -2.7245428562164307,
+    -0.759865403175354,
+    -0.16218826174736023
+   ],
+   "hinge_p1": [
+    -2.847599983215332,
+    -0.7775328159332275,
+    -0.1483003795146942
+   ],
+   "hinge_axis_unity": [
+    0.9837,
+    -0.111,
+    0.1412
+   ]
+  }
+ },
+ {
+  "name": "flap_out_R",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.7245,
+   0.0378,
+   -0.6586
+  ],
+  "tris": 308,
+  "local_axes_unity": {
+   "x": [
+    0.9837,
+    0.111,
+    -0.1412
+   ],
+   "y": [
+    -0.1099,
+    0.9938,
+    0.0158
+   ],
+   "z": [
+    0.1421,
+    -0.0,
+    0.9899
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.9837310910224915,
+    -0.1412350833415985,
+    0.11102113127708435
+   ],
+   "hinge_p0": [
+    2.7245428562164307,
+    -0.759865403175354,
+    -0.16218826174736023
+   ],
+   "hinge_p1": [
+    2.847599983215332,
+    -0.7775328159332275,
+    -0.1483003795146942
+   ],
+   "hinge_axis_unity": [
+    0.9837,
+    0.111,
+    -0.1412
+   ]
+  }
+ },
+ {
+  "name": "fug16_mast",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   1.0962,
+   -1.5069
+  ],
+  "tris": 36,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "fug16_wire",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   1.7353,
+   -3.556
+  ],
+  "tris": 24,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "fug25_rod",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   -0.296,
+   -2.9812
+  ],
+  "tris": 80,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "fus_nose",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.2519,
+   2.8769
+  ],
+  "tris": 5104,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "fus_rear",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.2864,
+   -3.1541
+  ],
+  "tris": 4368,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "fus_tail",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   1.1809,
+   -5.3575
+  ],
+  "tris": 4432,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "gauge_afn2_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.002,
+   0.6627,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": 0,
+   "scale": "afn2",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_alt_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.1658,
+   0.6637,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": 0,
+   "scale": "alt",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_alt_needle_short",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.1658,
+   0.6637,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": 0,
+   "scale": "alt",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_asi_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.1841,
+   0.7543,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -150,
+   "scale": "asi",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_clock_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.2512,
+   0.5417,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": 0,
+   "scale": "clock",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_clock_needle_short",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.2512,
+   0.5417,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": 0,
+   "scale": "clock",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_compass_card",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0844,
+   0.6597,
+   0.3555
+  ],
+  "tris": 244,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": 0,
+   "scale": "compass",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_flap_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.1831,
+   0.5468,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -90,
+   "scale": "flap",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_fuel_front_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1294,
+   0.527,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "fuel",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_fuel_rear_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1865,
+   0.527,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "fuel",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_fuelp_L_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1294,
+   0.5925,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "fuelp",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_fuelp_R_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1865,
+   0.5925,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "fuelp",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_gas_L_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1294,
+   0.6566,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "gas",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_gas_R_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1865,
+   0.6566,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "gas",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_gasp_L_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0722,
+   0.6566,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "gasp",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_gasp_R_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.2437,
+   0.6566,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "gasp",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_lamp_L_green_on",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.3183,
+   0.4466,
+   0.1592
+  ],
+  "tris": 64,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "leg": "L",
+   "colour": "green",
+   "note": "localScale 1 = lit, 0 = dark (ME262Build hides, the plugin lights)"
+  }
+ },
+ {
+  "name": "gauge_lamp_L_red_on",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.3183,
+   0.4466,
+   0.1795
+  ],
+  "tris": 64,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "leg": "L",
+   "colour": "red",
+   "note": "localScale 1 = lit, 0 = dark (ME262Build hides, the plugin lights)"
+  }
+ },
+ {
+  "name": "gauge_lamp_N_green_on",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.297,
+   0.4466,
+   0.1592
+  ],
+  "tris": 64,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "leg": "N",
+   "colour": "green",
+   "note": "localScale 1 = lit, 0 = dark (ME262Build hides, the plugin lights)"
+  }
+ },
+ {
+  "name": "gauge_lamp_N_red_on",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.297,
+   0.4466,
+   0.1795
+  ],
+  "tris": 64,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "leg": "N",
+   "colour": "red",
+   "note": "localScale 1 = lit, 0 = dark (ME262Build hides, the plugin lights)"
+  }
+ },
+ {
+  "name": "gauge_lamp_R_green_on",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.2756,
+   0.4466,
+   0.1592
+  ],
+  "tris": 64,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "leg": "R",
+   "colour": "green",
+   "note": "localScale 1 = lit, 0 = dark (ME262Build hides, the plugin lights)"
+  }
+ },
+ {
+  "name": "gauge_lamp_R_red_on",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.2756,
+   0.4466,
+   0.1795
+  ],
+  "tris": 64,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "leg": "R",
+   "colour": "red",
+   "note": "localScale 1 = lit, 0 = dark (ME262Build hides, the plugin lights)"
+  }
+ },
+ {
+  "name": "gauge_oilp_L_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0722,
+   0.5925,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "oilp",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_oilp_R_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.2437,
+   0.5925,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -135,
+   "scale": "oilp",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_rpm_L_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0997,
+   0.7329,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -150,
+   "scale": "rpm",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_rpm_R_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1841,
+   0.7329,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -150,
+   "scale": "rpm",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_turn_ball",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0915,
+   0.7675,
+   0.3555
+  ],
+  "tris": 84,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": 0,
+   "scale": "turn",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_turn_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.0915,
+   0.7675,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": 0,
+   "scale": "turn",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gauge_vsi_needle",
+  "parent": "ck_tub",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0132,
+   0.7543,
+   0.3555
+  ],
+  "tris": 338,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "kind": "cockpit",
+   "zero_deg": -90,
+   "scale": "vsi",
+   "axis_local": "+X (Unity) toward the pilot"
+  }
+ },
+ {
+  "name": "gear_main_L_leg",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.5174,
+   -0.1102,
+   -0.2313
+  ],
+  "tris": 364,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "pivot": [
+    -1.5173640251159668,
+    -0.3325589895248413,
+    -0.3101850152015686
+   ],
+   "retract_axis_world": [
+    -0.06976000219583511,
+    0.9975600242614746,
+    0.0
+   ],
+   "retract_deg": -79.0,
+   "wheel_down": [
+    -1.2458250522613525,
+    -0.32238900661468506,
+    -1.401426076889038
+   ],
+   "wheel_up": [
+    -0.396473228931427,
+    -0.2629932761192322,
+    -0.25180646777153015
+   ],
+   "retract_axis_unity": [
+    -0.0698,
+    0.0,
+    0.9976
+   ],
+   "kind": "gear"
+  }
+ },
+ {
+  "name": "gear_main_L_wheel",
+  "parent": "gear_main_L_leg",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.2458,
+   -1.2014,
+   -0.2211
+  ],
+  "tris": 336,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "radius": 0.391545,
+   "kind": "wheel"
+  }
+ },
+ {
+  "name": "gear_main_R_leg",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   1.5174,
+   -0.1102,
+   -0.2313
+  ],
+  "tris": 364,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "pivot": [
+    1.5173640251159668,
+    -0.3325589895248413,
+    -0.3101850152015686
+   ],
+   "retract_axis_world": [
+    0.06976000219583511,
+    0.9975600242614746,
+    0.0
+   ],
+   "retract_deg": 79.0,
+   "wheel_down": [
+    1.2458250522613525,
+    -0.32238900661468506,
+    -1.401426076889038
+   ],
+   "wheel_up": [
+    0.396473228931427,
+    -0.2629932761192322,
+    -0.25180646777153015
+   ],
+   "retract_axis_unity": [
+    0.0698,
+    0.0,
+    0.9976
+   ],
+   "kind": "gear"
+  }
+ },
+ {
+  "name": "gear_main_R_wheel",
+  "parent": "gear_main_R_leg",
+  "type": "MESH",
+  "pivot_unity": [
+   1.2458,
+   -1.2014,
+   -0.2211
+  ],
+  "tris": 336,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "radius": 0.391545,
+   "kind": "wheel"
+  }
+ },
+ {
+  "name": "gear_nose_leg",
+  "parent": "fus_nose",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   -0.0787,
+   3.4207
+  ],
+  "tris": 416,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "pivot": [
+    0.0,
+    3.319488048553467,
+    -0.278658002614975
+   ],
+   "retract_axis_world": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "retract_deg": -108.0,
+   "wheel_down": [
+    0.0,
+    3.5828909873962402,
+    -1.527534008026123
+   ],
+   "wheel_up": [
+    0.0,
+    2.050340175628662,
+    -0.14324530959129333
+   ],
+   "retract_axis_unity": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "kind": "gear"
+  }
+ },
+ {
+  "name": "gear_nose_wheel",
+  "parent": "gear_nose_leg",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   -1.3275,
+   3.6841
+  ],
+  "tris": 336,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "radius": 0.30815099999999995,
+   "kind": "wheel"
+  }
+ },
+ {
+  "name": "gun_ports",
+  "parent": "fus_nose",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.4644,
+   3.0811
+  ],
+  "tris": 768,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "hoodHinge",
+  "parent": "hoodMount",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.3437,
+   0.6709,
+   -0.21
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "note": "identity rest pose under hoodMount; opens +90 deg about local X (world +y) = to the RIGHT",
+   "open_deg": 90.0,
+   "hinge_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "opens": "right",
+   "hinge_axis_unity": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "open_unity": "rotate -90.0 deg (Unity AngleAxis) about (0.0, 0.0, 1.0) (parent space) from the CLOSED pose"
+  }
+ },
+ {
+  "name": "hoodMount",
+  "parent": "root",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.3437,
+   0.6709,
+   -0.21
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "info": {
+   "note": "local X along the right sill, nose-ward (design 4.6)",
+   "hinge_axis_world": [
+    0,
+    1,
+    0
+   ],
+   "hinge_axis_world_unity": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "name": "int_fus_nose",
+  "parent": "fus_nose",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.2498,
+   2.3717
+  ],
+  "tris": 976,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_fus_rear",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.287,
+   -3.1532
+  ],
+  "tris": 5004,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_fus_tail",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.4906,
+   -4.698
+  ],
+  "tris": 1008,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_root",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.2577,
+   -0.1784
+  ],
+  "tris": 5424,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_stab_L",
+  "parent": "stab_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.7475,
+   1.04,
+   -5.0116
+  ],
+  "tris": 348,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_stab_R",
+  "parent": "stab_R",
+  "type": "MESH",
+  "pivot_unity": [
+   0.7475,
+   1.04,
+   -5.0116
+  ],
+  "tris": 348,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_wing_inner_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.8052,
+   -0.0623,
+   0.3489
+  ],
+  "tris": 424,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_wing_inner_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   1.8052,
+   -0.0623,
+   0.3489
+  ],
+  "tris": 424,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_wing_outer_L",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -4.3477,
+   0.1999,
+   -0.2327
+  ],
+  "tris": 1056,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_wing_outer_R",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   4.3477,
+   0.1999,
+   -0.2327
+  ],
+  "tris": 1056,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_wing_tip_L",
+  "parent": "wing_tip_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -6.0918,
+   0.4161,
+   -0.6399
+  ],
+  "tris": 20,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "int_wing_tip_R",
+  "parent": "wing_tip_R",
+  "type": "MESH",
+  "pivot_unity": [
+   6.0918,
+   0.4161,
+   -0.6399
+  ],
+  "tris": 20,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "intake_L",
+  "parent": "nacelle_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -2.2089,
+   -0.5559,
+   2.1637
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "intake_R",
+  "parent": "nacelle_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   2.2089,
+   -0.5559,
+   2.1637
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "jumo_L",
+  "parent": "nacelle_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.5641,
+   0.2547
+  ],
+  "tris": 3532,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "jumo_R",
+  "parent": "nacelle_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.5641,
+   0.2547
+  ],
+  "tris": 3532,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "muzzle_LL",
+  "parent": "fus_nose",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.3356,
+   0.383,
+   3.135
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "rounds": 80,
+   "forward": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "name": "muzzle_LR",
+  "parent": "fus_nose",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.3356,
+   0.383,
+   3.135
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "rounds": 80,
+   "forward": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "name": "muzzle_UL",
+  "parent": "fus_nose",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -0.1668,
+   0.5458,
+   3.135
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "rounds": 100,
+   "forward": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "name": "muzzle_UR",
+  "parent": "fus_nose",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.1668,
+   0.5458,
+   3.135
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "rounds": 100,
+   "forward": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "name": "nacelle_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.4731,
+   0.2431
+  ],
+  "tris": 2428,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "nacelle_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.4731,
+   0.2431
+  ],
+  "tris": 2428,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "nacelle_ceiling_L",
+  "parent": "nacelle_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.0844,
+   -0.1781
+  ],
+  "tris": 156,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "nacelle_ceiling_R",
+  "parent": "nacelle_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.0844,
+   -0.1781
+  ],
+  "tris": 156,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "nacelle_inner_L",
+  "parent": "nacelle_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.4731,
+   0.2429
+  ],
+  "tris": 2428,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "inner_shell"
+  }
+ },
+ {
+  "name": "nacelle_inner_R",
+  "parent": "nacelle_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.4731,
+   0.2429
+  ],
+  "tris": 2428,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "inner_shell"
+  }
+ },
+ {
+  "name": "nav_light_L",
+  "parent": "wing_tip_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -6.2088,
+   0.4272,
+   -0.6446
+  ],
+  "tris": 168,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "nav_light_R",
+  "parent": "wing_tip_R",
+  "type": "MESH",
+  "pivot_unity": [
+   6.2088,
+   0.4272,
+   -0.6446
+  ],
+  "tris": 168,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "nose_ribs",
+  "parent": "well_nose",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.4166,
+   2.7149
+  ],
+  "tris": 36,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "oil_ring_L",
+  "parent": "nacelle_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.553,
+   1.8891
+  ],
+  "tris": 256,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "oil_ring_R",
+  "parent": "nacelle_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.553,
+   1.8891
+  ],
+  "tris": 256,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "pilot_eye",
+  "parent": "root",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.0,
+   1.0207,
+   -0.4073
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "eye point for the stock CI-22 pilot figure (spec EYE, centreline)"
+  }
+ },
+ {
+  "name": "pilot_seat",
+  "parent": "root",
+  "type": "EMPTY",
+  "pivot_unity": [
+   0.0,
+   0.2458,
+   -0.4581
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "seat pan centre, centreline"
+  }
+ },
+ {
+  "name": "pitot",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -4.7799,
+   0.2701,
+   0.0676
+  ],
+  "tris": 88,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "r4m_hardpoint_L",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.2793,
+   0.0177,
+   -0.0859
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "R4M rack top face on the lower skin (design 6.2)"
+  }
+ },
+ {
+  "name": "r4m_hardpoint_R",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.2793,
+   0.0177,
+   -0.0859
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "R4M rack top face on the lower skin (design 6.2)"
+  }
+ },
+ {
+  "name": "r4m_rail_L_01",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.6704,
+   -0.0349,
+   -0.334
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_02",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.5986,
+   -0.0436,
+   -0.3108
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_03",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.5269,
+   -0.0523,
+   -0.2876
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_04",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.4551,
+   -0.061,
+   -0.2644
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_05",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.3834,
+   -0.0697,
+   -0.2412
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_06",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.3116,
+   -0.0784,
+   -0.218
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_07",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.2399,
+   -0.0871,
+   -0.1948
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_08",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.1681,
+   -0.0958,
+   -0.1716
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_09",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.0964,
+   -0.1045,
+   -0.1484
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_10",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -3.0247,
+   -0.1132,
+   -0.1252
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_11",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -2.9529,
+   -0.1218,
+   -0.102
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_L_12",
+  "parent": "wing_outer_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -2.8812,
+   -0.1305,
+   -0.0788
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_01",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.6704,
+   -0.0349,
+   -0.334
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_02",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.5986,
+   -0.0436,
+   -0.3108
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_03",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.5269,
+   -0.0523,
+   -0.2876
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_04",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.4551,
+   -0.061,
+   -0.2644
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_05",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.3834,
+   -0.0697,
+   -0.2412
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_06",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.3116,
+   -0.0784,
+   -0.218
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_07",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.2399,
+   -0.0871,
+   -0.1948
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_08",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.1681,
+   -0.0958,
+   -0.1716
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_09",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.0964,
+   -0.1045,
+   -0.1484
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_10",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   3.0247,
+   -0.1132,
+   -0.1252
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_11",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   2.9529,
+   -0.1218,
+   -0.102
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "r4m_rail_R_12",
+  "parent": "wing_outer_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   2.8812,
+   -0.1305,
+   -0.0788
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {}
+ },
+ {
+  "name": "radio_fug16",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1988,
+   0.2315,
+   -3.7583
+  ],
+  "tris": 144,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "internal"
+  }
+ },
+ {
+  "name": "root",
+  "parent": "ME262_root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.3322,
+   -0.1784
+  ],
+  "tris": 8684,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "rudder",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.5549,
+   -5.8482
+  ],
+  "tris": 846,
+  "local_axes_unity": {
+   "x": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "z": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  "info": {
+   "kind": "control",
+   "hinge_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "hinge_p0": [
+    0.0,
+    -5.9494500160217285,
+    0.3549329936504364
+   ],
+   "hinge_p1": [
+    0.0,
+    -5.9494500160217285,
+    2.1499381065368652
+   ],
+   "hinge_axis_unity": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "name": "seam_fus_nose_aft",
+  "parent": "fus_nose",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.2519,
+   1.5882
+  ],
+  "tris": 416,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_fus_rear_aft",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.4316,
+   -4.3619
+  ],
+  "tris": 416,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_fus_rear_front",
+  "parent": "fus_rear",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.2864,
+   -1.945
+  ],
+  "tris": 416,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_fus_tail_front",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.5413,
+   -4.3877
+  ],
+  "tris": 512,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_root_aft",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.2875,
+   -1.9195
+  ],
+  "tris": 416,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_root_front",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.2524,
+   1.5627
+  ],
+  "tris": 416,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_root_wing_L",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.9002,
+   -0.147,
+   -0.0599
+  ],
+  "tris": 228,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_root_wing_R",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.9002,
+   -0.147,
+   -0.0599
+  ],
+  "tris": 228,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_stab_L_root",
+  "parent": "stab_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.1138,
+   1.04,
+   -5.2522
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_stab_R_root",
+  "parent": "stab_R",
+  "type": "MESH",
+  "pivot_unity": [
+   0.1138,
+   1.04,
+   -5.2522
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_inner_L_out",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.6835,
+   0.0462,
+   -0.2644
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_inner_L_root",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.9274,
+   -0.1442,
+   -0.0619
+  ],
+  "tris": 336,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_inner_R_out",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.6835,
+   0.0462,
+   -0.2644
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_inner_R_root",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   0.9274,
+   -0.1442,
+   -0.0619
+  ],
+  "tris": 336,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_outer_L_out",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -5.9847,
+   0.4079,
+   -0.8705
+  ],
+  "tris": 284,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_outer_L_root",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.7055,
+   0.049,
+   -0.2689
+  ],
+  "tris": 260,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_outer_R_out",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   5.9847,
+   0.4079,
+   -0.8705
+  ],
+  "tris": 284,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_outer_R_root",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.7055,
+   0.049,
+   -0.2689
+  ],
+  "tris": 260,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_tip_L_root",
+  "parent": "wing_tip_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -6.0122,
+   0.4108,
+   -0.8717
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "seam_wing_tip_R_root",
+  "parent": "wing_tip_R",
+  "type": "MESH",
+  "pivot_unity": [
+   6.0122,
+   0.4108,
+   -0.8717
+  ],
+  "tris": 192,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "seam"
+  }
+ },
+ {
+  "name": "shroud_aileron_L",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -4.9455,
+   0.2489,
+   -0.926
+  ],
+  "tris": 60,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "shroud_aileron_R",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   4.9455,
+   0.2489,
+   -0.926
+  ],
+  "tris": 60,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "shroud_elevator_L",
+  "parent": "stab_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.9423,
+   1.014,
+   -5.6483
+  ],
+  "tris": 120,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "shroud_elevator_R",
+  "parent": "stab_R",
+  "type": "MESH",
+  "pivot_unity": [
+   0.9423,
+   1.014,
+   -5.6483
+  ],
+  "tris": 120,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "shroud_flap_in_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.3392,
+   -0.2006,
+   -0.5283
+  ],
+  "tris": 44,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "shroud_flap_in_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   1.3392,
+   -0.2006,
+   -0.5283
+  ],
+  "tris": 44,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "shroud_flap_out_L",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -3.3137,
+   0.0448,
+   -0.6852
+  ],
+  "tris": 52,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "shroud_flap_out_R",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   3.3137,
+   0.0448,
+   -0.6852
+  ],
+  "tris": 52,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "shroud_rudder",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   1.4234,
+   -5.8052
+  ],
+  "tris": 152,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "slat_in_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.4391,
+   0.0342,
+   0.7298
+  ],
+  "tris": 608,
+  "local_axes_unity": {
+   "x": [
+    0.9459,
+    -0.1005,
+    0.3086
+   ],
+   "y": [
+    0.0955,
+    0.9949,
+    0.0312
+   ],
+   "z": [
+    -0.3102,
+    -0.0,
+    0.9507
+   ]
+  },
+  "info": {
+   "kind": "slat",
+   "part": "wing_inner_L",
+   "travel": 0.11186999999999998,
+   "dip_deg": 5.0,
+   "deg": 6.0,
+   "note": "retracted pose; deploy (Unity local): pos += travel (0, -sin dip, cos dip), rot x AngleAxis(+deg, X) = nose down"
+  }
+ },
+ {
+  "name": "slat_in_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   1.4391,
+   0.0342,
+   0.7298
+  ],
+  "tris": 608,
+  "local_axes_unity": {
+   "x": [
+    0.9459,
+    0.1005,
+    -0.3086
+   ],
+   "y": [
+    -0.0955,
+    0.9949,
+    0.0312
+   ],
+   "z": [
+    0.3102,
+    -0.0,
+    0.9507
+   ]
+  },
+  "info": {
+   "kind": "slat",
+   "part": "wing_inner_R",
+   "travel": 0.11186999999999998,
+   "dip_deg": 5.0,
+   "deg": 6.0,
+   "note": "retracted pose; deploy (Unity local): pos += travel (0, -sin dip, cos dip), rot x AngleAxis(+deg, X) = nose down"
+  }
+ },
+ {
+  "name": "slat_out1_L",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -3.5366,
+   0.2241,
+   0.1462
+  ],
+  "tris": 608,
+  "local_axes_unity": {
+   "x": [
+    0.9458,
+    -0.1019,
+    0.3083
+   ],
+   "y": [
+    0.0969,
+    0.9948,
+    0.0316
+   ],
+   "z": [
+    -0.3099,
+    0.0,
+    0.9508
+   ]
+  },
+  "info": {
+   "kind": "slat",
+   "part": "wing_outer_L",
+   "travel": 0.11186999999999998,
+   "dip_deg": 5.0,
+   "deg": 6.0,
+   "note": "retracted pose; deploy (Unity local): pos += travel (0, -sin dip, cos dip), rot x AngleAxis(+deg, X) = nose down"
+  }
+ },
+ {
+  "name": "slat_out1_R",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   3.5366,
+   0.2241,
+   0.1462
+  ],
+  "tris": 608,
+  "local_axes_unity": {
+   "x": [
+    0.9458,
+    0.1019,
+    -0.3083
+   ],
+   "y": [
+    -0.0969,
+    0.9948,
+    0.0316
+   ],
+   "z": [
+    0.3099,
+    0.0,
+    0.9508
+   ]
+  },
+  "info": {
+   "kind": "slat",
+   "part": "wing_outer_R",
+   "travel": 0.11186999999999998,
+   "dip_deg": 5.0,
+   "deg": 6.0,
+   "note": "retracted pose; deploy (Unity local): pos += travel (0, -sin dip, cos dip), rot x AngleAxis(+deg, X) = nose down"
+  }
+ },
+ {
+  "name": "slat_out2_L",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -5.1536,
+   0.3707,
+   -0.3285
+  ],
+  "tris": 608,
+  "local_axes_unity": {
+   "x": [
+    0.9459,
+    -0.1011,
+    0.3084
+   ],
+   "y": [
+    0.0961,
+    0.9949,
+    0.0314
+   ],
+   "z": [
+    -0.31,
+    -0.0,
+    0.9507
+   ]
+  },
+  "info": {
+   "kind": "slat",
+   "part": "wing_outer_L",
+   "travel": 0.11186999999999998,
+   "dip_deg": 5.0,
+   "deg": 6.0,
+   "note": "retracted pose; deploy (Unity local): pos += travel (0, -sin dip, cos dip), rot x AngleAxis(+deg, X) = nose down"
+  }
+ },
+ {
+  "name": "slat_out2_R",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   5.1536,
+   0.3707,
+   -0.3285
+  ],
+  "tris": 608,
+  "local_axes_unity": {
+   "x": [
+    0.9459,
+    0.1011,
+    -0.3084
+   ],
+   "y": [
+    -0.0961,
+    0.9949,
+    0.0314
+   ],
+   "z": [
+    0.31,
+    -0.0,
+    0.9507
+   ]
+  },
+  "info": {
+   "kind": "slat",
+   "part": "wing_outer_R",
+   "travel": 0.11186999999999998,
+   "dip_deg": 5.0,
+   "deg": 6.0,
+   "note": "retracted pose; deploy (Unity local): pos += travel (0, -sin dip, cos dip), rot x AngleAxis(+deg, X) = nose down"
+  }
+ },
+ {
+  "name": "stab_L",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   -0.977,
+   1.04,
+   -5.2547
+  ],
+  "tris": 5012,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "stab_R",
+  "parent": "fus_tail",
+  "type": "MESH",
+  "pivot_unity": [
+   0.977,
+   1.04,
+   -5.2547
+  ],
+  "tris": 5012,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "starter_L",
+  "parent": "nacelle_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.5534,
+   1.9344
+  ],
+  "tris": 510,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "starter_R",
+  "parent": "nacelle_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.5534,
+   1.9344
+  ],
+  "tris": 510,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "starter_handle_L",
+  "parent": "starter_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -2.2089,
+   -0.5555,
+   2.1401
+  ],
+  "tris": 252,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "starter_handle_R",
+  "parent": "starter_R",
+  "type": "MESH",
+  "pivot_unity": [
+   2.2089,
+   -0.5555,
+   2.1401
+  ],
+  "tris": 252,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "tail_light",
+  "parent": "rudder",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   1.217,
+   -6.3204
+  ],
+  "tris": 168,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "thrust_L",
+  "parent": "nacelle_L",
+  "type": "EMPTY",
+  "pivot_unity": [
+   -2.2435,
+   -0.518,
+   -1.6897
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "nozzle exit on the engine axis, thrust along +y (forward)"
+  }
+ },
+ {
+  "name": "thrust_R",
+  "parent": "nacelle_R",
+  "type": "EMPTY",
+  "pivot_unity": [
+   2.2435,
+   -0.518,
+   -1.6897
+  ],
+  "tris": 0,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "note": "nozzle exit on the engine axis, thrust along +y (forward)"
+  }
+ },
+ {
+  "name": "well_main",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   -0.1082,
+   -0.1618
+  ],
+  "tris": 388,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "liner"
+  }
+ },
+ {
+  "name": "well_nose",
+  "parent": "fus_nose",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   0.0562,
+   2.6641
+  ],
+  "tris": 268,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "liner"
+  }
+ },
+ {
+  "name": "well_ribs",
+  "parent": "well_main",
+  "type": "MESH",
+  "pivot_unity": [
+   0.0,
+   -0.0994,
+   -0.1618
+  ],
+  "tris": 36,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "detail"
+  }
+ },
+ {
+  "name": "well_slot_root_L",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.0483,
+   -0.1792,
+   -0.1995
+  ],
+  "tris": 36,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "liner"
+  }
+ },
+ {
+  "name": "well_slot_root_R",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   1.0483,
+   -0.1792,
+   -0.1995
+  ],
+  "tris": 36,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "liner"
+  }
+ },
+ {
+  "name": "wing_inner_L",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   -1.8048,
+   -0.0675,
+   -0.062
+  ],
+  "tris": 1096,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "wing_inner_R",
+  "parent": "root",
+  "type": "MESH",
+  "pivot_unity": [
+   1.8048,
+   -0.0675,
+   -0.062
+  ],
+  "tris": 1096,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "wing_outer_L",
+  "parent": "wing_inner_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -4.3472,
+   0.1947,
+   -0.3373
+  ],
+  "tris": 1492,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "wing_outer_R",
+  "parent": "wing_inner_R",
+  "type": "MESH",
+  "pivot_unity": [
+   4.3472,
+   0.1947,
+   -0.3373
+  ],
+  "tris": 1492,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "wing_tip_L",
+  "parent": "wing_outer_L",
+  "type": "MESH",
+  "pivot_unity": [
+   -6.1209,
+   0.4137,
+   -0.8706
+  ],
+  "tris": 1200,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ },
+ {
+  "name": "wing_tip_R",
+  "parent": "wing_outer_R",
+  "type": "MESH",
+  "pivot_unity": [
+   6.1209,
+   0.4137,
+   -0.8706
+  ],
+  "tris": 1200,
+  "local_axes_unity": {
+   "x": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "info": {
+   "kind": "aeropart"
+  }
+ }
+]

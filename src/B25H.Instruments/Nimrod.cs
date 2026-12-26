@@ -88,7 +88,7 @@ namespace B25H.Instruments
         partial void PatchEventRowHide();
         partial void KamikazeStep();
         partial void ScanA6M2();               // A6M2Cockpit.cs (round 4 dials)
-        partial void DriveA6M2All();
+        partial void DriveA6M2All(); partial void ScanME262(); partial void DriveME262All(); partial void ME262FixedStep();   // ME262 (dev, ship-gated: tools/me262_devstrip.py)
         partial void PatchA6M2AiTaxi();        // A6M2 r6: AI taxi speed cap (A6M2AiTaxi.cs)
         partial void PatchA6M2RollQ();         // A6M2 r7: aileron authority vs dynamic pressure (A6M2RollQ.cs)
         partial void PatchA6M2WingFold();      // A6M2 r8: folding tips, spawn folded on the ground (A6M2WingFold.cs)
