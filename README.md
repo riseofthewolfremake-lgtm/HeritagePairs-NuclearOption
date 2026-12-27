@@ -140,8 +140,8 @@ computer-flown aircraft, the game's own included (the circling is a bug of the g
 
 ## Multiplayer
 
-**Multiplayer has been tested only lightly:** on 2026-12-27 a host and one joined player on the same PC (game 0.35.4) flew the aircraft of
-the mod together. It has not been tested over the internet, on a dedicated server or with more players. Every player in a lobby and the
+**Multiplayer has been tested only lightly:** on 2026-12-27 a host and one joined player on the same PC (game 0.35.4) tested 2.0.1: the joined
+player spawned the aircraft of the mod and aimed their gun turrets, but only the Nimrod was also flown and fired. It has not been tested over the internet, on a dedicated server or with more players. Every player in a lobby and the
 host need the mod with the same aircraft pack: 2.0.0 and 2.0.1 share one and are expected to work together, all other versions differ. A
 player without it is not expected to be able to join. The mod is not meant to give an advantage over players of the same lobby: the
 aircraft and weapons exist for everyone who has the mod.
